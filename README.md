@@ -58,7 +58,7 @@ Let $K/F$ be a quadratic extension of a field with $q$ elements. When the input 
 
 The rank doubles from $R_{q+1}=q+1$ to $R_{q+2}=2(q+1)$. The upper bound comes from expanding one input in a basis. For the lower bound, a shortest decomposition produces a family of vectors, one for each variable. For $t\ge q+2$ we split the variables into two sets so that, on each side, the coordinatewise products over subsets span a space of dimension at least twice the number of variables. A bound on the sum of these dimensions forces $R_t\ge2t-2$ for $t\ge q+2$.
 
-For the connection between rank doubling and gaps in the ordinary ranks of tensors, see the companion preprint [*Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two*](https://doi.org/10.5281/zenodo.25648219) ([Hexagon 2612.08196v1](https://hexagonmath.org/2612.08196v1), Theorems 1.1 and 1.2).
+For the connection between rank doubling and gaps in the ordinary ranks of tensors, see the companion preprint [*Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two*](https://doi.org/10.5281/zenodo.25648219) ([Hexagon 2612.08196v2](https://hexagonmath.org/2612.08196v2), Theorems 1.1 and 1.2).
 
 ## What equality forces
 
