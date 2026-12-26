@@ -1,0 +1,12 @@
+module
+
+public import QuadraticMultiplication.BilinearThreshold
+public import QuadraticMultiplication.Binary
+public import QuadraticMultiplication.Doubling
+public import QuadraticMultiplication.Enumeration
+public import QuadraticMultiplication.Equality
+public import QuadraticMultiplication.BinaryFormula
+public import QuadraticMultiplication.FormulaDual
+public import QuadraticMultiplication.GapThree
+public import QuadraticMultiplication.TwoDirections
+public import QuadraticMultiplication.NormOne

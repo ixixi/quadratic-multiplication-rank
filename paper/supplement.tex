@@ -1,0 +1,1061 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor,array,longtable}
+\usepackage{tikz}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+
+\newcommand{\PaperTitle}{Supplement to Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields}
+\newcommand{\VersionDate}{26 December 2026}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\fontsize{16}{19}\selectfont\bfseries \PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace \VersionDate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[1]
+
+\newcommand{\mainref}[2]{\mbox{#2}}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\begin{abstract}
+These notes accompany the preprint \emph{Optimal Multiplication
+Formulas in Field Extensions and Rank Doubling over Finite Fields}.
+Part~\ref{sec:rays} classifies shortest scalar decompositions at the
+linear bound in degree two, including one multiplication input.
+Part~\ref{sec:gap} proves doubling over the two smallest fields by
+counting repeated kernels and finding a matching. Part~\ref{sec:degree}
+derives the finite-field threshold from four-row relations and a
+separate two-input argument. The arguments in the main paper can be read
+independently of these notes.
+\end{abstract}
+
+\paragraph{Conventions.}
+Unlettered result and equation numbers refer to the main paper of 26 December 2026.
+We write $d=[K:F]$ for an extension of finite degree, $q=\#F$ when the
+base field is finite, and $K^\vee=\operatorname{Hom}_F(K,F)$.
+For $t\ge1$ and $0\ne\lambda\in K^\vee$, the rank $R_t$ of
+$Z_{t,\lambda}(x_1,\dots,x_t)=\lambda(x_1\cdots x_t)$ equals the
+minimum length for multiplying $n=t-1$ inputs by
+Propositions~\mainref{prop:output}{2.2} and~\mainref{prop:transfer}{3.1}. Thus a
+decomposition of length $s$ means
+\[
+        Z_{t,\lambda}(x)=\sum_{j=1}^s \prod_{i=1}^t\ell_{ij}(x_i)
+         \qquad(\ell_{ij}\in K^\vee).
+\]
+Write $[x]\in G=K^\times/F^\times$ for the direction of $x\ne0$.
+In degree two, $\kappa(f)$ denotes the unique kernel direction of
+$0\ne f\in K^\vee$. For an index of the Lean proofs, see \texttt{FORMALIZATION.md} in
+\url{https://github.com/ixixi/quadratic-multiplication-rank}.
+
+\appendix
+\section{Quadratic classification by scalar kernels}\label{sec:rays}
+
+Fix $[K:F]=2$ and $\lambda\ne0$. The classification of
+Theorem~\mainref{thm:classes}{6.4} treats vector-valued formulas with at
+least two inputs. We give a direct description for scalar
+decompositions, treating all $t$ axes alike and allowing $t=2$.
+It also supplies the rectangle identity used in
+Part~\ref{sec:gap}. Recall Lemma~\mainref{lem:rays}{8.7}.
+
+Suppose $t\ge2$ and $s=t$. By Lemma~\mainref{lem:transversal}{8.8} all factors
+are nonzero. In the array $D_{ji}=\kappa(\ell_{ij})$ of kernel
+directions the entries in each column are distinct, and
+$\prod_i D_{\sigma(i),i}=c=\kappa(\lambda)$ for every permutation
+$\sigma$ of the rows. Swapping just two rows in such a product
+will compare the corresponding columns.
+
+\begin{lemma}[Rectangle identity]\label{lem:rectangle}
+Let $t\ge1$ and let $D$ be a $t\times t$ array over an abelian group $G$,
+with distinct entries in each column and satisfying~(\mainref{eq:transversal}{14})
+for a fixed $c\in G$. Then
+\begin{equation}\label{eq:rectangle}
+                 D_{ji}D_{kh}=D_{jh}D_{ki}
+                 \qquad\text{for all }j,k,i,h.
+\end{equation}
+Taking the first column as reference, we have
+\begin{equation}\label{eq:shifts}
+   D_{ji}=b_j g_i,\quad b_j=D_{j1},\quad
+   g_i=D_{1i}/D_{11},\quad g_1=1,\quad
+   \left(\prod_j b_j\right)\left(\prod_i g_i\right)=c .
+\end{equation}
+Any column may serve as the reference.
+\end{lemma}
+
+\begin{proof}
+For distinct rows $j,k$ and distinct columns $i,h$, assign column $i$
+to row $j$ and column $h$ to row $k$. Complete this assignment to a
+permutation. Interchanging just these two rows preserves the product,
+so cancelling the other factors gives~\eqref{eq:rectangle}.
+Repeated indices give the identity directly. Taking $k=h=1$
+gives $D_{ji}D_{11}=D_{j1}D_{1i}$. Substitution in the product
+for the identity permutation gives the last equality
+in~\eqref{eq:shifts}. The argument works with any reference column.
+\end{proof}
+
+Figure~\ref{fig:rectangle} illustrates the comparison. In particular,
+$D_{ji}/D_{jh}$ is independent of $j$, so the same multiplier
+works down the entire column.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \dx/\diag in {0/0,7.1/1} {
+    \begin{scope}[shift={(\dx,0)}]
+      \node at (0,-0.5) {row $j$};
+      \node at (0,-1.5) {row $k$};
+      \node at (1.85,0.3) {axis $i$};
+      \node at (4.15,0.3) {axis $h$};
+      \draw (0.85,0)--(5.15,0)--(5.15,-2)--(0.85,-2)--cycle;
+      \draw[thin] (3,0)--(3,-2) (0.85,-1)--(5.15,-1);
+      \node at (1.85,-0.5) {$D_{ji}$};
+      \node at (4.15,-0.5) {$D_{jh}$};
+      \node at (1.85,-1.5) {$D_{ki}$};
+      \node at (4.15,-1.5) {$D_{kh}$};
+      \ifnum\diag=0
+        \draw[ink,thick] (1.85,-0.5) ellipse (.68 and .34)
+                         (4.15,-1.5) ellipse (.68 and .34);
+      \else
+        \draw[ink,thick] (4.15,-0.5) ellipse (.68 and .34)
+                         (1.85,-1.5) ellipse (.68 and .34);
+      \fi
+    \end{scope}
+  }
+  \draw[->,thick] (5.35,-1) -- node[above] {swap} (6.65,-1);
+\end{tikzpicture}
+\caption{Two transversals differing on axes $i,h$ only.
+The circled entries supply the two factors that change.
+All other factors in~(\mainref{eq:transversal}{14}) cancel.}
+\label{fig:rectangle}
+\end{figure}
+
+\subsection{Recovering the factors from their kernels}\label{sec:realize}
+
+It remains to show that these constraints suffice. The shifts
+in~\eqref{eq:shifts} suggest changing each variable separately so
+that every column has the same list of kernel directions. In these
+coordinates we can recover the coefficient of a row by choosing
+inputs that annihilate every other row.
+
+\begin{lemma}[Interpolation on prescribed lines]\label{lem:prescribed}
+Let $t\ge1$, let $\mu\in K^\vee$ be nonzero, and let
+$u_1,\ldots,u_t\in K^\times$ have distinct directions with
+$\mu(\prod_j u_j)=0$. Define
+\begin{equation}\label{eq:weights}
+ \varphi_j(z)=\mu\left(z\prod_{k\ne j}u_k\right),
+ \qquad
+ w_j=\left(\prod_{k\ne j}\varphi_j(u_k)\right)^{-1}.
+\end{equation}
+Then $\kappa(\varphi_j)=[u_j]$, each $w_j$ exists and is nonzero,
+and for all $y_i\in K$,
+\begin{equation}\label{eq:prescribed}
+            \mu\left(\prod_{i=1}^t y_i\right)
+             =\sum_{j=1}^t w_j\prod_{i=1}^t\varphi_j(y_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Lemma~\mainref{lem:pairing}{1.1} gives $\varphi_j\ne0$. This form vanishes at
+$u_j$, so it is nonzero on all the other representatives.
+This proves the assertions on the directions and weights.
+
+Fix $t-r$ of the inputs to distinct members of the list
+$u_1,\ldots,u_t$. We prove the identity for the remaining $r$
+free inputs by induction on $r$, starting at $r=1$. Both expressions are
+unchanged by reordering the inputs. For $r=1$, suppose $u_j$ is
+the missing representative and $z$ is free. Only row $j$ can
+contribute. The proposed identity reduces to
+\[
+     \varphi_j(z)=w_j\left(\prod_{k\ne j}\varphi_j(u_k)\right)\varphi_j(z),
+\]
+which explains the choice of $w_j$.
+
+For $r\ge2$ hold all but one free input fixed. Both expressions
+are linear forms in that input. Evaluate at two distinct unused
+representatives. Each evaluation leaves $r-1$ free inputs, so the
+two expressions agree by induction. Lemma~\mainref{lem:rays}{8.7} gives
+agreement for every value of the chosen input. Taking $r=t$
+proves~\eqref{eq:prescribed}.
+\end{proof}
+
+\begin{theorem}[Realization of kernel arrays]\label{thm:realize}
+Let $t\ge2$. An array $D\in G^{t\times t}$ is the array of kernel
+directions of a length-$t$ decomposition of $Z_{t,\lambda}$ if and
+only if its entries are distinct in each column and it
+satisfies~(\mainref{eq:transversal}{14}) with $c=\kappa(\lambda)$.
+Equivalently it has the form~\eqref{eq:shifts} with distinct $b_j$.
+\end{theorem}
+
+\begin{proof}
+Lemmas~\mainref{lem:transversal}{8.8} and~\ref{lem:rectangle} give necessity.
+Conversely suppose~\eqref{eq:shifts} holds with distinct $b_j$.
+Choose representatives $u_j,a_i\in K^\times$ of $b_j,g_i$
+respectively. Set $A=\prod_i a_i$ and $\mu(z)=\lambda(Az)$.
+Then $\mu\ne0$ and $\mu(\prod_j u_j)=0$, since
+$[A\prod_j u_j]=c$. Apply Lemma~\ref{lem:prescribed} with
+$y_i=x_i/a_i$. This yields
+\begin{equation}\label{eq:realization}
+  \lambda\left(\prod_i x_i\right)
+       =\sum_{j=1}^t w_j\prod_{i=1}^t\varphi_j(x_i/a_i).
+\end{equation}
+Absorb $w_j$ into the first factor in row $j$.
+All factors are nonzero, with kernel directions
+$[a_i u_j]=b_jg_i=D_{ji}$ as required.
+\end{proof}
+
+Equation~\eqref{eq:realization} leaves an apparent choice of
+representatives and coefficients. We show exactly what the
+kernel array forgets.
+
+\begin{lemma}[Uniqueness with the rows ordered]\label{lem:unique}
+Two length-$t$ decompositions as in Theorem~\ref{thm:realize}
+have identical ordered kernel arrays if and only if one is obtained
+from the other by multiplying the factors in each row by elements
+of $F^\times$ whose product in that row is one.
+\end{lemma}
+
+\begin{proof}
+Such rescalings preserve the kernels. Conversely, equal kernel
+directions give proportional factors by Lemma~\mainref{lem:rays}{8.7}.
+To find the product of the proportionality constants in row $j$,
+isolate this row. For $i\ne j$ take $x_i\ne0$ in the kernel of
+$\ell_{ii}$, and choose $x_j$ with $\ell_{jj}(x_j)=1$.
+All other rows vanish in both expressions. Every factor of row $j$
+is nonzero at this tuple by distinctness within each column.
+Comparing the two values of $Z_{t,\lambda}$ and cancelling the
+surviving product proves the assertion.
+\end{proof}
+
+\subsection{Classification and enumeration}\label{sec:enumerate}
+
+\begin{definition}\label{def:equivalence}
+For a fixed $\lambda$, we identify two length-$t$ decompositions
+of $Z_{t,\lambda}$ if there are a permutation $\sigma$ of the rows
+and scalars $v_{ij}\in F^\times$ such that
+\[
+ \ell'_{ij}=v_{ij}\ell_{i,\sigma(j)}\quad\text{and}\quad
+ \prod_{i=1}^t v_{ij}=1\quad\text{for each }j .
+\]
+The axes remain labelled, including the one paired with the output.
+We take no further quotient by permutations or changes of variables.
+Write $\mathcal D_t(\lambda)$ for the set of classes.
+\end{definition}
+
+The same row permutation must act on all columns. This is why
+forgetting the order of the first column still leaves enough
+information to recover a decomposition from the shifts.
+
+\begin{proposition}[Coordinates for the arrays]\label{prop:coordinates}
+For any abelian group $G$, any fixed $c\in G$ and $t\ge2$, consider
+arrays with distinct entries within each column and transversal
+products~(\mainref{eq:transversal}{14}). Their classes under row permutations
+are in bijection with
+\begin{equation}\label{eq:coordinates}
+                 \{B\subseteq G:\# B=t\}\times G^{t-2}.
+\end{equation}
+Here $\# B=t$ means that $B$ has exactly $t$ elements.
+For finite $G$ of order $m$ the number of classes is
+$\binom mt m^{t-2}$.
+\end{proposition}
+
+\begin{proof}
+Use~\eqref{eq:shifts}. Take $B$ to be the set of entries in column
+one, and record $g_3,\ldots,g_t$. These ratios are independent of
+the chosen row by~\eqref{eq:rectangle}. The only remaining shift
+is determined by
+\[
+              g_2=c\left(\prod_{b\in B} b
+                            \prod_{i=3}^t g_i\right)^{-1}.
+\]
+This also works when $t=2$, with no free shifts. Conversely, given
+these data, list $B$ in any order and set $D_{ji}=b_jg_i$, taking
+$g_1=1$ and the above value of $g_2$. Each column has distinct
+entries. Every transversal uses each $b_j$ and each $g_i$ once,
+so its product is $c$. Two arrays with the same data can be matched
+row by row using their first columns, after which every entry agrees.
+For finite $G$ we count the subsets $B$ and the independent choices
+of the $t-2$ shifts.
+\end{proof}
+
+\begin{theorem}[Classification and count]\label{thm:enumerate}
+Let $K/F$ be quadratic and fix $\lambda\ne0$. For $t\ge2$ there is a
+bijection
+\[
+  \mathcal D_t(\lambda)\ \simeq\
+        \{B\subseteq K^\times/F^\times:\#B=t\}
+           \times (K^\times/F^\times)^{t-2}.
+\]
+If $\#F=q$, then
+\begin{equation}\label{eq:number}
+          \#\mathcal D_t(\lambda)=\binom{q+1}{t}(q+1)^{t-2}.
+\end{equation}
+For $t=1$ there is exactly one class, even for an arbitrary extension
+and an arbitrary functional.
+\end{theorem}
+
+\begin{proof}
+Pass from a decomposition to its kernel array up to row permutation.
+Theorem~\ref{thm:realize} gives surjectivity onto the arrays of
+Proposition~\ref{prop:coordinates} with $c=\kappa(\lambda)$.
+After matching the rows, Lemma~\ref{lem:unique} identifies exactly
+the rescalings in Definition~\ref{def:equivalence}. This gives the
+bijection. The count follows from $\#G=q+1$ by Lemma~\mainref{lem:rays}{8.7}.
+For $t=1$ the sole factor must equal $\lambda$.
+\end{proof}
+
+For example, with the functional fixed, the counts at
+$(q,t)=(2,3),(3,3),(3,4)$ are $3,16,16$, respectively.
+At $(3,3)$ we choose three of four directions and one of four shifts.
+At $(3,4)$ every column contains all four directions.
+The first column labels the rows. The two free shifts record how the
+entries of columns three and four match those labels.
+For $t>q+1$ the binomial coefficient is zero. The count concerns length $t$.
+The shortest formulas beyond this range are longer.
+
+\section{An elementary bound from repeated labels}\label{sec:gap}
+
+Keep $[K:F]=2$, $\#F=q$ and $\lambda\ne0$.
+We give another approach to the first step beyond interpolation.
+Here we use repeated kernel labels,
+simultaneous substitutions and the kernel identities at the
+linear bound (Lemmas~\mainref{lem:transversal}{8.8} and~\ref{lem:rectangle}).
+This recovers doubling for $q=2,3$ without the partial product spaces.
+We resume the notation of Lemma~\mainref{lem:cover}{9.1} with $s$ rows
+and $t$ axes.
+
+For $s=t+1$, one axis can cover at most two rows and two axes
+at most three. The next lemma violates one of these limits.
+
+\begin{lemma}[Two extra rows]\label{lem:twoextra}
+In any array with $t\ge4$ columns and $s$ rows using at most $s-2$
+labels, one can cover at least $k+2$ rows by choosing one label in
+each of $k$ columns, for some $k\in\{1,2\}$.
+\end{lemma}
+
+\begin{proof}
+If a label occurs at least three times in one column, use that
+column alone. Otherwise, in each column find two rows carrying
+the same label by the pigeonhole principle. Remove one of them.
+There are still $s-1$ rows and at most $s-2$ labels, so we find
+a second pair. It cannot use the other member of the first pair,
+since that would give a triple. Thus each column supplies two
+disjoint pairs.
+
+Suppose no two pairs from different columns are disjoint. Write
+the selected pairs in the first column as $\{a,b\}$ and $\{c,d\}$.
+In every other column, each selected pair must meet both of these
+sets. Its two endpoints must therefore lie one in each set.
+As the two pairs in a column are disjoint, they partition the
+same four rows. The partner of $a$ is either $c$ or $d$.
+There are at least three other columns, so two use the same partner.
+Taking the pair containing $a$ from one and the complementary pair
+from the other contradicts the supposition. Thus two columns
+can cover four different rows.
+\end{proof}
+
+\begin{theorem}[Two extra terms]\label{thm:gap2}
+Let $\#F=q$. For every $t\ge q+2$,
+\[
+              R_t\ge t+2,\qquad
+              q+4\le R_{q+2}\le 2(q+1).
+\]
+For $q=2$ we obtain $R_4=6$.
+\end{theorem}
+
+\begin{proof}
+If $R_t\le t+1$, append zero rows as needed to obtain $s=t+1$
+rows. There are $q+1\le s-2$ labels and $t\ge4$ columns.
+Lemma~\ref{lem:twoextra} contradicts~(\mainref{eq:cover}{15}), since
+$k+2>s-t+k$. At $t=q+2$ use the upper bound from
+Theorem~\mainref{thm:threshold}{8.5}. The two bounds agree for $q=2$.
+\end{proof}
+
+\subsection{When three rows have a common kernel}\label{sec:triple}
+
+Let $\#F=q\ge3$ and write $m=q+1$, so $m\ge4$.
+At the first arity beyond the threshold, a decomposition with
+two extra rows would have $m+1$ axes and $m+3$ rows.
+Theorem~\ref{thm:gap2} would make it shortest.
+Inequality~(\mainref{eq:cover}{15}) allows a kernel direction to occur
+three times on one axis. In this case a single substitution
+would leave exactly $m$ rows on $m$ axes. We can therefore use the
+classification \emph{at} the threshold to constrain the formula
+\emph{beyond} it.
+
+\begin{proposition}\label{prop:triple}
+If $Z_{m+1,\lambda}$ has a decomposition of length $m+3$,
+no nonzero substitution on any one axis annihilates three
+different rows.
+\end{proposition}
+
+\begin{proof}
+Suppose three rows, indexed by a set $A$, vanish in this way.
+Put the chosen variable first and call it $z$. The other $m$
+variables will be $x_1,\ldots,x_m$. We work throughout with
+nonzero factors by Lemma~\mainref{lem:nonzero}{9.2}.
+
+\smallskip\noindent
+\emph{Aligning the other rows.}
+Fix $z$ at the given nonzero value. No fourth row vanishes,
+by~(\mainref{eq:cover}{15}). Absorbing the resulting nonzero coefficients
+into the surviving rows preserves their kernel directions and gives
+a length-$m$ decomposition on $m$ variables for a nonzero functional.
+By Lemmas~\mainref{lem:transversal}{8.8} and~\ref{lem:rectangle}, its kernel
+array has the form $b_jg_i$ for $j\notin A$ and $1\le i\le m$.
+
+Return to the original $m+3$ rows with $z$ free.
+Replace $x_i$ by $a_i x_i$ with $[a_i]=g_i$. Write $h_j$ for
+the factor in $z$ and $f_{ji}$ for the transformed factor in row
+$j$ on axis $i$. We obtain
+\begin{equation}\label{eq:aligned}
+    \lambda'\left(z\prod_{i=1}^{m}x_i\right)=
+       \sum_{j=1}^{m+3} h_j(z)\prod_{i=1}^{m} f_{ji}(x_i),
+       \qquad \lambda'(v)=\lambda\left(v\prod_i a_i\right).
+\end{equation}
+Here $\lambda'\ne0$. For every $j\notin A$ the $m$ forms $f_{ji}$
+now have the same kernel direction $b_j$ and hence are proportional.
+The product in that row is unchanged by exchanging any two $x_i$.
+
+\smallskip\noindent
+\emph{The three remaining rows.}
+Write $p_i(a)=\kappa(f_{ai})$ for $a\in A$. Assign the $m$ directions
+of $G$ bijectively to the $m$ variables $x_i$ and substitute nonzero
+representatives. Every row outside $A$ vanishes. At least one row
+in $A$ must avoid all its assigned kernel directions, since otherwise
+the right side would vanish for every $z$ while the left side is a
+nonzero linear form in $z$.
+
+Write $A=\{a,b,c\}$. If $p_i(a)=p_i(b)=u$, we must have
+\begin{equation}\label{eq:survive}
+       p_i(c)\ne u,\qquad p_j(c)=u\quad\text{for every }j\ne i .
+\end{equation}
+Indeed, assign $u$ to axis $i$. If $p_i(c)=u$ all three rows vanish.
+If $p_j(c)\ne u$ for some $j\ne i$, assign $p_j(c)$ to $j$ and
+complete the assignment bijectively. Again all three rows vanish.
+
+Among the $m$ axes $x_1,\ldots,x_m$, at most one has a repeated
+direction among the three rows.
+To see this, suppose $a,b$ agree on axis $i$ as above and another
+pair agrees on axis $j\ne i$. If that pair is again $a,b$, apply
+\eqref{eq:survive} to a third axis. The two repeated values must
+coincide, but then $p_j(c)=u$ makes a triple on $j$.
+Otherwise interchange $a,b$ if needed so that the new pair is $a,c$.
+Its value is $p_j(c)=u$. On two distinct axes $r,s$ outside
+$\{i,j\}$, both $b$ and $c$ now have direction $u$
+by~\eqref{eq:survive}. Applying the same rule to $b,c$ on $r$
+forces $p_s(a)=u$, another triple.
+
+\smallskip\noindent
+\emph{Exchanging two variables.}
+We will use two columns with distinct entries on $A$ to keep
+two of its rows zero throughout a swap.
+Take $i$ to be the exceptional axis, or any axis if there is none.
+For $j\ne i$, choose distinct $r,s$ outside $\{i,j\}$.
+The three directions on $A$ are distinct within each of $r$ and $s$.
+If $p_i(a)\ne p_j(a)$ for some $a\in A$, denote the other
+two rows by $b,c$ and make the following choices.
+Use direction $p_i(a)$ at $x_j$, and directions $p_r(b),p_s(c)$ at
+$x_r,x_s$ respectively, with nonzero representatives in each case.
+Choose $z$ and all remaining inputs so that row $a$ is nonzero.
+This is possible since the three specified factors in that row
+are nonzero at these values and every other form there is nonzero.
+
+Swap $x_i$ and $x_j$. As Table~\ref{tab:swap} shows, the factor
+in row $a$ on axis $i$ now evaluates to zero. Every other row
+has the same contribution as before. This contradicts
+the symmetry of the left side of~\eqref{eq:aligned}.
+Thus each of the three rows also has constant direction across
+the $m$ axes. Assigning every direction once now kills all rows,
+contradicting the survival condition on $A$.
+\end{proof}
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\textbf{Row} & \textbf{Before exchanging $x_i,x_j$}
+             & \textbf{After exchanging $x_i,x_j$}\\\hline
+$a$ & Nonzero & Zero on axis $i$ since $[x_j]=p_i(a)$ before the swap\\
+$b$ & Zero on axis $r$ & Zero on axis $r$\\
+$c$ & Zero on axis $s$ & Zero on axis $s$\\
+$j'\notin A$ & $v_{j'}$ & $v_{j'}$ by alignment
+\end{tabular}
+\caption{Contributions in~\eqref{eq:aligned}, with $v_{j'}$ denoting
+the contribution of row $j'$ before the swap. The directions
+$p_r(b)$ and $p_s(c)$ keep rows $b,c$ zero. Only row $a$ changes.}
+\label{tab:swap}
+\end{table}
+
+\Needspace{4\baselineskip}
+\subsection{Five matchings and the stronger gap}\label{sec:matching}
+
+Consider again the proposed $m+3$ rows on $m+1$ axes. Each
+column has at most $m$ labels. Since Proposition~\ref{prop:triple}
+excludes triples, each column supplies at least three disjoint
+pairs of rows with repeated labels. Three disjoint pairs from
+three different columns would cover six rows, whereas
+(\mainref{eq:cover}{15}) allows only five.
+
+Regard each pair as an edge on the rows and give it the colour
+of its column. We can use five colours even at $q=3$, since
+$m+1=q+2\ge5$. We seek three disjoint edges of distinct colours.
+For the setting of the following lemma compare $n=3$ in
+\cite[Conjecture~1.5]{ABC}. We give a direct proof for general graphs.
+
+\begin{lemma}[Five matchings]\label{lem:rainbow}
+Given five matchings of three edges each on a common vertex set,
+there are three pairwise disjoint edges from three different matchings.
+The matchings need not be distinct.
+\end{lemma}
+
+\begin{proof}
+Call the matchings colours and suppose no such choice exists.
+Two observations will be used repeatedly. In any colour, at
+least one edge misses a given edge $e$, since $e$ has only two
+endpoints. Also, if two edges of different colours both miss an
+edge of a third colour, they must meet each other.
+
+We will also use the following observation about two disjoint
+edges $a,b$. Edges meeting both are drawn from the four possible
+connections between the two endpoints of $a$ and the two of $b$.
+Three such connections that pairwise meet must include a repetition.
+Indeed, two distinct intersecting connections use one common
+endpoint on one side and both endpoints on the other. A third
+meeting both must use the common endpoint and so repeats one
+of them.
+
+\smallskip\noindent
+\emph{An edge belongs to at most two colours.}
+Suppose $e$ belongs to three colours. From each of these colours
+remove $e$, leaving two disjoint edges. From a fourth colour choose
+an edge $f$ missing $e$. Any two edges from different remaining
+pairs must meet, since a third colour can supply $e$. Likewise
+$f$ must meet both edges of each pair, since $e$ is available
+in one of the other two colours. Fix one pair $a,b$ and
+choose one edge from each of the other two pairs. These two edges
+and $f$ are three pairwise intersecting connections between $a$
+and $b$. Two must coincide. At least one of the coincident edges
+comes from a pair, so its partner is disjoint from the other copy.
+But that partner must meet the other copy, whether the copy is $f$
+or belongs to the other pair. This is a contradiction.
+
+Consequently a colour can share edges with at most one other
+colour. If it shared two different edges with two different
+colours, pick the shared edges from those colours and the third
+edge from the original one. They would be disjoint
+and have three different colours.
+
+\smallskip\noindent
+\emph{Reduction to three colours.}
+We seek three colours $P,Q,T$ such that $Q,T$ have no common
+edge and every edge of $Q$ or $T$ meets two edges of $P$.
+
+First suppose that no two colours share an edge. If an edge $e$
+of one colour misses two edges $a,b$ of another, choose an edge
+missing $e$ from each of the three remaining colours. These three
+choices pairwise meet, and each meets both $a$ and $b$. The
+observation about connections forces a repetition. Hence any
+three colours have the required property.
+
+Otherwise let $P,P'$ share an edge $e$. We claim they share
+a second edge. Choose an edge missing $e$ from each of the other
+three colours. These choices pairwise meet. They also meet both
+other edges of $P$, using $e$ in $P'$, and similarly both other
+edges of $P'$. At least two choices are distinct, since no edge
+belongs to three colours. Write them as $\{x,y\}$ and $\{x,z\}$
+with $y\ne z$. To meet both disjoint edges of $P$ other than $e$,
+they must have $x$ in one and $y,z$ in the other. Thus $\{y,z\}$
+belongs to $P$ and by the same reasoning to $P'$.
+
+Now every edge of a colour outside $P,P'$ meets at least two
+edges of $P$. Otherwise it misses two edges of $P$. As $P$ shares
+at least two of its three edges with $P'$, one missed edge can be
+taken from $P'$ and the other from $P$, a contradiction.
+Among the three outside colours we can select $Q,T$ with no common
+edge, since each colour shares edges with at most one other.
+
+\smallskip\noindent
+\emph{The final obstruction.}
+Write $P=\{E_1,E_2,E_3\}$. For each $r$ choose edges $Q_r,T_r$
+from $Q,T$ that miss $E_r$. They each join the two remaining
+members of $P$, since they have to meet two edges of $P$.
+In particular the three $Q_r$ are distinct and
+so are the three $T_r$. Since $Q_r,T_r$ miss $E_r$ they must meet,
+and since they are distinct they meet at exactly one endpoint.
+
+As in Figure~\ref{fig:triangle}, represent each $E_i$ by a vertex
+of a triangle. For each side, mark the end where the corresponding
+$Q_r,T_r$ meet. If a side marks $E_i$, the edges from $Q$ and $T$
+on the other incident side must both use the other endpoint
+of $E_i$ by disjointness within each colour. Thus either both sides
+mark $E_i$ or neither does. This makes the number of marks even,
+whereas there is exactly one mark per side.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\small,>=stealth]
+  \node[circle,draw,inner sep=4pt] (a) at (0,0) {$E_1$};
+  \node[circle,draw,inner sep=4pt] (b) at (4.3,0) {$E_2$};
+  \node[circle,draw,inner sep=4pt] (c) at (2.15,2) {$E_3$};
+  \draw (a)--node[below] {$Q_3,T_3$}(b);
+  \draw (a)--node[above left] {$Q_2,T_2$}(c);
+  \draw (b)--node[above right] {$Q_1,T_1$}(c);
+  \begin{scope}[xshift=1.5cm]
+  \draw[thin] (5.85,.9)--(6.55,.9);
+  \node at (5.85,.9) [circle,fill,inner sep=1.9pt] {};
+  \node at (6.55,.9) [circle,fill,inner sep=1.9pt] {};
+  \node at (6.2,1.24) {$E_i$};
+  \draw[ink,thick] (5.85,.9)--(4.95,1.95) (6.55,.9)--(7.45,1.95);
+  \draw[ink,thick,dashed] (5.85,.9)--(4.95,-.15) (6.55,.9)--(7.45,-.15);
+  \node at (5,2.18) {$Q_r$};
+  \node at (7.45,2.18) {$Q_s$};
+  \node at (5,-.38) {$T_r$};
+  \node at (7.45,-.38) {$T_s$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The triangle in Lemma~\ref{lem:rainbow} (left) and the
+local rule at a vertex $E_i$ (right). The side opposite $E_r$
+represents $Q_r,T_r$. If these edges meet at one
+endpoint of $E_i$, then $Q_s,T_s$ must meet at the other.
+The indices $i,r,s$ are distinct.}
+\label{fig:triangle}
+\end{figure}
+
+Return to $m=q+1\ge4$. Each colour now corresponds to one of the
+$m+1$ variables in the proposed short decomposition.
+
+\begin{lemma}\label{lem:firstgap}
+For $q\ge3$ we have $R_{m+1}\ge m+4$.
+\end{lemma}
+\begin{proof}
+If the bound failed, Theorem~\ref{thm:gap2} would give a decomposition
+of length $m+3$. By Proposition~\ref{prop:triple}, each label occurs
+at most twice in each column. In a fixed column mark one row for
+each label that occurs. At least three rows are unmarked, since
+there are only $m$ labels. Pair each unmarked row with the marked
+one carrying its label. No triples occur, so the pairs are disjoint.
+
+Take five columns, possible since $m+1\ge5$, and choose three pairs
+in each. Lemma~\ref{lem:rainbow} gives disjoint pairs from three
+different columns. Choosing the corresponding labels covers six
+rows on three axes. Lemma~\mainref{lem:cover}{9.1} allows at most
+$(m+3)-(m+1)+3=5$, a contradiction.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{theorem}[Rank beyond the threshold]\label{thm:gap3}
+If $\#F=q\ge3$, then
+\[
+   R_t\ge t+3\quad(t\ge q+2),\qquad
+   q+5\le R_{q+2}\le 2(q+1).
+\]
+In particular $R_5=8$ for $q=3$.
+\end{theorem}
+\begin{proof}
+At $t=q+2$ combine Lemma~\ref{lem:firstgap} and
+Theorem~\mainref{thm:threshold}{8.5}. The bounds agree when $q=3$.
+Each further variable increases the rank by at least one by
+Theorem~\mainref{thm:growth}{4.1}, preserving the lower bound $R_t-t\ge3$.
+\end{proof}
+
+\section{Support bounds in arbitrary degree}\label{sec:degree}
+
+We now allow arbitrary finite degree $d=[K:F]$ and assume
+$\#F=q$ and $\lambda\ne0$. For $n\ge2$ the criterion in
+Theorem~\mainref{thm:simple}{7.1} has a second proof over finite fields
+that avoids the general classification. To see what needs proving,
+first compare interpolation with the Griesmer recurrence from
+Section~\mainref{sec:growth}{4}. This narrows the question to at most
+one undecided input count.
+
+\begin{corollary}[Comparing the two bounds]\label{cor:divisibility}
+Let $\#F=q$, $d\ge2$ and $n\ge0$. Then
+\[
+ n\le\left\lfloor\frac q{d-1}\right\rfloor
+ \quad\Longrightarrow\quad R_{n+1}=1+n(d-1)
+ \quad\Longrightarrow\quad n\le\left\lceil\frac q{d-1}\right\rceil .
+\]
+The outer bounds differ by at most one. One of these two integers
+is a threshold $k$ such that for every $n\ge0$,
+$R_{n+1}=1+n(d-1)$ if and only if $n\le k$. If $d-1$ divides $q$,
+then
+\[
+    R_{n+1}=1+n(d-1)\quad\Longleftrightarrow\quad n(d-1)\le q .
+\]
+\end{corollary}
+\begin{proof}
+The first implication is Proposition~\mainref{prop:generalnodes}{4.6}.
+For the second, suppose $R_{n+1}=1+n(d-1)$.
+For $n\ge1$, Corollary~\mainref{cor:necessary}{4.5} gives $(n-1)(d-1)<q$,
+so $n-1<q/(d-1)$ as required.
+For $n=0$ the upper bound on $n$ is automatic.
+The ceiling exceeds the floor by at most one. If the linear bound is
+attained at the ceiling, take it as $k$. Otherwise take the floor,
+since any integer below the ceiling is at most the floor. When $d-1$ divides $q$, the two choices coincide.
+\end{proof}
+
+These two possibilities describe what follows from interpolation
+and the Griesmer bound alone. We next distinguish them for
+$n\ge3$ by using several columns together.
+
+\subsection{A common coordinate for the rows}\label{sec:sharp}
+
+Suppose the two bounds in Corollary~\ref{cor:divisibility} differ.
+Can the larger input count attain equality? If that count is at
+least three, we can rule it out by assigning distinct field elements
+to all but one row of a decomposition attaining the linear bound. In degree two, one column already assigns
+distinct directions to the rows. In higher degree we can force a
+column to vanish on a prescribed set of rows. We will vary that
+set and compare the resulting coordinates, using a second column
+to pass between choices.
+
+Mirandola and Z\'emor~\cite[Theorems~2.5 and~4.2]{MZ} bound the
+dimension of code products. For maximum distance separable codes
+of dimensions at least two they obtain common evaluation points
+at equality when the product has codimension at least two.
+In degree $d\ge3$ our
+self-contained proof of necessity compares four rows of~(\mainref{eq:decomp}{2}).
+We need two additional axes for this comparison. This is where
+$n\ge3$ enters, since we have $n+1$ axes in all.
+
+\begin{lemma}[Restricting two columns]\label{lem:shortening}
+Let $[K:F]=d$ be finite, $\lambda\ne0$, $n\ge3$ and
+$s=1+n(d-1)$. Consider a decomposition of $Z_{n+1,\lambda}$ of
+length $s$. On any axis a nonzero input annihilates at most $d-1$
+rows, and we can prescribe exactly which $d-1$ rows it annihilates.
+
+Suppose also that $d\ge3$. Write $f_j=\ell_{1j}$ and $g_j=\ell_{2j}$,
+and put
+\[
+ U_S=\{u\in K:f_j(u)=0\text{ for all }j\in S\},\qquad
+ V_T=\{v\in K:g_j(v)=0\text{ for all }j\in T\}.
+\]
+For any pairwise disjoint sets of rows $S,T,W$ with
+$\#S=\#T=d-2$ and $\#W=4$, there are $w_j\in F^\times$
+for $j\in W$ such that
+\begin{equation}\label{eq:fourrows}
+       \sum_{j\in W} w_j f_j(u)g_j(v)=0
+        \qquad(u\in U_S,\ v\in V_T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On any axis,~(\mainref{eq:axis}{6}) leaves at least $R_n\ge 1+(n-1)(d-1)$
+nonzero evaluations, so at most $d-1$ vanish. Any $d-1$ forms in
+the column have a nonzero common kernel vector by dimension.
+It annihilates precisely the prescribed rows.
+
+For the second assertion, $u\in U_S$ and $v\in V_T$ already
+annihilate the rows of $S$ and $T$. Outside $S\cup T\cup W$ there are
+\[
+ s-2(d-2)-4=(d-2)+(n-3)(d-1)
+\]
+rows. Partition these into a set $C$ of size $d-2$ and blocks
+$B_i$ of size $d-1$ for $5\le i\le n+1$. On each such axis $i$
+take $p_i\ne0$ annihilating exactly the rows of $B_i$.
+
+The third and fourth axes remain available. We want to change
+their inputs while keeping the product fixed, so that subtraction
+of the two decompositions gives zero. We also want at least one
+row of $W$ to contribute a nonzero coefficient.
+
+Take distinct $a,b\in W$. On axis three choose $x,y\ne0$
+annihilating exactly $C\cup\{a\}$ and $C\cup\{b\}$, respectively.
+On axis four choose $r\ne0$ annihilating exactly $C\cup\{b\}$,
+and put $z=x^{-1}r$. Subtract the identities with $(y,xz)$ and
+$(x,yz)$ on these two axes. Their left sides agree. On the right
+all rows outside $W$ vanish, giving~\eqref{eq:fourrows} with
+\[
+ w_j=\bigl(\ell_{3j}(y)\ell_{4j}(xz)
+           -\ell_{3j}(x)\ell_{4j}(yz)\bigr)
+                     \prod_{i=5}^{n+1}\ell_{ij}(p_i).
+\]
+In particular $w_a\ne0$. Indeed $\ell_{3a}(x)=0$, while
+$\ell_{3a}(y)$, $\ell_{4a}(xz)=\ell_{4a}(r)$ and every factor
+in the last product are nonzero.
+
+If $w_e=0$ for another $e\in W$, write $W=\{a,e,j,k\}$.
+On the first two axes take inputs annihilating exactly
+$S\cup\{j\}$ and $T\cup\{k\}$, respectively.
+Only the term at $a$ survives in~\eqref{eq:fourrows}, a contradiction.
+\end{proof}
+
+The relation on four rows allows us to compare two ratios.
+The following proposition isolates the argument. The vector space
+need no longer be a field.
+
+\begin{proposition}[A projective coordinate]\label{prop:projective}
+Let $J$ be a finite set with $\#J\ge 4+3(d-2)$, $d\ge3$.
+Let $f_j,g_j$ for $j\in J$ be two families of linear forms on a
+vector space over a field $F$ of order $q$. Assume that no nonzero
+vector annihilates $d$ members of the first family. For each of
+the two families separately, assume that any $d-1$ labels can be
+prescribed as the exact zero set of a nonzero vector.
+Suppose further that~\eqref{eq:fourrows}
+holds with all coefficients nonzero for every choice of pairwise
+disjoint $S,T,W\subseteq J$ of sizes $d-2,d-2,4$, with $U_S,V_T$
+defined as above. Then $\#J\le q+1$.
+\end{proposition}
+
+\begin{proof}
+Fix three distinct labels $a,b,c\in J$. We will assign a field
+element to each $j\ne b$, using $a$ and $c$ to mark $0$ and $1$.
+We first do this away from an auxiliary set $S$ of size $d-2$
+disjoint from $\{a,b,c\}$, then show that the choice of $S$
+does not matter.
+
+\smallskip\noindent
+\emph{Coordinates for one choice.}
+For $e=a,b$, choose $A_e$ on which precisely the $f$-forms in
+$S\cup\{e\}$ vanish. These choices depend on $S$. Put
+\begin{equation}\label{eq:coordinate}
+ X_S(j)=\frac{f_j(A_a)f_c(A_b)}{f_j(A_b)f_c(A_a)}
+       \qquad(j\notin S\cup\{b\}).
+\end{equation}
+The denominator is nonzero by construction, and
+$X_S(a)=0$, $X_S(c)=1$. For any $T$ of size $d-2$ disjoint
+from $\{a,b,c\}$ define $B_e$ and $Y_T(j)$ in the same way,
+using $g$ in place of $f$.
+
+For fixed $S$, the coordinate $X_S$ is injective.
+If $X_S(j)=X_S(k)$ for distinct $j,k$, then the vector
+\[
+                f_j(A_b)A_a-f_j(A_a)A_b
+\]
+is annihilated by every form indexed by $S\cup\{j,k\}$.
+For $k$ this follows by cancelling the common nonzero $c$-factors
+and cross-multiplying. Yet $f_b$ is nonzero on this vector, as
+$f_j(A_b)f_b(A_a)\ne0$ and $f_b(A_b)=0$. This contradicts the
+hypothesis on $d$ forms.
+
+\smallskip\noindent
+\emph{Comparing the two columns.}
+Suppose $j\notin\{a,b,c\}$, and $S,T$ are disjoint from each other
+and from $W=\{a,b,c,j\}$. Evaluate~\eqref{eq:fourrows} at
+$(A_a,B_b)$ and $(A_b,B_a)$. Rows $a,b$ drop out in each case, so
+\begin{align*}
+ w_j f_j(A_a)g_j(B_b)&=-w_c f_c(A_a)g_c(B_b),\\
+ w_j f_j(A_b)g_j(B_a)&=-w_c f_c(A_b)g_c(B_a).
+\end{align*}
+All the displayed factors are nonzero. Dividing the two identities
+and rearranging gives $X_S(j)=Y_T(j)$.
+
+\smallskip\noindent
+\emph{Removing the auxiliary set.}
+Let $S,S'$ both avoid $W$. They may overlap. Since
+$\#J\ge4+3(d-2)$ we can choose $T$ of size $d-2$ outside
+$W\cup S\cup S'$. Thus
+\[
+                        X_S(j)=Y_T(j)=X_{S'}(j).
+\]
+At $j=a,c$ the values $0,1$ are already independent of $S$.
+Thus for any $j\ne b$ we can define $X(j)$ by choosing any $S$
+avoiding $\{a,b,c,j\}$ in~\eqref{eq:coordinate}.
+To compare $j,k\ne b$ use a common $S$ avoiding
+$\{a,b,c,j,k\}$. There is room because $4+3(d-2)\ge5+(d-2)$
+for $d\ge3$. Injectivity for this one $S$ gives injectivity of
+$X\colon J\setminus\{b\}\to F$. Hence $\#J\le q+1$.
+\end{proof}
+
+\begin{theorem}[At least three inputs]\label{thm:sharp}
+Let $[K:F]=d$ be finite, $\#F=q$ and $n\ge3$. For every
+nonzero $\lambda\in K^\vee$,
+\[
+            R_{n+1}=1+n(d-1)\quad\Longleftrightarrow\quad n(d-1)\le q .
+\]
+Every formula~(\mainref{eq:output}{3}) for multiplying $n$ inputs has at
+least $1+n(d-1)$ terms, and a formula of this length exists if and
+only if $n(d-1)\le q$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\mainref{prop:generalnodes}{4.6} proves sufficiency for the rank
+equality. Necessity is automatic for $d=1$ and follows from
+Theorem~\mainref{thm:threshold}{8.5} for $d=2$. If $d\ge3$, take a decomposition
+with $s=1+n(d-1)$ rows. By Lemma~\ref{lem:shortening} the first
+two columns satisfy the hypotheses of Proposition~\ref{prop:projective},
+since
+\[
+              s\ge1+3(d-1)=4+3(d-2).
+\]
+Hence $s\le q+1$, as required. Finally, take a coordinate functional
+of a basis of $K$ over $F$. It is nonzero, so Proposition~\mainref{prop:output}{2.2}
+and Theorem~\mainref{thm:growth}{4.1} transfer the conclusion to multiplication.
+\end{proof}
+
+For example, with $d=n=3$, Corollary~\ref{cor:divisibility}
+alone leaves $R_4=7$ possible for $q=5$.
+Theorem~\ref{thm:sharp} gives $R_4\ge8$ for $q=5$ and $R_4=7$
+for $q=7$.
+
+\subsection{Two inputs and the general criterion}\label{sec:bilinear}
+
+Section~\ref{sec:sharp} used two axes to compare coordinates and two
+more to keep a product fixed. Two inputs give us only three axes.
+For reciprocal coordinates on the input side,
+see Winograd~\cite[\S5, (63)--(64)]{W}.
+For $d\ge2$, we show that in any two-input formula~(\mainref{eq:output}{3})
+of length $2d-1$ the output vectors are nonzero and their reciprocals
+lie in a common two-dimensional $F$-subspace of $K$. This step
+works even over an infinite base field.
+
+\begin{proposition}[Reciprocal output vectors]\label{prop:reciprocal}
+Let $[K:F]=d\ge2$ be finite. Suppose $\#J=2d-1$ and
+\[
+          xy=\sum_{j\in J} f_j(x)g_j(y)v_j\qquad(x,y\in K),
+        \qquad f_j,g_j\in K^\vee,\quad v_j\in K .
+\]
+All $v_j$ are nonzero. For any distinct $a,b\in J$ the two
+reciprocals $v_a^{-1},v_b^{-1}$ are nonproportional over $F$,
+and every $v_j^{-1}$ is an $F$-linear combination of them.
+\end{proposition}
+
+\begin{proof}
+A nonzero $x$ cannot annihilate $d$ of the $f_j$. Otherwise choose
+$y\ne0$ annihilating the remaining $d-1$ forms $g_j$, possible by
+dimension. The formula would give $xy=0$. Thus we can choose
+$x\ne0$ annihilating any prescribed $d-1$ of the $f_j$, again by
+dimension, and it annihilates exactly those forms.
+
+Fix $S\subseteq J$ of size $d-2$. For each $k\notin S$ choose $x_k$
+annihilating precisely the forms $f_i$ with $i\in S\cup\{k\}$.
+For distinct $a,b\notin S$, take $y\ne0$ annihilating the $g_i$
+outside $S\cup\{a,b\}$. Only row $b$ can survive for $x_a y$,
+and only row $a$ for $x_b y$. Thus
+\[
+           x_a y=\alpha v_b,\qquad x_b y=\beta v_a
+                                     \qquad(\alpha,\beta\in F^\times),
+\]
+and both output vectors are nonzero. It follows that
+$(x_a v_a)v_b^{-1}=(\alpha/\beta)x_b$. Fix $a$ and put
+$u=x_a v_a$. Applying the comparison to every other index
+outside $S$ gives
+\[
+       X_k=u v_k^{-1},\qquad
+       f_i(X_k)=0\ \Longleftrightarrow\ i\in S\cup\{k\}
+                             \quad(k\notin S).
+\]
+Here $X_a=x_a$.
+
+Now fix arbitrary $a\ne b$ and $j$, and choose $S$ avoiding these
+indices. There is room since $2d-1\ge(d-2)+3$. The argument gives
+nonvanishing of the corresponding output vectors. The input $X_a$
+cannot be a scalar multiple of $X_b$, since only the latter is
+annihilated by $f_b$. Moreover
+\[
+          X_j=\frac{f_b(X_j)}{f_b(X_a)}X_a
+                   +\frac{f_a(X_j)}{f_a(X_b)}X_b .
+\]
+Indeed the difference is annihilated by all $d$ forms indexed by
+$S\cup\{a,b\}$. Cancelling $u$ proves both claims about reciprocals.
+\end{proof}
+
+\begin{theorem}[Two inputs]\label{thm:bilinear}
+Let $[K:F]=d$ be finite, $\#F=q$ and $\lambda\ne0$. Then
+\[
+                     R_3=2d-1\quad\Longleftrightarrow\quad 2(d-1)\le q .
+\]
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from Proposition~\mainref{prop:generalnodes}{4.6}.
+Necessity is automatic for $d=1$. For $d\ge2$, suppose $R_3=2d-1$
+and take a formula of that length by Proposition~\mainref{prop:output}{2.2}.
+Choose two indices $a\ne b$ in Proposition~\ref{prop:reciprocal}.
+For each $j\ne a$, write $v_j^{-1}=c_j v_a^{-1}+e_j v_b^{-1}$
+with $c_j,e_j\in F$. Then $e_j\ne0$. The ratios $c_j/e_j$ are
+distinct, since equal ratios would give proportional reciprocals.
+Thus $2d-2\le q$.
+\end{proof}
+
+For background on this two-input criterion see
+\cite[Theorem~2.2]{Survey}. Combining the two proofs of necessity
+now gives a single criterion for all $n\ge2$.
+
+\begin{theorem}[Attaining the linear bound]\label{thm:allinputs}
+Let $[K:F]=d$ be finite, $\#F=q$ and $n\ge2$.
+For each nonzero $\lambda\in K^\vee$,
+\[
+          R_{n+1}=1+n(d-1)\quad\Longleftrightarrow\quad n(d-1)\le q .
+\]
+Every multiplication formula~(\mainref{eq:output}{3}) has length at least
+$1+n(d-1)$. One of exactly this length exists if and only if
+$n(d-1)\le q$.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:bilinear} for $n=2$ and Theorem~\ref{thm:sharp}
+for $n\ge3$. Taking a nonzero coordinate functional and applying
+Proposition~\mainref{prop:output}{2.2} and Theorem~\mainref{thm:growth}{4.1} gives
+the assertions for multiplication.
+\end{proof}
+
+For example, in degree three over the field of order four, two
+inputs admit a formula with five terms, while three inputs admit
+none with seven. For zero or one input the minimum always attains
+the linear bound by Theorem~\mainref{thm:growth}{4.1}.
+
+\Needspace{4\baselineskip}
+\paragraph{Lean proofs.}
+For Theorem~\ref{thm:enumerate}, the declaration
+\texttt{decompositionEquiv} sends a scalar decomposition class to
+its direction data. For Lemma~\ref{lem:rainbow},
+\texttt{Gap.rainbow} uses five maps from three pairs of endpoints
+to a common vertex set. Each map is injective, while different
+maps can give the same edge. The proof of Theorem~\ref{thm:allinputs}
+in \texttt{rank\_threshold\_two\_or\_more} combines the two-input
+argument with the bound from four rows.
+
+\paragraph{Acknowledgments and AI assistance.}
+We thank the Lean and Mathlib contributors. OpenAI Codex (GPT-6.3 Astra)
+assisted with the proofs, the Lean formalization and the writing of
+these notes. Suggestions from Gemini, GPT and Claude informed the
+analysis of repeated kernels and the exposition.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{ABC} R.~Aharoni, E.~Berger, M.~Chudnovsky, D.~Howard and P.~Seymour,
+Large rainbow matchings in general graphs,
+\href{https://doi.org/10.1016/j.ejc.2019.01.012}{\emph{European J. Combin.}
+\textbf{79} (2019), 222--227}.
+Numbering from \href{https://arxiv.org/abs/1611.03648v5}{arXiv:1611.03648v5}.
+
+\bibitem{Survey} S.~Ballet, J.~Chaumine, J.~Pieltant, M.~Rambaud,
+H.~Randriambololona and R.~Rolland, On the tensor rank of multiplication
+in finite extensions of finite fields and related issues in algebraic geometry,
+\href{https://doi.org/10.1070/RM9928}{\emph{Russian Math. Surveys}
+\textbf{76} (2021), 29--89}. Author order and numbering from
+\href{https://arxiv.org/abs/1906.07456v2}{arXiv:1906.07456v2} (2020).
+
+\bibitem{MZ} D.~Mirandola and G.~Z\'emor,
+Critical pairs for the Product Singleton Bound,
+\href{https://doi.org/10.1109/TIT.2015.2450207}{\emph{IEEE Trans. Inform. Theory}
+\textbf{61} (2015), 4928--4937}. Numbering from
+\href{https://arxiv.org/abs/1501.06419v2}{arXiv:1501.06419v2} (2015).
+
+\bibitem{W} S.~Winograd, On multiplication in algebraic extension fields,
+\href{https://doi.org/10.1016/0304-3975(79)90017-3}{\emph{Theoret. Comput. Sci.}
+\textbf{8} (1979), 359--377}.
+\end{thebibliography}
+\endgroup
+\end{document}

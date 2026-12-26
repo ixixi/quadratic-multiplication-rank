@@ -1,0 +1,699 @@
+module
+
+import QuadraticMultiplication
+
+/-! Inspect the statements and transitive dependencies on axioms of the public API. -/
+
+-- Pairing
+#check QuadraticMultiplication.pair
+#print axioms QuadraticMultiplication.pair
+#check QuadraticMultiplication.pair_apply
+#print axioms QuadraticMultiplication.pair_apply
+#check QuadraticMultiplication.pair_ne_zero
+#print axioms QuadraticMultiplication.pair_ne_zero
+#check QuadraticMultiplication.pair_injective
+#print axioms QuadraticMultiplication.pair_injective
+#check QuadraticMultiplication.pairEquiv
+#print axioms QuadraticMultiplication.pairEquiv
+#check QuadraticMultiplication.existsUnique_multiplier
+#print axioms QuadraticMultiplication.existsUnique_multiplier
+
+-- Rank
+#check QuadraticMultiplication.Decomposes
+#print axioms QuadraticMultiplication.Decomposes
+#check QuadraticMultiplication.Decomposes.scale
+#print axioms QuadraticMultiplication.Decomposes.scale
+#check QuadraticMultiplication.decomposes_one
+#print axioms QuadraticMultiplication.decomposes_one
+#check QuadraticMultiplication.Decomposes.pos
+#print axioms QuadraticMultiplication.Decomposes.pos
+#check QuadraticMultiplication.Decomposes.mono
+#print axioms QuadraticMultiplication.Decomposes.mono
+#check QuadraticMultiplication.decomposes_iff
+#print axioms QuadraticMultiplication.decomposes_iff
+#check QuadraticMultiplication.Decomposes.expand
+#print axioms QuadraticMultiplication.Decomposes.expand
+#check QuadraticMultiplication.decomposes_pow
+#print axioms QuadraticMultiplication.decomposes_pow
+#check QuadraticMultiplication.exists_length
+#print axioms QuadraticMultiplication.exists_length
+#check QuadraticMultiplication.rank
+#print axioms QuadraticMultiplication.rank
+#check QuadraticMultiplication.rank_spec
+#print axioms QuadraticMultiplication.rank_spec
+#check QuadraticMultiplication.Decomposes.rank_le
+#print axioms QuadraticMultiplication.Decomposes.rank_le
+#check QuadraticMultiplication.rank_le_iff
+#print axioms QuadraticMultiplication.rank_le_iff
+#check QuadraticMultiplication.rank_eq
+#print axioms QuadraticMultiplication.rank_eq
+#check QuadraticMultiplication.rank_pos
+#print axioms QuadraticMultiplication.rank_pos
+#check QuadraticMultiplication.rank_one
+#print axioms QuadraticMultiplication.rank_one
+#check QuadraticMultiplication.rank_succ_le
+#print axioms QuadraticMultiplication.rank_succ_le
+
+-- Output
+#check QuadraticMultiplication.MultDecomposes
+#print axioms QuadraticMultiplication.MultDecomposes
+#check QuadraticMultiplication.multDecomposes_iff
+#print axioms QuadraticMultiplication.multDecomposes_iff
+#check QuadraticMultiplication.rank_le_iff_multDecomposes
+#print axioms QuadraticMultiplication.rank_le_iff_multDecomposes
+
+-- Bilinear
+#check QuadraticMultiplication.reciprocal_outputs
+#print axioms QuadraticMultiplication.reciprocal_outputs
+
+-- Contraction
+#check QuadraticMultiplication.contract_rows
+#print axioms QuadraticMultiplication.contract_rows
+#check QuadraticMultiplication.rank_le_support
+#print axioms QuadraticMultiplication.rank_le_support
+#check QuadraticMultiplication.contract_first
+#print axioms QuadraticMultiplication.contract_first
+#check QuadraticMultiplication.Decomposes.contract
+#print axioms QuadraticMultiplication.Decomposes.contract
+#check QuadraticMultiplication.rank_add_le_of_lt
+#print axioms QuadraticMultiplication.rank_add_le_of_lt
+#check QuadraticMultiplication.rank_growth
+#print axioms QuadraticMultiplication.rank_growth
+#check QuadraticMultiplication.rank_succ_ge
+#print axioms QuadraticMultiplication.rank_succ_ge
+#check QuadraticMultiplication.rank_lower
+#print axioms QuadraticMultiplication.rank_lower
+#check QuadraticMultiplication.arity_le_rank
+#print axioms QuadraticMultiplication.arity_le_rank
+#check QuadraticMultiplication.rank_two
+#print axioms QuadraticMultiplication.rank_two
+
+-- Arcs
+#check QuadraticMultiplication.rank_le_axis_support
+#print axioms QuadraticMultiplication.rank_le_axis_support
+#check QuadraticMultiplication.independent_of_minimal_step
+#print axioms QuadraticMultiplication.independent_of_minimal_step
+#check QuadraticMultiplication.independent_of_minimal_length
+#print axioms QuadraticMultiplication.independent_of_minimal_length
+
+-- CrossRatio
+#check QuadraticMultiplication.length_le_card_add_one
+#print axioms QuadraticMultiplication.length_le_card_add_one
+
+-- Shortening
+#check QuadraticMultiplication.no_common_zero
+#print axioms QuadraticMultiplication.no_common_zero
+#check QuadraticMultiplication.exists_exact_zeros
+#print axioms QuadraticMultiplication.exists_exact_zeros
+#check QuadraticMultiplication.shortened_relation
+#print axioms QuadraticMultiplication.shortened_relation
+
+-- Griesmer
+#check QuadraticMultiplication.griesmer_of_support
+#print axioms QuadraticMultiplication.griesmer_of_support
+#check QuadraticMultiplication.rank_griesmer
+#print axioms QuadraticMultiplication.rank_griesmer
+#check QuadraticMultiplication.rank_le_card_of_minimal_step
+#print axioms QuadraticMultiplication.rank_le_card_of_minimal_step
+#check QuadraticMultiplication.size_constraint_of_minimal_length
+#print axioms QuadraticMultiplication.size_constraint_of_minimal_length
+
+-- GeneralNodes
+#check QuadraticMultiplication.interpolate_product
+#print axioms QuadraticMultiplication.interpolate_product
+#check QuadraticMultiplication.multDecomposes_of_powerBasis
+#print axioms QuadraticMultiplication.multDecomposes_of_powerBasis
+#check QuadraticMultiplication.rank_general_nodes
+#print axioms QuadraticMultiplication.rank_general_nodes
+#check QuadraticMultiplication.rank_threshold_interval
+#print axioms QuadraticMultiplication.rank_threshold_interval
+#check QuadraticMultiplication.rank_threshold_exists
+#print axioms QuadraticMultiplication.rank_threshold_exists
+#check QuadraticMultiplication.rank_threshold_of_dvd
+#print axioms QuadraticMultiplication.rank_threshold_of_dvd
+
+-- Directions
+#check QuadraticMultiplication.card_mul_le_of_support
+#print axioms QuadraticMultiplication.card_mul_le_of_support
+#check QuadraticMultiplication.rank_direction_bound
+#print axioms QuadraticMultiplication.rank_direction_bound
+
+-- Interpolation
+#check QuadraticMultiplication.projective_interpolation
+#print axioms QuadraticMultiplication.projective_interpolation
+
+-- Threshold
+#check QuadraticMultiplication.multDecomposes_of_embedding
+#print axioms QuadraticMultiplication.multDecomposes_of_embedding
+#check QuadraticMultiplication.rank_of_embedding
+#print axioms QuadraticMultiplication.rank_of_embedding
+#check QuadraticMultiplication.rank_strict
+#print axioms QuadraticMultiplication.rank_strict
+#check QuadraticMultiplication.rank_eq_arity_iff
+#print axioms QuadraticMultiplication.rank_eq_arity_iff
+#check QuadraticMultiplication.rank_next_bounds
+#print axioms QuadraticMultiplication.rank_next_bounds
+#check QuadraticMultiplication.multiplication_threshold
+#print axioms QuadraticMultiplication.multiplication_threshold
+
+-- CrossRatioThreshold
+#check QuadraticMultiplication.rank_general_threshold
+#print axioms QuadraticMultiplication.rank_general_threshold
+#check QuadraticMultiplication.general_multiplication_threshold
+#print axioms QuadraticMultiplication.general_multiplication_threshold
+
+-- BilinearThreshold
+#check QuadraticMultiplication.rank_bilinear_threshold
+#print axioms QuadraticMultiplication.rank_bilinear_threshold
+#check QuadraticMultiplication.rank_threshold_two_or_more
+#print axioms QuadraticMultiplication.rank_threshold_two_or_more
+#check QuadraticMultiplication.multiplication_threshold_two_or_more
+#print axioms QuadraticMultiplication.multiplication_threshold_two_or_more
+
+-- Growth
+#check QuadraticMultiplication.MultDecomposes.combine
+#print axioms QuadraticMultiplication.MultDecomposes.combine
+#check QuadraticMultiplication.rank_submultiplicative
+#print axioms QuadraticMultiplication.rank_submultiplicative
+#check QuadraticMultiplication.rank_blocks
+#print axioms QuadraticMultiplication.rank_blocks
+#check QuadraticMultiplication.rank_of_infinite
+#print axioms QuadraticMultiplication.rank_of_infinite
+#check QuadraticMultiplication.direction_iff_ceil
+#print axioms QuadraticMultiplication.direction_iff_ceil
+#check QuadraticMultiplication.rank_ceil_lower
+#print axioms QuadraticMultiplication.rank_ceil_lower
+#check QuadraticMultiplication.rank_iterate
+#print axioms QuadraticMultiplication.rank_iterate
+#check QuadraticMultiplication.rank_exponential_lower
+#print axioms QuadraticMultiplication.rank_exponential_lower
+#check QuadraticMultiplication.rank_blocks_upper
+#print axioms QuadraticMultiplication.rank_blocks_upper
+
+-- Kernel
+#check QuadraticMultiplication.Ray
+#print axioms QuadraticMultiplication.Ray
+#check QuadraticMultiplication.ray
+#print axioms QuadraticMultiplication.ray
+#check QuadraticMultiplication.ray_surjective
+#print axioms QuadraticMultiplication.ray_surjective
+#check QuadraticMultiplication.ray_eq_iff
+#print axioms QuadraticMultiplication.ray_eq_iff
+#check QuadraticMultiplication.kernelRep
+#print axioms QuadraticMultiplication.kernelRep
+#check QuadraticMultiplication.kernelRay
+#print axioms QuadraticMultiplication.kernelRay
+#check QuadraticMultiplication.card_ray
+#print axioms QuadraticMultiplication.card_ray
+#check QuadraticMultiplication.kernelRep_mem
+#print axioms QuadraticMultiplication.kernelRep_mem
+#check QuadraticMultiplication.eval_eq_zero_iff
+#print axioms QuadraticMultiplication.eval_eq_zero_iff
+#check QuadraticMultiplication.linear_eq_of_two_rays
+#print axioms QuadraticMultiplication.linear_eq_of_two_rays
+#check QuadraticMultiplication.kernelRay_eq_iff
+#print axioms QuadraticMultiplication.kernelRay_eq_iff
+
+-- GapCover
+#check QuadraticMultiplication.cover_bound
+#print axioms QuadraticMultiplication.cover_bound
+
+-- Gap
+#check QuadraticMultiplication.Gap.two_extra
+#print axioms QuadraticMultiplication.Gap.two_extra
+#check QuadraticMultiplication.rank_gap_two
+#print axioms QuadraticMultiplication.rank_gap_two
+#check QuadraticMultiplication.rank_gap_bounds
+#print axioms QuadraticMultiplication.rank_gap_bounds
+#check QuadraticMultiplication.rank_four_of_two
+#print axioms QuadraticMultiplication.rank_four_of_two
+
+-- Binary
+#check QuadraticMultiplication.rank_five_of_two
+#print axioms QuadraticMultiplication.rank_five_of_two
+
+-- PartialProducts
+#check QuadraticMultiplication.partialSpace
+#print axioms QuadraticMultiplication.partialSpace
+#check QuadraticMultiplication.partialDim
+#print axioms QuadraticMultiplication.partialDim
+#check QuadraticMultiplication.axisProportional
+#print axioms QuadraticMultiplication.axisProportional
+
+-- DoublingPairs
+#check QuadraticMultiplication.Doubling.paired_dimension
+#print axioms QuadraticMultiplication.Doubling.paired_dimension
+
+-- DoublingBlocks
+#check QuadraticMultiplication.Doubling.proportional_equiv
+#print axioms QuadraticMultiplication.Doubling.proportional_equiv
+#check QuadraticMultiplication.Doubling.deficient_blocks
+#print axioms QuadraticMultiplication.Doubling.deficient_blocks
+#check QuadraticMultiplication.Doubling.companion
+#print axioms QuadraticMultiplication.Doubling.companion
+
+-- DoublingSelection
+#check QuadraticMultiplication.Doubling.split_axes
+#print axioms QuadraticMultiplication.Doubling.split_axes
+
+-- Frobenius
+#check QuadraticMultiplication.frobenius_coordinates
+#print axioms QuadraticMultiplication.frobenius_coordinates
+#check QuadraticMultiplication.form_coordinates
+#print axioms QuadraticMultiplication.form_coordinates
+#check QuadraticMultiplication.ratio_eq_iff
+#print axioms QuadraticMultiplication.ratio_eq_iff
+
+-- Endpoints
+#check QuadraticMultiplication.lowerSpace
+#print axioms QuadraticMultiplication.lowerSpace
+#check QuadraticMultiplication.upperSpace
+#print axioms QuadraticMultiplication.upperSpace
+#check QuadraticMultiplication.EndpointData
+#print axioms QuadraticMultiplication.EndpointData
+
+-- EndpointsCoefficients
+#check QuadraticMultiplication.extract_moments
+#print axioms QuadraticMultiplication.extract_moments
+#check QuadraticMultiplication.normalized_form
+#print axioms QuadraticMultiplication.normalized_form
+#check QuadraticMultiplication.conjugate_weight
+#print axioms QuadraticMultiplication.conjugate_weight
+
+-- EndpointsDim
+#check QuadraticMultiplication.weightedPair
+#print axioms QuadraticMultiplication.weightedPair
+#check QuadraticMultiplication.weightedPair_apply
+#print axioms QuadraticMultiplication.weightedPair_apply
+#check QuadraticMultiplication.weightedPair_comm
+#print axioms QuadraticMultiplication.weightedPair_comm
+#check QuadraticMultiplication.weightedPair_injective
+#print axioms QuadraticMultiplication.weightedPair_injective
+#check QuadraticMultiplication.lower_le_partial
+#print axioms QuadraticMultiplication.lower_le_partial
+#check QuadraticMultiplication.upper_le_partial
+#print axioms QuadraticMultiplication.upper_le_partial
+#check QuadraticMultiplication.EndpointData.lower_orthogonal
+#print axioms QuadraticMultiplication.EndpointData.lower_orthogonal
+#check QuadraticMultiplication.EndpointData.full_not_lower
+#print axioms QuadraticMultiplication.EndpointData.full_not_lower
+#check QuadraticMultiplication.EndpointData.one_not_upper
+#print axioms QuadraticMultiplication.EndpointData.one_not_upper
+#check QuadraticMultiplication.EndpointData.lower_dim
+#print axioms QuadraticMultiplication.EndpointData.lower_dim
+#check QuadraticMultiplication.partial_le_upper_sup_one
+#print axioms QuadraticMultiplication.partial_le_upper_sup_one
+#check QuadraticMultiplication.EndpointData.upper_dim
+#print axioms QuadraticMultiplication.EndpointData.upper_dim
+#check QuadraticMultiplication.EndpointData.upper_sum
+#print axioms QuadraticMultiplication.EndpointData.upper_sum
+#check QuadraticMultiplication.EndpointData.mem_upper
+#print axioms QuadraticMultiplication.EndpointData.mem_upper
+#check QuadraticMultiplication.EndpointData.cap
+#print axioms QuadraticMultiplication.EndpointData.cap
+
+-- Patterns
+#check QuadraticMultiplication.Pattern
+#print axioms QuadraticMultiplication.Pattern
+#check QuadraticMultiplication.Pattern.rigid
+#print axioms QuadraticMultiplication.Pattern.rigid
+#check QuadraticMultiplication.Pattern.split
+#print axioms QuadraticMultiplication.Pattern.split
+
+-- Rigidity
+#check QuadraticMultiplication.row_unique_of_vanish
+#print axioms QuadraticMultiplication.row_unique_of_vanish
+#check QuadraticMultiplication.factor_ne_zero
+#print axioms QuadraticMultiplication.factor_ne_zero
+#check QuadraticMultiplication.kernel_pattern
+#print axioms QuadraticMultiplication.kernel_pattern
+#check QuadraticMultiplication.isolate_row
+#print axioms QuadraticMultiplication.isolate_row
+#check QuadraticMultiplication.same_kernels_iff
+#print axioms QuadraticMultiplication.same_kernels_iff
+
+-- GapTriple
+#check QuadraticMultiplication.Gap.shortest_nonzero
+#print axioms QuadraticMultiplication.Gap.shortest_nonzero
+#check QuadraticMultiplication.Gap.no_triple
+#print axioms QuadraticMultiplication.Gap.no_triple
+
+-- EndpointsSpan
+#check QuadraticMultiplication.shortest_rows_independent
+#print axioms QuadraticMultiplication.shortest_rows_independent
+#check QuadraticMultiplication.shortest_rows_extended
+#print axioms QuadraticMultiplication.shortest_rows_extended
+#check QuadraticMultiplication.partial_products_annihilate
+#print axioms QuadraticMultiplication.partial_products_annihilate
+#check QuadraticMultiplication.EndpointData.span_top
+#print axioms QuadraticMultiplication.EndpointData.span_top
+#check QuadraticMultiplication.kernelLabels
+#print axioms QuadraticMultiplication.kernelLabels
+#check QuadraticMultiplication.kernelLabels_eq
+#print axioms QuadraticMultiplication.kernelLabels_eq
+#check QuadraticMultiplication.endpoints_kernelLabels
+#print axioms QuadraticMultiplication.endpoints_kernelLabels
+#check QuadraticMultiplication.endpoints_of_shortest
+#print axioms QuadraticMultiplication.endpoints_of_shortest
+
+-- RigidityGrowthScalar
+#check QuadraticMultiplication.EndpointData.diagonal_scalar
+#print axioms QuadraticMultiplication.EndpointData.diagonal_scalar
+
+-- RigidityGrowth
+#check QuadraticMultiplication.EndpointData.growth_one
+#print axioms QuadraticMultiplication.EndpointData.growth_one
+#check QuadraticMultiplication.EndpointData.map_lower_eq_upper
+#print axioms QuadraticMultiplication.EndpointData.map_lower_eq_upper
+#check QuadraticMultiplication.EndpointData.single_dim
+#print axioms QuadraticMultiplication.EndpointData.single_dim
+#check QuadraticMultiplication.EndpointData.pair_dim
+#print axioms QuadraticMultiplication.EndpointData.pair_dim
+#check QuadraticMultiplication.EndpointData.proportional_of_unit_growth
+#print axioms QuadraticMultiplication.EndpointData.proportional_of_unit_growth
+#check QuadraticMultiplication.EndpointData.growth_step
+#print axioms QuadraticMultiplication.EndpointData.growth_step
+
+-- Doubling
+#check QuadraticMultiplication.Doubling.bound_of_growth
+#print axioms QuadraticMultiplication.Doubling.bound_of_growth
+#check QuadraticMultiplication.rank_after_threshold
+#print axioms QuadraticMultiplication.rank_after_threshold
+#check QuadraticMultiplication.rank_doubling
+#print axioms QuadraticMultiplication.rank_doubling
+#check QuadraticMultiplication.multiplication_doubling
+#print axioms QuadraticMultiplication.multiplication_doubling
+#check QuadraticMultiplication.rank_linear_after_doubling
+#print axioms QuadraticMultiplication.rank_linear_after_doubling
+#check QuadraticMultiplication.rank_strict_after_doubling
+#print axioms QuadraticMultiplication.rank_strict_after_doubling
+#check QuadraticMultiplication.rank_exponential_after_doubling
+#print axioms QuadraticMultiplication.rank_exponential_after_doubling
+
+-- Counts
+#check QuadraticMultiplication.Pattern.base
+#print axioms QuadraticMultiplication.Pattern.base
+#check QuadraticMultiplication.Pattern.shift
+#print axioms QuadraticMultiplication.Pattern.shift
+#check QuadraticMultiplication.Pattern.entry
+#print axioms QuadraticMultiplication.Pattern.entry
+#check QuadraticMultiplication.Pattern.total
+#print axioms QuadraticMultiplication.Pattern.total
+#check QuadraticMultiplication.Pattern.coordinates
+#print axioms QuadraticMultiplication.Pattern.coordinates
+#check QuadraticMultiplication.Pattern.coordinates_eq_iff
+#print axioms QuadraticMultiplication.Pattern.coordinates_eq_iff
+#check QuadraticMultiplication.Pattern.coordinates_surjective
+#print axioms QuadraticMultiplication.Pattern.coordinates_surjective
+#check QuadraticMultiplication.Pattern.rowSetoid
+#print axioms QuadraticMultiplication.Pattern.rowSetoid
+#check QuadraticMultiplication.Pattern.orbitEquiv
+#print axioms QuadraticMultiplication.Pattern.orbitEquiv
+#check QuadraticMultiplication.Pattern.card_orbits
+#print axioms QuadraticMultiplication.Pattern.card_orbits
+
+-- KernelInterpolation
+#check QuadraticMultiplication.nodeForm
+#print axioms QuadraticMultiplication.nodeForm
+#check QuadraticMultiplication.nodeForm_ne_zero
+#print axioms QuadraticMultiplication.nodeForm_ne_zero
+#check QuadraticMultiplication.nodeForm_ray
+#print axioms QuadraticMultiplication.nodeForm_ray
+#check QuadraticMultiplication.nodeWeight
+#print axioms QuadraticMultiplication.nodeWeight
+#check QuadraticMultiplication.nodeWeight_ne_zero
+#print axioms QuadraticMultiplication.nodeWeight_ne_zero
+#check QuadraticMultiplication.kernel_interpolation
+#print axioms QuadraticMultiplication.kernel_interpolation
+
+-- Classification
+#check QuadraticMultiplication.realize_directions
+#print axioms QuadraticMultiplication.realize_directions
+#check QuadraticMultiplication.classify
+#print axioms QuadraticMultiplication.classify
+
+-- Enumeration
+#check QuadraticMultiplication.SquareDecomposition
+#print axioms QuadraticMultiplication.SquareDecomposition
+#check QuadraticMultiplication.decompositionSetoid
+#print axioms QuadraticMultiplication.decompositionSetoid
+#check QuadraticMultiplication.card_decompositions_one
+#print axioms QuadraticMultiplication.card_decompositions_one
+#check QuadraticMultiplication.kernelOrbitEquiv
+#print axioms QuadraticMultiplication.kernelOrbitEquiv
+#check QuadraticMultiplication.decompositionEquiv
+#print axioms QuadraticMultiplication.decompositionEquiv
+#check QuadraticMultiplication.finite_decompositions
+#print axioms QuadraticMultiplication.finite_decompositions
+#check QuadraticMultiplication.card_decompositions
+#print axioms QuadraticMultiplication.card_decompositions
+
+-- Equality
+#check QuadraticMultiplication.EndpointData.intersection_iff
+#print axioms QuadraticMultiplication.EndpointData.intersection_iff
+#check QuadraticMultiplication.Doubling.Protects
+#print axioms QuadraticMultiplication.Doubling.Protects
+#check QuadraticMultiplication.Doubling.Remaining
+#print axioms QuadraticMultiplication.Doubling.Remaining
+#check QuadraticMultiplication.Doubling.HasCompanions
+#print axioms QuadraticMultiplication.Doubling.HasCompanions
+#check QuadraticMultiplication.Doubling.remaining_bound
+#print axioms QuadraticMultiplication.Doubling.remaining_bound
+#check QuadraticMultiplication.Doubling.remaining_of_pairwise
+#print axioms QuadraticMultiplication.Doubling.remaining_of_pairwise
+#check QuadraticMultiplication.Doubling.Tight
+#print axioms QuadraticMultiplication.Doubling.Tight
+#check QuadraticMultiplication.Doubling.tight_of_split
+#print axioms QuadraticMultiplication.Doubling.tight_of_split
+#check QuadraticMultiplication.shortest_partial_bound
+#print axioms QuadraticMultiplication.shortest_partial_bound
+#check QuadraticMultiplication.doubling_structure
+#print axioms QuadraticMultiplication.doubling_structure
+#check QuadraticMultiplication.doubling_prefix
+#print axioms QuadraticMultiplication.doubling_prefix
+#check QuadraticMultiplication.doubling_seed
+#print axioms QuadraticMultiplication.doubling_seed
+#check QuadraticMultiplication.Doubling.exact_step
+#print axioms QuadraticMultiplication.Doubling.exact_step
+#check QuadraticMultiplication.Doubling.exists_remaining
+#print axioms QuadraticMultiplication.Doubling.exists_remaining
+#check QuadraticMultiplication.Doubling.dependent_of_partialDim
+#print axioms QuadraticMultiplication.Doubling.dependent_of_partialDim
+#check QuadraticMultiplication.exists_small_partial
+#print axioms QuadraticMultiplication.exists_small_partial
+#check QuadraticMultiplication.doubling_dependent_triple
+#print axioms QuadraticMultiplication.doubling_dependent_triple
+
+-- LineCountDegree
+#check QuadraticMultiplication.fullDegreeCount
+#print axioms QuadraticMultiplication.fullDegreeCount
+#check QuadraticMultiplication.full_degree_moebius
+#print axioms QuadraticMultiplication.full_degree_moebius
+#check QuadraticMultiplication.card_full_degree
+#print axioms QuadraticMultiplication.card_full_degree
+#check QuadraticMultiplication.fullDegreeCount_prime
+#print axioms QuadraticMultiplication.fullDegreeCount_prime
+
+-- PrimitiveLines
+#check QuadraticMultiplication.GeneratingLine
+#print axioms QuadraticMultiplication.GeneratingLine
+#check QuadraticMultiplication.linePoints
+#print axioms QuadraticMultiplication.linePoints
+
+-- LineSpan
+#check QuadraticMultiplication.span_pair_units
+#print axioms QuadraticMultiplication.span_pair_units
+#check QuadraticMultiplication.span_eq_plane
+#print axioms QuadraticMultiplication.span_eq_plane
+
+-- Formula
+#check QuadraticMultiplication.Formula
+#print axioms QuadraticMultiplication.Formula
+#check QuadraticMultiplication.Formula.blocks
+#print axioms QuadraticMultiplication.Formula.blocks
+#check QuadraticMultiplication.Formula.kill
+#print axioms QuadraticMultiplication.Formula.kill
+#check QuadraticMultiplication.Formula.no_common
+#print axioms QuadraticMultiplication.Formula.no_common
+#check QuadraticMultiplication.Formula.exact_zeros
+#print axioms QuadraticMultiplication.Formula.exact_zeros
+#check QuadraticMultiplication.Formula.isolate
+#print axioms QuadraticMultiplication.Formula.isolate
+#check QuadraticMultiplication.Formula.out_ne
+#print axioms QuadraticMultiplication.Formula.out_ne
+#check QuadraticMultiplication.Formula.node
+#print axioms QuadraticMultiplication.Formula.node
+#check QuadraticMultiplication.Formula.reserve
+#print axioms QuadraticMultiplication.Formula.reserve
+
+-- FormulaData
+#check QuadraticMultiplication.Formula.Matches
+#print axioms QuadraticMultiplication.Formula.Matches
+#check QuadraticMultiplication.Formula.extract
+#print axioms QuadraticMultiplication.Formula.extract
+#check QuadraticMultiplication.Formula.Matches.exists_input
+#print axioms QuadraticMultiplication.Formula.Matches.exists_input
+#check QuadraticMultiplication.Formula.Matches.output
+#print axioms QuadraticMultiplication.Formula.Matches.output
+#check QuadraticMultiplication.Formula.Matches.normalized
+#print axioms QuadraticMultiplication.Formula.Matches.normalized
+#check QuadraticMultiplication.Formula.Matches.reciprocal
+#print axioms QuadraticMultiplication.Formula.Matches.reciprocal
+
+-- FormulaPlane
+#check QuadraticMultiplication.Formula.expansion
+#print axioms QuadraticMultiplication.Formula.expansion
+#check QuadraticMultiplication.Formula.Matches.injective
+#print axioms QuadraticMultiplication.Formula.Matches.injective
+#check QuadraticMultiplication.Formula.Matches.collinear
+#print axioms QuadraticMultiplication.Formula.Matches.collinear
+#check QuadraticMultiplication.Formula.ratios
+#print axioms QuadraticMultiplication.Formula.ratios
+#check QuadraticMultiplication.Formula.Matches.generates
+#print axioms QuadraticMultiplication.Formula.Matches.generates
+
+-- LineCount
+#check QuadraticMultiplication.card_linePoints
+#print axioms QuadraticMultiplication.card_linePoints
+#check QuadraticMultiplication.generating_basis
+#print axioms QuadraticMultiplication.generating_basis
+#check QuadraticMultiplication.card_generatingLine
+#print axioms QuadraticMultiplication.card_generatingLine
+
+-- FormulaUniqueness
+#check QuadraticMultiplication.Formula.Equivalent
+#print axioms QuadraticMultiplication.Formula.Equivalent
+#check QuadraticMultiplication.Formula.classes
+#print axioms QuadraticMultiplication.Formula.classes
+#check QuadraticMultiplication.Formula.Matches.transport
+#print axioms QuadraticMultiplication.Formula.Matches.transport
+#check QuadraticMultiplication.Formula.Matches.rescale
+#print axioms QuadraticMultiplication.Formula.Matches.rescale
+#check QuadraticMultiplication.Formula.Matches.equivalent
+#print axioms QuadraticMultiplication.Formula.Matches.equivalent
+#check QuadraticMultiplication.Formula.Equivalent.transport
+#print axioms QuadraticMultiplication.Formula.Equivalent.transport
+
+-- LineInterpolation
+#check QuadraticMultiplication.Formula.chart
+#print axioms QuadraticMultiplication.Formula.chart
+#check QuadraticMultiplication.Formula.product_degree_le_sum
+#print axioms QuadraticMultiplication.Formula.product_degree_le_sum
+#check QuadraticMultiplication.Formula.chart_prod_sum
+#print axioms QuadraticMultiplication.Formula.chart_prod_sum
+#check QuadraticMultiplication.Formula.chart_prod
+#print axioms QuadraticMultiplication.Formula.chart_prod
+#check QuadraticMultiplication.Formula.product_degree
+#print axioms QuadraticMultiplication.Formula.product_degree
+#check QuadraticMultiplication.Formula.interpolate
+#print axioms QuadraticMultiplication.Formula.interpolate
+#check QuadraticMultiplication.Formula.coordinates
+#print axioms QuadraticMultiplication.Formula.coordinates
+
+-- Reconstruct
+#check QuadraticMultiplication.Formula.reconstruct
+#print axioms QuadraticMultiplication.Formula.reconstruct
+
+-- FormulaClasses
+#check QuadraticMultiplication.Formula.Parameters
+#print axioms QuadraticMultiplication.Formula.Parameters
+#check QuadraticMultiplication.Formula.Represents
+#print axioms QuadraticMultiplication.Formula.Represents
+#check QuadraticMultiplication.Formula.represents_exists
+#print axioms QuadraticMultiplication.Formula.represents_exists
+#check QuadraticMultiplication.Formula.represents_surjective
+#print axioms QuadraticMultiplication.Formula.represents_surjective
+#check QuadraticMultiplication.Formula.Represents.equivalent
+#print axioms QuadraticMultiplication.Formula.Represents.equivalent
+#check QuadraticMultiplication.Formula.Represents.unique
+#print axioms QuadraticMultiplication.Formula.Represents.unique
+#check QuadraticMultiplication.Formula.classification
+#print axioms QuadraticMultiplication.Formula.classification
+
+-- FormulaCount
+#check QuadraticMultiplication.multiplication_simple_iff
+#print axioms QuadraticMultiplication.multiplication_simple_iff
+#check QuadraticMultiplication.rank_simple_iff
+#print axioms QuadraticMultiplication.rank_simple_iff
+#check QuadraticMultiplication.card_ray_general
+#print axioms QuadraticMultiplication.card_ray_general
+#check QuadraticMultiplication.Formula.finite_classes
+#print axioms QuadraticMultiplication.Formula.finite_classes
+#check QuadraticMultiplication.Formula.card_classes
+#print axioms QuadraticMultiplication.Formula.card_classes
+#check QuadraticMultiplication.Formula.count
+#print axioms QuadraticMultiplication.Formula.count
+#check QuadraticMultiplication.Formula.count_quadratic
+#print axioms QuadraticMultiplication.Formula.count_quadratic
+#check QuadraticMultiplication.Formula.count_cubic_seven
+#print axioms QuadraticMultiplication.Formula.count_cubic_seven
+
+-- BinaryFormula
+#check QuadraticMultiplication.binary_rows
+#print axioms QuadraticMultiplication.binary_rows
+#check QuadraticMultiplication.threeValues
+#print axioms QuadraticMultiplication.threeValues
+#check QuadraticMultiplication.threeValues.excludes_pair
+#print axioms QuadraticMultiplication.threeValues.excludes_pair
+#check QuadraticMultiplication.binary_three_values
+#print axioms QuadraticMultiplication.binary_three_values
+
+-- FormulaDual
+#check QuadraticMultiplication.ScalarFormula
+#print axioms QuadraticMultiplication.ScalarFormula
+#check QuadraticMultiplication.scalarClasses
+#print axioms QuadraticMultiplication.scalarClasses
+#check QuadraticMultiplication.scalarClasses_square
+#print axioms QuadraticMultiplication.scalarClasses_square
+#check QuadraticMultiplication.Formula.dual
+#print axioms QuadraticMultiplication.Formula.dual
+#check QuadraticMultiplication.Formula.dualClasses
+#print axioms QuadraticMultiplication.Formula.dualClasses
+#check QuadraticMultiplication.Formula.dualClassification
+#print axioms QuadraticMultiplication.Formula.dualClassification
+
+-- Rainbow
+#check QuadraticMultiplication.Gap.rainbow
+#print axioms QuadraticMultiplication.Gap.rainbow
+
+-- GapThree
+#check QuadraticMultiplication.Gap.first_gap
+#print axioms QuadraticMultiplication.Gap.first_gap
+#check QuadraticMultiplication.rank_gap_three
+#print axioms QuadraticMultiplication.rank_gap_three
+#check QuadraticMultiplication.rank_five_of_three
+#print axioms QuadraticMultiplication.rank_five_of_three
+
+-- TwoDirections
+#check QuadraticMultiplication.columnRays
+#print axioms QuadraticMultiplication.columnRays
+#check QuadraticMultiplication.twoDirectionClasses
+#print axioms QuadraticMultiplication.twoDirectionClasses
+#check QuadraticMultiplication.TwoDirections.Labels
+#print axioms QuadraticMultiplication.TwoDirections.Labels
+#check QuadraticMultiplication.TwoDirections.order
+#print axioms QuadraticMultiplication.TwoDirections.order
+#check QuadraticMultiplication.TwoDirections.point
+#print axioms QuadraticMultiplication.TwoDirections.point
+#check QuadraticMultiplication.TwoDirections.invariant
+#print axioms QuadraticMultiplication.TwoDirections.invariant
+#check QuadraticMultiplication.TwoDirections.partition
+#print axioms QuadraticMultiplication.TwoDirections.partition
+#check QuadraticMultiplication.TwoDirections.Choices
+#print axioms QuadraticMultiplication.TwoDirections.Choices
+#check QuadraticMultiplication.TwoDirections.Parameters
+#print axioms QuadraticMultiplication.TwoDirections.Parameters
+#check QuadraticMultiplication.TwoDirections.classification
+#print axioms QuadraticMultiplication.TwoDirections.classification
+#check QuadraticMultiplication.TwoDirections.other_columns
+#print axioms QuadraticMultiplication.TwoDirections.other_columns
+#check QuadraticMultiplication.TwoDirections.count
+#print axioms QuadraticMultiplication.TwoDirections.count
+#check QuadraticMultiplication.TwoDirections.count_binary
+#print axioms QuadraticMultiplication.TwoDirections.count_binary
+
+-- NormOne
+#check QuadraticMultiplication.norm_one_iff
+#print axioms QuadraticMultiplication.norm_one_iff
+#check QuadraticMultiplication.kernel_label_equiv
+#print axioms QuadraticMultiplication.kernel_label_equiv

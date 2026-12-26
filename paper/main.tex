@@ -1,0 +1,2526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor,array,longtable}
+\usepackage{tikz}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+
+\newcommand{\PaperTitle}{Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields}
+\newcommand{\VersionDate}{26 December 2026}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\fontsize{16}{19}\selectfont\bfseries \PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace \VersionDate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[1]
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+How much freedom is there in a shortest formula for multiplying $n$
+elements of a field extension $K/F$ of finite degree $d$? For
+$n\ge2$, the ordinary tensor rank attains its lower bound
+$s=1+n(d-1)$ exactly when $K/F$ is simple and $F$ has at least
+$s-1$ elements. For $n,d\ge2$ we classify all formulas of this length
+with labelled inputs, up to permuting terms and rescaling their
+factors over $F$ with product one. The reciprocal output vectors
+determine $s$ points on a projective line in $K$. For every basis $e,f$ of its
+underlying plane we have $K=F(f/e)$. The line, the
+point set and $n-1$ elements of $K^\times/F^\times$ parametrize
+the classes. We give their number over every finite field.
+
+Over a field of order $q$ we derive a rank recurrence in every
+degree by applying the Griesmer bound to one input. In degree two,
+using several inputs together gives the exact rank when interpolation
+first fails. The rank jumps from $q+1$ at $q$ inputs to $2(q+1)$ at
+$q+1$ inputs, and exceeds $2n$ for $n>q+1$.
+At the jump we give necessary conditions on every optimal formula
+using dimensions and weighted orthogonality of partial products
+of kernel labels. We classify and count the optimal formulas
+with exactly two kernel directions on some axis, including the
+paired output. Over the binary field there are $108$ such classes,
+and we exhibit a shortest formula outside this family.
+The results are formalized in Lean~4.
+\end{abstract}
+
+\section{The multiplication problem}\label{sec:pairing}
+
+How many terms does it take to multiply $n$ elements of a field
+extension $K/F$ of finite degree $d$? Each term applies an
+$F$-linear form to each input and multiplies a fixed output vector
+in $K$ by the product of the resulting scalars. We ask for the
+least length $M_n$ of a single sum giving the product on all inputs.
+This is ordinary tensor rank over $F$, so each input in each term
+may have its own linear form.
+
+A power basis suggests a formula of length $s=1+n(d-1)$.
+The inputs become polynomials of degree at most $d-1$, whose
+product can be recovered from $s$ values if enough points are
+available, counting infinity. We will see that $M_n\ge s$.
+Must \emph{every} formula of length $s$ come from interpolation?
+What happens to $M_n$ when we run out of evaluation points?
+
+\paragraph{Inputs and axes.}
+We use $n$ for the number of factors being multiplied and $t=n+1$
+for the number of variables after pairing the output. Given
+$\lambda\in K^\vee=\operatorname{Hom}_F(K,F)$, put
+\begin{equation}\label{eq:form}
+  Z_{t,\lambda}(x_1,\ldots,x_t)=\lambda(x_1\cdots x_t)
+  \qquad (x_1,\ldots,x_t\in K).
+\end{equation}
+Write $R_t(\lambda)$ for the rank of this form when $t\ge1$.
+For $\lambda\ne0$ its value $R_t$ is independent of the choice
+of $\lambda$. Pairing the first variable with the output of the
+remaining $n$ inputs gives
+\[
+                     M_n=R_{n+1}\qquad(n\ge0)
+\]
+by Propositions~\ref{prop:output} and~\ref{prop:transfer}.
+The form treats all $t$ variables alike, which lets us choose
+where to apply a substitution.
+
+\paragraph{Recovering the interpolation data.}
+Suppose $n,d\ge2$. We prove that every formula of length $s$
+arises from interpolation, even if $K/F$ was given without a
+primitive element (Theorems~\ref{thm:plane} and~\ref{thm:classes}).
+There is a way to read off the interpolation points directly.
+Write $G=K^\times/F^\times$ and $[x]$ for the direction of
+$x\ne0$. If the output vectors are $v_j$, the directions
+\[
+                     b_j=[v_j^{-1}]\qquad(1\le j\le s)
+\]
+are distinct points on a projective line. Write $W$ for its
+underlying two-dimensional $F$-space in $K$. For \emph{any} basis
+$e,f$ of $W$ we have $K=F(f/e)$. Each input has a shift $g_i\in G$.
+The common kernel direction of its forms on any $d-1$ rows $S$
+is simply $g_i\prod_{j\in S}b_j$. The shifts and points together
+have product one.
+
+Keeping the inputs labelled, we quotient only by term permutations
+and compensating rescalings within each term over $F$. The classes
+are parametrized by $W$, the unordered set of $s$ points on its
+line and $n-1$ arbitrary shifts. Over a field of order $q$ we count
+the classes, including the choices of $W$, by M\"obius inversion
+(Theorem~\ref{thm:count}). For three inputs of degree three over
+the field of order seven, there are $1\,481\,544$ classes.
+
+In particular, for $n\ge2$ and $\lambda\ne0$ we obtain
+\[
+ R_{n+1}=s\quad\Longleftrightarrow\quad
+ K/F\text{ is simple and }F\text{ contains }s-1\text{ distinct elements}.
+\]
+Over a finite field this is just $n(d-1)\le q$
+(Theorem~\ref{thm:simple}). The reciprocal directions themselves
+give the obstruction to continuing interpolation. They would have
+to fit on a line with only $q+1$ points.
+
+\paragraph{Doubling.}
+For two inputs, the Chudnovsky--Chudnovsky method uses interpolation
+on algebraic curves~\cite{CC}. For fixed $q$, see Ballet~\cite{Ballet}
+for bounds linear in the extension degree $d$ and
+\cite[Theorem~9.7]{Survey} for such bounds with symmetric input forms.
+We ask what happens when
+we fix $d=2$ and increase the number of inputs over the same field
+of order $q$. Theorems~\ref{thm:threshold} and~\ref{thm:doubling}
+and Corollary~\ref{cor:afterdoubling} give
+\[
+ \begin{array}{ll}
+    M_n=R_{n+1}=n+1           & (0\le n\le q),\\
+    M_{q+1}=R_{q+2}=2(q+1),\\
+    M_n=R_{n+1}>2n            & (n>q+1).
+ \end{array}
+\]
+At $q$ inputs interpolation uses all $q+1$ points of the projective
+line. For one more input, expanding that input in a basis doubles
+the length. Exhausting the line explains why the interpolation
+formula stops, but why can \emph{no} formula, even with unrelated
+input forms, improve on basis expansion?
+
+The Griesmer recurrence of Theorem~\ref{thm:griesmer} examines
+one variable at a time and gives only $R_{q+2}\ge q+3$ at this step.
+To gain more we use several variables together.
+From any shortest decomposition with $N$ terms we construct one
+vector $z_i\in K^N$ per variable. In row $j$, choose a nonzero
+vector $u$ in the kernel of the corresponding factor and put
+$z_i(j)=-u/u^q$. On a set $I$ of variables, let $h(I)$ be the
+dimension over $K$ of the span of the coordinatewise products from
+all subsets of $I$, including the empty product. For nonempty
+proper $I$ we obtain
+\[
+                      h(I)+h(I^c)\le N+2 .
+\]
+For $t\ge q+2$ we find a split with $h(I)\ge2\#I$ and
+$h(I^c)\ge2\#I^c$. Hence $N\ge2t-2$, making basis expansion optimal
+at $t=q+2$. The difficulty is that adding a variable may increase
+the dimension by only one. Sections~\ref{sec:endpoints}--\ref{sec:doubling}
+use these small increments to find the split.
+
+\paragraph{What equality forces.}
+At the jump we have $N+2=2t$. Both sides of every split meeting
+the two lower bounds must therefore attain them. In fact the
+products on one side determine, by weighted orthogonality, the
+intersection of two spaces on the other
+(Theorem~\ref{thm:structure}). This concerns the kernel labels
+of each given formula, without changing its summands.
+
+We also obtain a test involving only three variables at a time.
+For $q\ge3$, every shortest formula at the jump has three axes
+$i,k,r$ for which
+\[
+ \mathbf1,\ z_i,\ z_k,\ z_r,\ z_i z_k,\ z_i z_r,\ z_k z_r,\ z_i z_k z_r
+\]
+span at most six dimensions. To prove this we bound $h(I)$
+\emph{before} completing a split (Section~\ref{sec:equality}).
+
+If one axis has exactly two kernel directions, it is unique.
+Its two contractions may use independently chosen shortest
+decompositions. Including the paired output among the axes,
+Theorem~\ref{thm:paircount} counts $(q+2)\binom{q+1}{2}(q+1)^{2q-2}$
+such classes. Example~\ref{ex:binary} gives a six-term formula
+over $\mathbb F_2$ with three directions on every axis.
+
+The companion preprint~\cite[Theorems~1.1 and~1.2]{Spectrum}
+uses the quadratic multiplication ranks to describe tensors over $\mathbb F_q$
+with $t\ge2$ axes of dimensions at least two and all flattening
+ranks at most two. Their ordinary ranks form
+$\{0,\ldots,t\}\cup\{R_j:3\le j\le t\}$. Doubling gives the first
+gap at $t=q+2$, where $2(q+1)$ is the only rank above $t$.
+
+\paragraph{Relation to earlier work.}
+The two-input threshold is classical
+\cite[Theorem~2.2]{Survey}. Winograd~\cite[\S3, Theorem~1]{W}
+describes optimal algorithms for multiplication modulo an
+irreducible polynomial and uses reciprocal coordinates
+in~\cite[\S5, (63)--(64)]{W}. De Groote~\cite{DG} relates division
+algebras of minimal bilinear rank to simple field extensions and
+studies algorithms under the isotropy group. For evaluation points
+and rotations in the case $\mathbb C/\mathbb R$, see
+Spiizer~\cite[Lemma~E.10]{Spiizer}. For $d,n\ge2$ we recover all input factors
+at the linear bound and count classes under Definition~\ref{def:formulas},
+keeping the input coordinates fixed.
+
+Ballet and Rolland~\cite[Theorem~2.2]{BR} interpolate on curves.
+Bshouty gives homogeneous testers of size at most $1+n(d-1)$ for
+$q\ge n(d-1)$~\cite[Lemma~7(1)]{B12} and identifies optimal tester
+size for multilinear forms with ordinary multilinear
+complexity~\cite[Theorem~1(1)]{B13}. His exponential lower
+bound~\cite[Theorem~27]{B12} in degree two is
+$R_{n+1}\ge2(1+1/q)^{n-1}$ for $n\ge1$, also obtained by starting
+Proposition~\ref{prop:iterate} at $R_2=2$. Our complementary sets
+of axes give the exact rank at the jump and constrain every
+optimal formula there.
+
+The multiplication pairing occurs in the proof
+of~\cite[Corollary~20.8]{EKM}. Bl\"aser, Mayer and
+Shringi~\cite[Lemma~7]{BMS} prove the linear lower bound for
+division algebras. The support argument
+of~\cite[\S2.3, Lemma~6]{LS} bounds the number of surviving terms
+under a substitution. To identify the interpolation data we keep
+track of \emph{which} terms vanish.
+
+\paragraph{Reading guide.}
+Sections~\ref{sec:lengths}--\ref{sec:growth} give bounds from
+contraction, coding theory and interpolation.
+Sections~\ref{sec:data}--\ref{sec:count} recover and count formulas
+attaining the linear bound. For the doubling argument one can go
+directly from Section~\ref{sec:growth} to Section~\ref{sec:quadratic}.
+The accompanying supplement gives a description by kernel arrays
+and alternative arguments for small fields and for the finite-field
+threshold. The main proofs here are self-contained.
+
+\paragraph{Why pair with the output?}
+Fixing the first variable of $Z_{t+1,\lambda}$ at $a\ne0$
+can remove terms and replaces $\lambda$ by $\mu(x)=\lambda(ax)$.
+We first relate the two functionals.
+
+\begin{lemma}[Multiplication pairing]\label{lem:pairing}
+If $\lambda\ne 0$, the map
+\[
+  \Phi_\lambda\colon K\longrightarrow K^\vee,\qquad
+  \Phi_\lambda(a)(x)=\lambda(ax)
+\]
+is an $F$-linear isomorphism.
+\end{lemma}
+
+\begin{proof}
+Multiplication in $K$ is $F$-bilinear. Composing with $\lambda$ gives
+an $F$-bilinear pairing, so $\Phi_\lambda(a)$ is linear in $x$ and
+$\Phi_\lambda$ is linear in $a$. Choose $y\in K$ with $\lambda(y)\ne 0$.
+For every $a\ne 0$ we have
+\[
+  \Phi_\lambda(a)(a^{-1}y)=\lambda(y)\ne 0.
+\]
+Thus the kernel is zero, even without the finite degree assumption.
+Here the source and target both have dimension
+$d$ over $F$, so injectivity gives surjectivity.
+\end{proof}
+
+\begin{corollary}\label{cor:multiplier}
+For nonzero $\lambda,\mu\in K^\vee$ there is a unique $a\in K^\times$
+such that $\mu(x)=\lambda(ax)$ for all $x\in K$.
+\end{corollary}
+
+\begin{proof}
+The unique preimage of $\mu$ under $\Phi_\lambda$ is nonzero since
+$\Phi_\lambda(0)=0$.
+\end{proof}
+
+\section{Decompositions and the output variable}\label{sec:lengths}
+
+\begin{definition}\label{def:decomp}
+For $s\ge 0$, a decomposition of $Z_{t,\lambda}$ of length $s$ is a
+family of $F$-linear forms $\ell_{ij}\in K^\vee$ satisfying
+\begin{equation}\label{eq:decomp}
+  Z_{t,\lambda}(x_1,\ldots,x_t)
+    =\sum_{j=1}^s\prod_{i=1}^t\ell_{ij}(x_i)
+    \qquad\text{for all }(x_1,\ldots,x_t)\in K^t .
+\end{equation}
+Each summand is a \emph{row}. The forms may repeat or be zero, and
+we impose no symmetry. Empty sums and products have values $0$ and
+$1$, respectively.
+\end{definition}
+
+\begin{proposition}[Dualizing the output]\label{prop:output}
+Let $\lambda\ne 0$ and $n,s\ge 0$. The product map $K^n\to K$ admits
+a decomposition
+\begin{equation}\label{eq:output}
+  \prod_{i=1}^n x_i
+    =\sum_{j=1}^s\left(\prod_{i=1}^n\ell_{ij}(x_i)\right)v_j
+    \qquad (v_j\in K,\ \ell_{ij}\in K^\vee)
+\end{equation}
+with fixed vectors and forms for all inputs if and only if
+$Z_{n+1,\lambda}$ admits a decomposition of length $s$. The forms
+may vary with both $i$ and $j$. For $n=0$ the product is $1\in K$.
+\end{proposition}
+
+\begin{proof}
+Put $c_j(x)=\prod_i\ell_{ij}(x_i)$. Applying $\Phi_\lambda$ to
+\eqref{eq:output} and evaluating at $u\in K$ gives
+\[
+  Z_{n+1,\lambda}(u,x_1,\ldots,x_n)
+     =\sum_{j=1}^s\Phi_\lambda(v_j)(u)\,c_j(x).
+\]
+Conversely, given a scalar decomposition with first factors $\alpha_j$,
+set $v_j=\Phi_\lambda^{-1}(\alpha_j)$ using Lemma~\ref{lem:pairing}.
+The displayed identity holds for every $u$, so the two sides
+of~\eqref{eq:output} have equal images in $K^\vee$. Injectivity of
+$\Phi_\lambda$ gives~\eqref{eq:output}.
+\end{proof}
+
+\Needspace{4\baselineskip}
+Before minimizing the length, we need a finite decomposition.
+Expanding one variable also gives the upper bound in
+Theorem~\ref{thm:growth}.
+
+\begin{lemma}[Basis expansion]\label{lem:finite}
+Let $\lambda\in K^\vee$ and $t\ge 1$. A decomposition of
+$Z_{t,\lambda}$ of length $s$ gives one of $Z_{t+1,\lambda}$ of
+length $ds$. In particular, $Z_{t,\lambda}$ admits a decomposition
+of length $d^{t-1}$.
+\end{lemma}
+
+\begin{proof}
+Choose an $F$-basis $e_1,\ldots,e_d$ of $K$ with coordinate forms
+$\varepsilon_1,\ldots,\varepsilon_d$. Put $\lambda_k(x)=\lambda(e_kx)$.
+Expanding $u=\sum_k\varepsilon_k(u)e_k$ in the first variable gives
+\begin{equation}\label{eq:basis}
+  Z_{t+1,\lambda}(u,x_1,\ldots,x_t)
+    =\sum_{k=1}^d \varepsilon_k(u)\,Z_{t,\lambda_k}(x_1,\ldots,x_t).
+\end{equation}
+Use the same decomposition~\eqref{eq:decomp} for every $k$, replacing
+$\ell_{1j}(x_1)$ by $\ell_{1j}(e_kx_1)$. This gives $s$ products for
+$Z_{t,\lambda_k}$. Prepending $\varepsilon_k(u)$ to each product
+and summing over $k$ gives $ds$ products in~\eqref{eq:basis}. Iterating
+from the single factor $\lambda$ at $t=1$ gives length $d^{t-1}$.
+\end{proof}
+
+\begin{definition}\label{def:rank}
+For $t\ge 1$, the ordinary tensor rank $R_t(\lambda)$ over $F$ is the
+least $s$ in Definition~\ref{def:decomp}. Lemma~\ref{lem:finite}
+ensures that this minimum exists.
+\end{definition}
+
+For $t\ge1$ we can append zero rows, so a length
+$s$ is available exactly when $R_t(\lambda)\le s$.
+For $\lambda\ne 0$, Proposition~\ref{prop:output} identifies
+$R_{n+1}(\lambda)$ with the least length in~\eqref{eq:output}.
+
+\begin{corollary}\label{cor:upper}
+For all $\lambda\in K^\vee$ and $t\ge 1$,
+$R_{t+1}(\lambda)\le dR_t(\lambda)$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:finite} to a shortest decomposition of $Z_{t,\lambda}$.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\section{Change of functional and contraction}\label{sec:contraction}
+
+Proposition~\ref{prop:output} replaced each output vector by a form
+on an extra variable. We now keep the number of variables fixed and
+change the functional, again preserving each length.
+
+\begin{proposition}[Change of functional]\label{prop:transfer}
+Let $\lambda,\mu\in K^\vee$ be nonzero and $t\ge 1$. For every $s\ge 0$,
+the form $Z_{t,\lambda}$ admits a decomposition of length $s$ if and
+only if $Z_{t,\mu}$ does. In particular, $R_t(\lambda)=R_t(\mu)$.
+\end{proposition}
+
+\begin{proof}
+Take $a$ from Corollary~\ref{cor:multiplier}. Then
+\[
+  Z_{t,\mu}(x_1,\ldots,x_t)=Z_{t,\lambda}(ax_1,x_2,\ldots,x_t).
+\]
+In each summand of~\eqref{eq:decomp}, replace the first factor
+$\ell_{1j}$ by $x\mapsto\ell_{1j}(ax)$. Multiplication by $a$ is
+$F$-linear. Interchanging $\lambda$ and $\mu$ gives the reverse implication.
+The two sets of lengths, hence their minima, agree.
+\end{proof}
+
+This justifies suppressing $\lambda$ in $R_t$ whenever $\lambda\ne0$.
+
+\begin{lemma}\label{lem:positive}
+For $\lambda\ne 0$ and $t\ge 1$ we have $R_t\ge 1$, with $R_1=1$.
+\end{lemma}
+
+\begin{proof}
+Choose $y$ with $\lambda(y)\ne 0$. At $(y,1,\ldots,1)$ the left side
+of~\eqref{eq:decomp} is nonzero, excluding $s=0$. For $t=1$ the
+one-term decomposition in Lemma~\ref{lem:finite} attains this bound.
+\end{proof}
+
+\Needspace{4\baselineskip}
+\begin{lemma}[Contraction]\label{lem:contract}
+Let $\lambda\in K^\vee$, $t\ge1$ and $0\le k<d$. For any length-$s$
+decomposition of $Z_{t+1,\lambda}$ with $s\ge k$, there exists
+$a\in K^\times$ at which the first factors of the first $k$ rows
+vanish. For $\mu(x)=\lambda(ax)$, the form $Z_{t,\mu}$ then admits
+a decomposition of length $s-k$. If $\lambda\ne0$, then $\mu\ne0$.
+\end{lemma}
+
+\begin{proof}
+Write the given decomposition as
+\[
+  Z_{t+1,\lambda}(u,x_1,\ldots,x_t)
+    =\sum_{j=1}^s \alpha_j(u)\prod_{i=1}^t\ell_{ij}(x_i).
+\]
+The $F$-linear map
+\[
+  K\longrightarrow F^k,\qquad
+  u\longmapsto \bigl(\alpha_j(u)\bigr)_{1\le j\le k}
+\]
+has a nonzero kernel since $k<d$. Choose a nonzero $a$ in this kernel.
+Put $c_j=\alpha_j(a)$. Since $c_j=0$ for $1\le j\le k$, substitution gives
+\[
+  Z_{t,\mu}(x_1,\ldots,x_t)
+    =\sum_{j=k+1}^s \bigl(c_j\ell_{1j}\bigr)(x_1)
+                  \prod_{i=2}^t\ell_{ij}(x_i).
+\]
+Since $t\ge1$, we can absorb each coefficient into the factor in
+$x_1$. If $\lambda\ne0$, Lemma~\ref{lem:pairing} gives
+$\mu=\Phi_\lambda(a)\ne0$. Figure~\ref{fig:contraction} shows the
+case $k=1$ before the coefficients are absorbed.
+\end{proof}
+
+\begin{lemma}[Support after substitution]\label{rem:support}
+In a decomposition as above with $t\ge1$, fix $u=a$. Any set of rows
+containing every $j$ with $\alpha_j(a)\ne0$ gives a decomposition of
+$Z_{t,\mu}$, where $\mu(x)=\lambda(ax)$. This holds for all $a$ and
+$\lambda$, even without finite dimensionality. In finite degree, if
+$a\ne0$ and $\lambda\ne0$, then
+\begin{equation}\label{eq:support}
+          R_t\le \#\{j:\alpha_j(a)\ne0\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every omitted row vanishes. Absorb $\alpha_j(a)$ into the first
+remaining factor of each retained row as in Lemma~\ref{lem:contract}.
+For~\eqref{eq:support}, keep just the rows with $\alpha_j(a)\ne0$.
+Since $\mu\ne0$, Proposition~\ref{prop:transfer} gives the bound.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \x/\heading in {0/Before,8/After} {
+    \begin{scope}[shift={(\x,0)}]
+      \node[font=\small\bfseries] at (3,0.62) {\heading};
+      \node at (0.38,0) {Row};
+      \node at (2.95,0) {$x_1$};
+      \node at (4.06,0) {$\cdots$};
+      \node at (5.13,0) {$x_t$};
+      \draw (0,-0.33) -- (5.8,-0.33);
+      \draw[thin] (0.87,0.25) -- (0.87,-1.85);
+      \draw[thin] (2.28,0.25) -- (2.28,-1.85);
+      \node at (0.38,-0.73) {$1$};
+      \node at (0.38,-1.5) {$j$};
+      \node at (2.95,-0.73) {$\ell_{11}$};
+      \node at (4.06,-0.73) {$\cdots$};
+      \node at (5.13,-0.73) {$\ell_{t1}$};
+      \node at (2.95,-1.5) {$\ell_{1j}$};
+      \node at (4.06,-1.5) {$\cdots$};
+      \node at (5.13,-1.5) {$\ell_{tj}$};
+    \end{scope}
+  }
+  \node at (1.58,0) {$u$};
+  \node at (1.58,-0.73) {$\alpha_1$};
+  \node at (1.58,-1.5) {$\alpha_j$};
+  \draw[ink,thick] (1.06,-1.03) rectangle (2.1,-0.43);
+  \draw[->,thick] (6.02,-0.73) -- node[above] {$u=a$} (7.78,-0.73);
+  \node at (9.58,0) {Scalar};
+  \node[ink] at (9.58,-0.73) {$\mathbf{0}$};
+  \node at (9.58,-1.5) {$c_j$};
+  \draw[ink,thick,dashed] (8.04,-1.06) rectangle (13.76,-0.4);
+\end{tikzpicture}
+\caption{Schematic contraction for $k=1<d$ and $t\ge 2$ at $0\ne a\in\ker\alpha_1$.
+The boxed factor evaluates to zero, so the dashed row can be removed.
+For $2\le j\le s$ we allow $c_j=\alpha_j(a)$ to vanish as well.
+The scalar column shows the coefficients before absorption into the
+$x_1$ factors.}
+\label{fig:contraction}
+\end{figure}
+
+\Needspace{4\baselineskip}
+\section{Rank growth and the Griesmer bound}\label{sec:growth}
+
+To bound $M_n=R_{n+1}$ from below we compare the rank for $n$
+multiplication inputs with the minimum for one fewer input.
+
+\begin{theorem}\label{thm:growth}
+Let $K/F$ have finite degree $d$ and let $\lambda\ne 0$. Then
+$R_1=1$, $R_2=d$, and for every $t\ge 1$,
+\[
+  R_t+d-1 \le R_{t+1} \le dR_t,\qquad
+  R_t\ge 1+(t-1)(d-1).
+\]
+In particular, if $d\ge 2$ then $R_{t+1}\ge R_t+1$ and $R_t\ge t$.
+\end{theorem}
+
+\begin{proof}
+Take a shortest decomposition of $Z_{t+1,\lambda}$ and write
+$s=R_{t+1}$. We want to remove $d-1$ rows, but we must first ensure
+that the decomposition has enough rows. Set $k=\min\{d-1,s\}$.
+Lemma~\ref{lem:contract} gives a decomposition of $Z_{t,\mu}$ of
+length $s-k$ for some $\mu\ne 0$. By Lemma~\ref{lem:positive} and
+Proposition~\ref{prop:transfer},
+\[
+     1\le R_t=R_t(\mu)\le s-k.
+\]
+Thus $k<s$, forcing $k=d-1$. This proves the lower bound on
+$R_{t+1}$. Corollary~\ref{cor:upper} gives the upper bound.
+
+By Lemma~\ref{lem:positive}, $R_1=1$, so both bounds give $R_2=d$.
+Iteration gives $R_t\ge 1+(t-1)(d-1)$. For $d\ge2$ each increment
+is at least one, giving the last two inequalities.
+\end{proof}
+
+\paragraph{The effect of a single substitution.}
+The lower bound for $R_{t+1}$ came from making $d-1$ summands
+vanish. If the bound is sharp, no nonzero substitution on any
+axis can remove more. This gives a useful test for equality,
+valid also for the axis paired with the output.
+
+\begin{proposition}[Independence at equality]\label{prop:arcs}
+Let $[K:F]=d$, $\lambda\ne0$ and $t\ge1$. In any length-$s$
+decomposition of $Z_{t+1,\lambda}$, for each axis $i$ and $a\in K^\times$,
+\begin{equation}\label{eq:axis}
+                  \#\{j:\ell_{ij}(a)\ne0\}\ge R_t.
+\end{equation}
+If $s\le R_t+d-1$, then in any one column the forms from
+any $d$ distinct rows are linearly independent. In particular this
+holds for $s=1+t(d-1)$.
+\end{proposition}
+
+\begin{proof}
+Swap axis $i$ with the first axis in the decomposition. As the
+product of the inputs is unchanged, Lemma~\ref{rem:support}
+gives~\eqref{eq:axis}.
+
+Choose $d$ rows and evaluate their forms in column $i$ to define a
+linear map $K\to F^d$. A nonzero vector in its kernel would leave
+at most $s-d\le R_t-1$ nonzero evaluations in the entire column,
+contradicting~\eqref{eq:axis}. Thus the map is injective and hence
+surjective by equality of dimensions. Evaluating any linear relation
+among these forms on preimages of the standard basis vectors shows
+that every coefficient is zero. Finally, Theorem~\ref{thm:growth}
+gives $1+t(d-1)\le R_t+d-1$.
+\end{proof}
+
+For $d\ge2$ this independence condition is called the
+\emph{arc condition}. It applies over infinite fields as well.
+
+\paragraph{A recurrence from one column.}
+For finite $F$, the evaluations in one column form a linear code.
+The number of nonzero entries is the weight of a codeword,
+and~\eqref{eq:axis} gives a lower bound for every nonzero input.
+This connection between contraction ranks and code lengths appears
+in~\cite[Lemma~6 and Theorem~2]{LS}. We give the Griesmer
+argument~\cite{G,SS} directly for linear forms. The idea is to
+remove the support of a word of minimum positive weight and to
+average along lines parallel to the chosen input.
+
+\begin{lemma}[Griesmer bound]\label{lem:griesmer}
+Let $V$ be a $d$-dimensional vector space over a field of order $q$
+and $\alpha_1,\ldots,\alpha_s$ linear forms on $V$, with repetitions
+and zero forms allowed. If
+\[
+  W(x):=\#\{j:\alpha_j(x)\ne0\}\ge r\qquad(x\ne0)
+\]
+for an integer $r\ge0$, then $s\ge\sum_{i=0}^{d-1}\lceil r/q^i\rceil$.
+\end{lemma}
+
+\begin{proof}
+Induct on $d$. If $d=0$ or $r=0$, the sum is zero.
+Otherwise choose $a\ne0$ minimizing $W(a)$ among nonzero vectors,
+and put $w=W(a)\ge r$. Choose $\alpha_j$ with $\alpha_j(a)\ne0$
+and write $H=\ker\alpha_j$, of dimension $d-1$. Restrict to $H$
+the $s-w$ forms vanishing at $a$. We need a lower bound on the
+number $U(x)$ of these restricted forms nonzero at $x\in H\setminus\{0\}$.
+
+Each vector $x+ca$, $c\in F$, is nonzero, since applying $\alpha_j$
+would force $c=0$ if $x+ca=0$. A form vanishing at $a$ is constant
+along this line, and every other form vanishes exactly once. Thus
+\[
+                  qw\le\sum_{c\in F} W(x+ca)
+                          =qU(x)+(q-1)w .
+\]
+Hence $qU(x)\ge w\ge r$. Apply induction on $H$ with the lower bound
+$\lceil r/q\rceil$ to get
+\[
+   s-w\ \ge\ \sum_{i=0}^{d-2}
+                 \left\lceil\frac{\lceil r/q\rceil}{q^i}\right\rceil
+       \ =\ \sum_{i=1}^{d-1}\left\lceil\frac{r}{q^i}\right\rceil .
+\]
+Indeed the nested ceiling is the least integer $b$ with
+$bq^i\ge\lceil r/q\rceil$, equivalently $bq^{i+1}\ge r$.
+Adding $w\ge r$ proves the claim.
+\end{proof}
+
+\begin{theorem}[Rank recurrence]\label{thm:griesmer}
+If $[K:F]=d$, $\#F=q$, $\lambda\ne0$ and $n\ge1$, then
+\[
+         M_n=R_{n+1}\ge
+                  \sum_{i=0}^{d-1}\left\lceil\frac{R_n}{q^i}\right\rceil .
+\]
+\end{theorem}
+\begin{proof}
+In a shortest decomposition of $Z_{n+1,\lambda}$, the first column
+satisfies the hypothesis of Lemma~\ref{lem:griesmer} with $V=K$,
+$s=R_{n+1}$ and $r=R_n$ by Lemma~\ref{rem:support}.
+\end{proof}
+
+Each summand is at least one. For $d\ge2$ and $R_n>q$, the second
+summand contributes at least two, so the increase exceeds $d-1$.
+
+\begin{corollary}[A necessary condition]\label{cor:necessary}
+Let $\#F=q$, $d\ge2$, $\lambda\ne0$ and $n\ge1$.
+If $R_{n+1}\le R_n+d-1$, then $R_n\le q$. In particular,
+\[
+               R_{n+1}=1+n(d-1)
+                 \quad\Longrightarrow\quad (n-1)(d-1)\le q-1 .
+\]
+\end{corollary}
+\begin{proof}
+Since $R_n\ge1$, the first two terms in Theorem~\ref{thm:griesmer}
+are $R_n$ and $\lceil R_n/q\rceil$ and the remaining $d-2$ terms
+are each at least one. Thus $\lceil R_n/q\rceil\le1$, giving $R_n\le q$.
+If $R_{n+1}=1+n(d-1)$, the lower bound $1+(n-1)(d-1)\le R_n$
+from Theorem~\ref{thm:growth} first gives $R_{n+1}\le R_n+d-1$.
+Then $1+(n-1)(d-1)\le R_n\le q$ gives the claim.
+\end{proof}
+
+\paragraph{An upper bound from interpolation.}
+For $d\ge2$ over a field of order $q$, the recurrence leaves open whether the
+linear bound can be attained near $q/(d-1)$ inputs. A construction
+using a power basis gives the other side of this comparison. We
+reserve infinity for the leading coefficient, saving one finite node.
+Compare
+\cite[Lemma~7(1)]{B12} for homogeneous testers and
+\cite[Theorem~2.2]{BR} for multiplication using rational places
+in genus zero.
+
+\begin{proposition}[Interpolation in arbitrary degree]\label{prop:generalnodes}
+Fix $n,h\ge0$ and $N=nh$ distinct nodes $u_1,\ldots,u_N\in F$.
+There are polynomials $W,V_1,\ldots,V_N$ depending only on the
+nodes such that for all $p_1,\ldots,p_n\in F[X]$ of degree at most
+$h$, including zero polynomials,
+\begin{equation}\label{eq:generalnodes}
+  \prod_i p_i
+       =\left(\prod_i [X^h]p_i\right) W
+          +\sum_{j=1}^N\left(\prod_i p_i(u_j)\right)V_j .
+\end{equation}
+Here $[X^h]$ denotes coefficient extraction.
+If $[K:F]=d$, $K/F$ has a power basis and $F$ contains $n(d-1)$ distinct
+elements, multiplication of $n$ inputs admits a formula of length
+$1+n(d-1)$. In particular, for $\#F=q$ and $\lambda\ne0$,
+\[
+                 n(d-1)\le q
+            \quad\Longrightarrow\quad R_{n+1}=1+n(d-1).
+\]
+\end{proposition}
+
+\begin{proof}
+The product $P=\prod_i p_i$ has degree at most $N$. The only way
+to reach exponent $N$ is to take degree $h$ from every factor,
+so $B=[X^N]P=\prod_i [X^h]p_i$. For $N>0$, write
+$I((y_j)_j)=\sum_j y_j V_j$ for Lagrange interpolation at the $u_j$.
+Since $\deg(P-BX^N)<N$, we have
+$P-BX^N=I((P(u_j)-Bu_j^N)_j)$. Taking
+$W=X^N-I((u_j^N)_j)$ gives~\eqref{eq:generalnodes} by linearity.
+For $N=0$ take $W=1$, since $P=B$.
+
+Given a basis $1,z,\ldots,z^{d-1}$, represent each input $x_i$ by
+its coordinate polynomial $p_i$ with $p_i(z)=x_i$. The map
+$x_i\mapsto p_i$ is linear. Take $h=d-1$ and evaluate
+\eqref{eq:generalnodes} at $z$. The coefficient and evaluation maps
+are linear in each input, and the fixed output vectors are $W(z)$
+and the $V_j(z)$. Over a finite field the primitive element theorem
+provides a power basis. The node condition then gives the upper
+bound by Proposition~\ref{prop:output}, and Theorem~\ref{thm:growth}
+gives equality.
+\end{proof}
+
+\section{Recovering a projective line from the outputs}\label{sec:data}
+
+Fix $d=[K:F]\ge2$, $n\ge2$ and $s=1+n(d-1)$ through
+Theorem~\ref{thm:classes}. We start with an arbitrary formula of
+this length. In particular, the input forms need satisfy no
+symmetry condition. Write $G=K^\times/F^\times$ and $[u]$ for the
+direction of $u\in K^\times$.
+
+\begin{definition}[Formulas and equivalence]\label{def:formulas}
+A formula is the data $(v_j,\ell_{ij})$ of~\eqref{eq:output},
+including the requirement that the identity hold on all inputs.
+Two formulas are equivalent if there is a row permutation $\sigma$
+and there are $c_{ij}\in F^\times$ such that
+\[
+  \ell'_{ij}=c_{ij}\ell_{i,\sigma(j)},\qquad
+   \left(\prod_i c_{ij}\right)v'_j=v_{\sigma(j)}
+   \quad\text{for every }j .
+\]
+We keep the input labels fixed.
+\end{definition}
+
+\begin{definition}[Generating lines]\label{def:line}
+For a two-dimensional $F$-subspace $W\subseteq K$ write
+$\mathbb P(W)=\{[u]:0\ne u\in W\}\subseteq G$.
+Call this a \emph{generating line} if $F(f/e)=K$ for every
+ordered basis $e,f$ of $W$.
+\end{definition}
+
+\begin{lemma}\label{lem:span}
+Two distinct directions determine a unique projective line.
+For the generating condition it suffices to check one basis.
+\end{lemma}
+\begin{proof}
+Representatives of distinct directions are independent, so their
+span is the unique plane containing both. Given a basis $e,f$ of
+a plane, every $u$ in it satisfies $u/e\in F(f/e)$. Thus for a
+second basis $e',f'$ the ratio $f'/e'=(f'/e)/(e'/e)$ belongs to
+$F(f/e)$. Interchanging the bases gives equality of the two fields.
+\end{proof}
+
+\paragraph{How to leave one row.}
+A nonzero value at input $i$ can annihilate any prescribed $d-1$
+rows in its column. With $n$ inputs we can thus remove $s-1$ rows.
+It is useful to keep $d$ rows available until the last substitution.
+
+\begin{lemma}[Isolating a row]\label{lem:isolate}
+On any input $i$, every set $S$ of $d-1$ rows has a nonzero
+common kernel vector. Its vanishing set in that column is exactly
+$S$, and it is unique up to $F^\times$. Any $d$ rows have zero
+common kernel. All $v_j$ are nonzero.
+\end{lemma}
+\begin{proof}
+Existence follows from dimension. If a nonzero input annihilated
+$d$ rows, partition the remaining $(n-1)(d-1)$ rows into blocks
+of $d-1$, one per remaining input. Using nonzero vectors that
+annihilate the assigned blocks would give zero for a product of
+nonzero elements. Thus no additional row vanishes. On the common
+kernel for $S$, any further row is injective, giving uniqueness
+of the direction. Finally partition all rows except $j$ into
+$n$ blocks of $d-1$. Only row $j$ survives, so the nonzero product
+is an $F^\times$-multiple of $v_j$.
+\end{proof}
+
+Denote the unique direction for input $i$ and set $S$ by $X_i(S)$.
+Put $u_j=v_j^{-1}$ and $b_j=[u_j]$.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+For any set $T$ of $d$ rows the direction
+\[
+                  X_i(T\setminus\{j\})b_j
+\]
+is independent of $j\in T$.
+\end{lemma}
+\begin{proof}
+On the other $n-1$ inputs choose fixed nonzero values annihilating
+the complement of $T$, one block per input. Write $a$ for their
+product. If $[x]=X_i(T\setminus\{j\})$, then only row $j$ survives
+and $[ax]=[v_j]$. Hence the displayed direction is $[a]^{-1}$.
+\end{proof}
+
+Figure~\ref{fig:exchange} illustrates the key point. Changing the
+surviving row inside $T$ leaves every other input fixed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.76cm,y=0.68cm,font=\small]
+\foreach \i in {1,...,7} {
+  \node at (\i,2.55) {$\i$};
+  \node at (\i+10,2.55) {$\i$};
+}
+\foreach \p in {0,10} {
+  \begin{scope}[xshift=\p*0.76cm]
+  \draw[rounded corners=2pt] (0.55,0.75) rectangle (3.45,2.94);
+  \draw (3.6,.75) rectangle (5.48,2.94);
+  \draw (5.52,.75) rectangle (7.4,2.94);
+  \node at (2,3.36) {$T$};
+  \node at (4.55,3.36) {$x_2$};
+  \node at (6.48,3.36) {$x_3$};
+  \foreach \i in {4,5,6,7} {\node at (\i,1.45) {$\times$};}
+  \node at (3,1.45) {$\times$};
+  \end{scope}
+}
+\draw[->,thick] (7.75,1.82)--(10.15,1.82);
+\node[above,font=\footnotesize] at (8.95,1.90) {change $x_1$};
+\foreach \i in {1,12} {\node[draw,circle,thick,ink,inner sep=1.5pt] at (\i,1.45) {$*$};}
+\foreach \i in {2,11} {\node at (\i,1.45) {$\times$};}
+\node at (4,0) {$[x_1]=X_1(\{2,3\})$};
+\node at (14,0) {$[x_1]=X_1(\{1,3\})$};
+\end{tikzpicture}
+\caption{Exchange for $n=d=3$. The numbers index rows.
+The fixed inputs $x_2,x_3$ kill rows $4,5$ and $6,7$ respectively.
+Crosses mark zero terms and a circle marks the surviving term.
+Both $X_1(\{2,3\})b_1$ and $X_1(\{1,3\})b_2$ equal $[x_2x_3]^{-1}$.}
+\label{fig:exchange}
+\end{figure}
+
+\begin{theorem}[Input directions and normalization]\label{thm:extract}
+There are shifts $g_1,\ldots,g_n\in G$ satisfying
+\begin{equation}\label{eq:match}
+           X_i(S)=g_i\prod_{j\in S} b_j
+                  \qquad(\#S=d-1).
+\end{equation}
+For \emph{any} directions $b_j$ and shifts $g_i$ satisfying
+\eqref{eq:match},
+\begin{equation}\label{eq:normal}
+ [v_j]=\left(\prod_i g_i\right)\prod_{k\ne j} b_k,\qquad
+ \bigl(\forall j,\ b_j=[v_j^{-1}]\bigr)\ \Longleftrightarrow\
+ \left(\prod_i g_i\right)\prod_k b_k=1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+First take $b_j=[v_j^{-1}]$. Divide the expression in
+Lemma~\ref{lem:exchange} by $\prod_{k\in T}b_k$. This shows that
+$X_i(S)/\prod_{k\in S}b_k$ is unchanged when we replace one row
+of $S$ by another. Such exchanges connect all $(d-1)$-subsets,
+since each replacement can increase the intersection with a target
+subset. The common value is $g_i$.
+
+For arbitrary data satisfying~\eqref{eq:match}, partition the rows
+other than $j$ into $n$ blocks $S_i$ of size $d-1$. The isolating
+substitution of Lemma~\ref{lem:isolate} gives
+$[v_j]=\prod_i X_i(S_i)$. This yields the first identity
+in~\eqref{eq:normal}. Multiplying by $b_j$ proves the second.
+\end{proof}
+
+\begin{theorem}[The line of reciprocal outputs]\label{thm:plane}
+If~\eqref{eq:match} holds with $b_j=[u_j]$ for $u_j\ne0$, the
+$b_j$ are distinct and lie on a generating line. In particular,
+this holds for the reciprocals of the output vectors.
+\end{theorem}
+\begin{proof}
+Fix an input $i$. For distinct rows $a,b$ and any row $j$, choose
+$d-2$ rows $H$ avoiding $a,b,j$. This is possible since
+$s\ge d+1$. Take $c\in K^\times$ representing $g_i\prod_{k\in H}b_k$.
+For $k\notin H$ the vector $cu_k$ vanishes in column $i$ exactly on
+$H\cup\{k\}$. In particular $cu_a$ and $cu_b$ have distinct
+directions. Both lie in the common kernel for $H$, which has
+dimension at most two since evaluation on rows $a,b$ is injective
+there. Thus $cu_j$ lies in their span. Cancelling $c$ puts every
+$u_j$ in the same plane $W=\langle u_a,u_b\rangle_F$.
+
+To see why this plane generates the whole extension, we turn the
+products in~\eqref{eq:match} into a basis of $K$ by isolating one
+row at a time among $d$ rows. Choose a basis
+$e,f$ of $W$, let $M=F(f/e)$ and choose $c_i$ representing $g_i$.
+For a fixed set $T$ of $d$ rows use the vectors
+\[
+                     z_a=c_i\prod_{k\in T\setminus\{a\}}u_k
+                            \qquad(a\in T).
+\]
+The evaluation matrix on $T$ is diagonal with nonzero diagonal
+by~\eqref{eq:match}. In particular, for every $x\in K$,
+\begin{equation}\label{eq:expansion}
+             x=\sum_{a\in T}
+                 \frac{\ell_{ia}(x)}{\ell_{ia}(z_a)}z_a .
+\end{equation}
+Indeed the difference vanishes on all $d$ rows.
+Each $u_k/e$ lies in $M$, so all $z_a/(c_i e^{d-1})$ do too.
+Dividing~\eqref{eq:expansion} by the same nonzero scalar gives
+$K=M$.
+\end{proof}
+
+\section{Interpolation and the classification}\label{sec:reconstruction}
+
+We now reverse the argument. The data in~\eqref{eq:match} specify
+the kernels of groups of forms. Our task is to obtain an identity
+for all inputs with precisely these kernels. The point at infinity
+must be handled even when all $q+1$ points of a finite line occur.
+We choose the evaluation functional for the direction $[a:b']$
+so that it kills $a+b'X$. A product omitting a single linear
+factor then isolates precisely the corresponding evaluation.
+
+\begin{lemma}[Interpolation at prescribed directions]\label{lem:chart}
+Let $s>0$ and $a_j,b'_j\in F$ for $1\le j\le s$.
+On polynomials of degree at most $m$ put
+\[
+ E_j^m(P)=
+ \begin{cases}
+  P(-a_j/b'_j),& b'_j\ne0,\\
+  [X^m]P,& b'_j=0 .
+ \end{cases}
+\]
+For a finite family with $\deg P_i\le m_i$, the product has degree
+at most $M=\sum_i m_i$ and $E_j^M(\prod_i P_i)=\prod_i E_j^{m_i}(P_i)$.
+Suppose $\deg L_k\le1$ and $E_j^1(L_k)=0$ exactly when $j=k$.
+For $Q_j=\prod_{k\ne j} L_k$ and $\deg P\le s-1$ one has
+\[
+                P=\sum_j\frac{E_j^{s-1}(P)}{E_j^{s-1}(Q_j)}Q_j .
+\]
+\end{lemma}
+\begin{proof}
+Since $\deg P_i\le m_i$, the coefficient of $X^M$ in the product
+can only be $\prod_i [X^{m_i}]P_i$. This proves
+the product rule at infinity. At a finite point it is immediate.
+Thus $E_j^{s-1}(Q_k)\ne0$ exactly when $j=k$. The $Q_k$ form a basis
+by dimension, and evaluation gives the coefficients.
+\end{proof}
+
+\begin{theorem}[Reconstruction]\label{thm:reconstruct}
+Given $s$ distinct directions $b_j$ on a generating line
+$\mathbb P(W)$ and arbitrary $g_1,\ldots,g_n\in G$, there is a
+formula of length $s$ satisfying~\eqref{eq:match}.
+\end{theorem}
+\begin{proof}
+Choose a basis $e,f$ of $W$ and put $\theta=f/e$.
+Write $u_j=a_j e+b'_j f$ for representatives of $b_j$ and set
+$L_j=a_j+b'_jX$, so $u_j=eL_j(\theta)$. The coefficient pairs
+are nonzero and pairwise nonproportional. Thus $E_j^1(L_k)=0$
+exactly when $j=k$, including the case $b'_j=0$ where $E_j^1(L_k)=b'_k$.
+Take $c_i$ representing $g_i$ and set $r_i=c_i e^{d-1}$.
+Since $F(\theta)=K$, evaluation at $\theta$ identifies the
+polynomials of degree less than $d$ with $K$ as $F$-vector spaces.
+Thus $x_i=r_iP_i(\theta)$ determines $P_i$ of degree at most $d-1$
+linearly in $x_i$. Put
+\begin{equation}\label{eq:rebuild}
+      \ell_{ij}(x_i)=E_j^{d-1}(P_i),\qquad
+      v_j=\frac{(\prod_i r_i)Q_j(\theta)}{E_j^{s-1}(Q_j)} .
+\end{equation}
+Apply Lemma~\ref{lem:chart} to $\prod_i P_i$, of degree at most
+$n(d-1)=s-1$, evaluate at $\theta$ and multiply by $\prod_i r_i$.
+The product rule for the $E_j$ gives~\eqref{eq:output}.
+
+For $\#S=d-1$ choose $P_i=\prod_{k\in S}L_k$. Its evaluations vanish
+on $S$, and the corresponding input is $c_i\prod_{k\in S}u_k$.
+Lemma~\ref{lem:isolate} now proves~\eqref{eq:match} for every $S$.
+\end{proof}
+
+\begin{lemma}[Uniqueness with the rows fixed]\label{lem:formunique}
+Two formulas satisfying~\eqref{eq:match} for the same data
+are equivalent with the identity permutation.
+\end{lemma}
+\begin{proof}
+For any $i,j$, take $d$ rows $T$ containing $j$. Choose inputs
+$z_a$ in the common directions $X_i(T\setminus\{a\})$, $a\in T$.
+On this basis both forms in position $(j,i)$ vanish except at $z_j$,
+where they are nonzero. Formula~\eqref{eq:expansion} gives
+$\ell'_{ij}=c_{ij}\ell_{ij}$ for $c_{ij}\in F^\times$.
+Isolate row $j$ as in Lemma~\ref{lem:isolate}. Comparing the two
+values of the product gives $(\prod_i c_{ij})v'_j=v_j$.
+\end{proof}
+
+\begin{theorem}[Classification at the linear bound]\label{thm:classes}
+Let $[K:F]=d\ge2$, $n\ge2$ and $s=1+n(d-1)$. The equivalence
+classes of formulas of length $s$ are in bijection with the triples
+\[
+       \bigl(W,\ B,\ (g_2,\ldots,g_n)\bigr)
+\]
+where $\mathbb P(W)$ is a generating line, $B$ is an $s$-element
+subset of $\mathbb P(W)$ and $(g_2,\ldots,g_n)\in G^{n-1}$.
+Here $B$ is the set of reciprocal output directions, and $g_1$
+is determined by~\eqref{eq:normal}.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{thm:extract} and~\ref{thm:plane} give such data from
+any formula. The line is determined by two points. Each shift is
+recovered using any one set $S$ in~\eqref{eq:match}. A term
+permutation only reorders the reciprocal directions and transports
+the sets $S$ by the same permutation. Rescaling as in
+Definition~\ref{def:formulas} preserves the corresponding
+directions and kernels. Thus the triple is well defined.
+
+Conversely enumerate $B$, solve~\eqref{eq:normal} for $g_1$ and
+apply Theorem~\ref{thm:reconstruct}. The normalization guarantees
+that the prescribed points are exactly the reciprocal directions.
+For any two formulas giving the same triple, align the rows using
+these distinct directions. The normalization fixes the same $g_1$
+in both, so Lemma~\ref{lem:formunique} gives equivalence.
+\end{proof}
+
+\begin{corollary}[Pairing preserves the quotient]\label{cor:dualclasses}
+For every finite extension $K/F$, nonzero $\lambda$ and $n,s\ge0$,
+pairing the output gives a bijection from the formula classes of
+Definition~\ref{def:formulas} to the length-$s$ decompositions of
+$Z_{n+1,\lambda}$ modulo row permutations and rescaling all $n+1$
+factors over $F^\times$ with product one in each row. Thus for
+$n,d\ge2$ and $s=1+n(d-1)$ these scalar classes have the same
+parameters as in Theorem~\ref{thm:classes}.
+\end{corollary}
+\begin{proof}
+The conversions in Proposition~\ref{prop:output} are inverse on
+ordered formulas, since $\Phi_\lambda$ is a linear isomorphism.
+For each row $j$, an input rescaling by $c_{ij}$ requires the
+output to be multiplied by $(\prod_i c_{ij})^{-1}$. By linearity
+this multiplies its paired form by exactly the same scalar.
+Conversely the product-one condition forces that scalar on the
+paired form and hence on the output vector. Both conversions
+commute with row permutations.
+\end{proof}
+
+\section{The threshold and the number of classes}\label{sec:count}
+
+\begin{theorem}[Attaining the linear bound over an arbitrary field]\label{thm:simple}
+Let $K/F$ have finite degree $d$ and let $n\ge2$. A formula
+of length $1+n(d-1)$ exists if and only if $K/F$ is simple and
+$F$ contains at least $n(d-1)$ distinct elements. Equivalently,
+these conditions characterize $R_{n+1}=1+n(d-1)$ for $\lambda\ne0$.
+For $\#F=q$ they reduce to $n(d-1)\le q$.
+\end{theorem}
+\begin{proof}
+For $d=1$ simplicity is automatic and Theorem~\ref{thm:growth} applies.
+Otherwise Theorem~\ref{thm:plane} gives a generator. On its line send
+one point to $[1:0]$. The other $n(d-1)$ have distinct coordinates
+$[a:1]$, giving evaluation at $-a$ in Lemma~\ref{lem:chart}.
+Conversely, given a power basis, interpolate at $n(d-1)$ finite
+nodes and infinity as in Proposition~\ref{prop:generalnodes}.
+The rank assertion follows from Proposition~\ref{prop:output} and
+Theorem~\ref{thm:growth}. Finite fields admit a primitive element.
+\end{proof}
+
+The field-size obstruction is already visible in the plane argument.
+Determining the classes requires the extra step of distinguishing
+all possible planes in the fixed space $K$.
+
+\begin{lemma}[Counting generating lines]\label{lem:countlines}
+Suppose $\#F=q$ and $d\ge2$. Write
+\[
+             D_d(q)=\sum_{r\mid d}\mu(d/r)q^r ,
+\]
+where $\mu$ is the M\"obius function. There are $D_d(q)$ elements
+$\theta\in K$ with $F(\theta)=K$. The number of generating lines
+is
+\[
+               \frac{(q^d-1)D_d(q)}{(q^2-1)(q^2-q)} .
+\]
+Each contains $q+1$ directions.
+\end{lemma}
+\begin{proof}
+For every divisor $r$ of $d$ there is a unique intermediate field
+of degree $r$, and it contains $x$ precisely when $[F(x):F]\mid r$.
+Indeed the Galois group is cyclic of order $d$, and the subgroup
+of index $r$ is generated by the $r$th power of a generator.
+Inclusion of these subgroups corresponds to reverse divisibility
+of indices. Thus $q^r$ counts exactly the elements whose degrees
+divide $r$. M\"obius inversion gives the asserted count of generators.
+
+By Lemma~\ref{lem:span} the ordered bases of all the generating
+planes are precisely the pairs $(e,e\theta)$ for $e\ne0$ and
+$F(\theta)=K$. Each plane has $q^2-1$ choices for its first vector
+and $q^2-q$ for its second. Dividing gives the number of planes.
+Grouping the $q^2-1$ nonzero vectors of each plane into directions
+of size $q-1$ gives the last assertion.
+\end{proof}
+
+\begin{theorem}[Number of formula classes]\label{thm:count}
+For $\#F=q$, $d,n\ge2$ and $s=1+n(d-1)$ the number of
+equivalence classes of length-$s$ formulas is
+\begin{equation}\label{eq:count}
+  \frac{(q^d-1)D_d(q)}{(q^2-1)(q^2-q)}
+  \binom{q+1}{s}
+  \left(\frac{q^d-1}{q-1}\right)^{n-1}.
+\end{equation}
+In degree two this is $\binom{q+1}{n+1}(q+1)^{n-1}$.
+\end{theorem}
+\begin{proof}
+Choose a generating line as in Lemma~\ref{lem:countlines} and
+an unordered set of $s$ points on it. Each free shift has
+$\#G=(q^d-1)/(q-1)$ choices. Apply Theorem~\ref{thm:classes}.
+For prime $d$ we have $D_d(q)=q^d-q$, giving the stated
+simplification at $d=2$.
+\end{proof}
+
+\begin{example}[Three inputs of degree three]\label{ex:cubic}
+Over the field of order seven, $s=7$ and $D_3(7)=336$.
+There are $57$ generating lines and $57$ choices for each of
+two free shifts. Omitting one of the eight points on the line
+gives the required seven points. Thus there are
+$57\cdot8\cdot57^2=1\,481\,544$ classes.
+\end{example}
+
+When $s>q+1$, the binomial coefficient is zero. This says nothing
+about the number of formulas of the true minimum length. We now
+determine that length at the first such input count in degree two.
+
+\section{A quadratic estimate by counting directions}\label{sec:quadratic}
+
+In degree two the linear bound is $s=t=n+1$. We specialize
+Proposition~\ref{prop:generalnodes} to $h=1$ with $n$ distinct nodes
+in $F$ and give the formula in any $F$-basis of $K$. This includes
+$n=0,1$, outside the range of Theorem~\ref{thm:simple}. A one-column count will
+then control rank growth even after interpolation fails. For a basis $1,z$ the grid construction
+of~\cite[\S5.3, Lemma~10]{BMS} requires at least $n+1$ elements
+of $F$. Using infinity allows us to include the case $n=q$.
+
+For the value at infinity in homogeneous polynomial testing, see
+Bshouty~\cite[Lemma~7(1)]{B12}. For input-symmetric multiplication
+and its connection to testers, see~\cite[Theorems~2(1) and~5]{B13}.
+We allow a different linear form on each input of a term.
+
+\begin{lemma}[Interpolation with a value at infinity]\label{lem:interp}
+For distinct $u_1,\ldots,u_n\in F$
+there exist $W,V_1,\ldots,V_n\in F[X]$ depending only on the nodes
+such that for all $a_i,b_i\in F$,
+\begin{equation}\label{eq:interpolate}
+ \prod_{i=1}^n(a_i+b_i X)
+ = \left(\prod_i b_i\right)W
+   +\sum_{j=1}^n \left(\prod_i(a_i+b_i u_j)\right)V_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $h=1$ in Proposition~\ref{prop:generalnodes}. The coefficient
+at infinity for $a_i+b_i X$ is $b_i$, even if it vanishes.
+\end{proof}
+
+\begin{proposition}\label{prop:nodes}
+If $[K:F]=2$ and $F$ contains $n$ distinct elements, the product of
+$n$ inputs in $K$ admits a decomposition of length $n+1$.
+For $\lambda\ne0$ we have $R_{n+1}=n+1$.
+\end{proposition}
+
+\begin{proof}
+For a basis $e_0,e_1$ put $z=e_1/e_0$.
+Writing $x_i=a_i e_0+b_i e_1=e_0(a_i+b_i z)$ gives
+\[
+   \prod_i x_i=e_0^n P(z),\qquad P(X)=\prod_i(a_i+b_i X).
+\]
+In~\eqref{eq:interpolate}, both $b_i$ and $a_i+b_i u_j$ are linear
+forms in $x_i$. The output vectors are $e_0^n W(z)$ and
+$e_0^n V_j(z)$, independent of the inputs. This gives~\eqref{eq:output}
+with $n+1$ terms. Proposition~\ref{prop:output} gives the upper bound
+and Theorem~\ref{thm:growth} gives the reverse inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:infinite}
+For a quadratic extension of an infinite field and $\lambda\ne0$,
+$R_{n+1}=n+1$ for every $n\ge0$.
+\end{corollary}
+\begin{proof}
+For every $n$ there are $n$ distinct elements to use in
+Proposition~\ref{prop:nodes}.
+\end{proof}
+
+In degree two the Griesmer bound has a short counting proof.
+It rules out length $n+1$ for $n>q$ and also gives the growth
+estimate in Section~\ref{sec:bounds}. We apply~\eqref{eq:support}
+to all nonzero $a$ at once. Summand $j$, a row in
+Figure~\ref{fig:contraction}, becomes column $j$ in Figure~\ref{fig:count}.
+
+\begin{lemma}[Counting contractions]\label{lem:count}
+Let $r,s$ be nonnegative integers, $\#F=q$ and $[K:F]=2$.
+Suppose $\alpha_1,\ldots,\alpha_s\in K^\vee$ satisfy
+$\#\{j:\alpha_j(a)\ne0\}\ge r$ for every $a\in K^\times$.
+Then $(q+1)r\le qs$. In particular, for $\lambda\ne0$ and $t\ge1$,
+\[
+                 (q+1)R_t\le qR_{t+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Mark the entries $(a,j)$ for which $\alpha_j(a)\ne0$ in a table with
+rows indexed by $K^\times$ and columns indexed by $1,\ldots,s$.
+Every row contains at least $r$ marks. Each kernel has dimension at
+least one, hence contains at least $q$ vectors, including zero.
+Only vectors outside the kernel give marks, so each column contains
+at most $q^2-q$ marks. Counting both ways gives
+\[
+             (q^2-1)r\le(q^2-q)s .
+\]
+Cancel $q-1>0$. For the rank bound, take the first factors of a shortest
+decomposition of $Z_{t+1,\lambda}$. Its length is $s=R_{t+1}$,
+and~\eqref{eq:support} allows us to take $r=R_t$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+  \draw[thin] (0,0) rectangle (6,1.18);
+  \draw[ink,thick] (0,0.31) rectangle (6,0.87);
+  \draw[ink,thick,dashed] (1.72,0) rectangle (4.28,1.18);
+  \node at (3,1.46) {$j\in\{1,\ldots,s\}$};
+  \node[anchor=east] at (-0.08,0.59) {$a\in K^\times$};
+  \node at (3,0.59) {$\alpha_j(a)\ne0$};
+  \draw[->,thick] (6.15,0.59) -- (6.85,0.59);
+  \node[anchor=west] at (6.88,0.59) {$\ge r$ marks};
+  \draw[->,thick] (3,-0.08) -- (3,-0.48);
+  \node[anchor=west] at (3.08,-0.32) {$\le q^2-q$ marks};
+\end{tikzpicture}
+\caption{Schematic count for $s\ge1$ in Lemma~\ref{lem:count}.
+Mark $(a,j)$ when $\alpha_j(a)\ne0$. Read across row $a$ for a
+fixed substitution and down column $j$ for a fixed linear form.}
+\label{fig:count}
+\end{figure}
+
+\begin{theorem}[The quadratic threshold]\label{thm:threshold}
+Let $K/F$ be quadratic with $\#F=q$ and let $\lambda\ne 0$. For every
+$t\ge 1$,
+\[
+   R_t=t\quad\Longleftrightarrow\quad t\le q+1.
+\]
+For $q+1$ inputs, corresponding to $t=q+2$,
+\[
+                   q+3\le R_{q+2}\le 2(q+1).
+\]
+\end{theorem}
+
+\begin{proof}
+Set $t=n+1$. For $n\le q$ use Proposition~\ref{prop:nodes}.
+For $n>q$, apply Lemma~\ref{lem:count} once to the lower bound
+$R_n\ge n$ from Theorem~\ref{thm:growth} to obtain
+\[
+     q R_{n+1}\ge(q+1)R_n\ge(q+1)n>q(n+1).
+\]
+Thus $R_{n+1}>n+1$. At $n=q+1$ integrality gives the stated lower
+bound. The upper bound follows from $R_{q+1}=q+1$ and
+Corollary~\ref{cor:upper}.
+\end{proof}
+
+\begin{corollary}\label{cor:mult}
+For a quadratic extension of a field with $q$ elements, every
+decomposition~\eqref{eq:output} of the product of $n$ inputs has
+at least $n+1$ terms. A decomposition of length $n+1$ exists
+if and only if $n\le q$.
+\end{corollary}
+
+\begin{proof}
+Take the first coordinate functional of a basis of $K/F$. It is
+nonzero since it takes value $1$ on the first basis vector.
+By Proposition~\ref{prop:output} and the observation after
+Definition~\ref{def:rank}, a length $s$ is available exactly when
+$R_{n+1}\le s$. Theorem~\ref{thm:growth} gives
+$R_{n+1}\ge n+1$, and Theorem~\ref{thm:threshold} characterizes equality.
+\end{proof}
+
+In the rest of the quadratic argument we fix $\lambda\ne0$.
+We will use the following description of linear forms.
+
+\begin{lemma}[Directions]\label{lem:rays}
+Let $[K:F]=2$. Write $[x]\in G=K^\times/F^\times$ for the class of
+$x\in K^\times$. Every nonzero form $f\in K^\vee$ determines a unique
+$\kappa(f)\in G$ such that
+\[
+             f(x)=0\quad\Longleftrightarrow\quad [x]=\kappa(f)
+             \qquad(x\in K^\times).
+\]
+Two nonzero forms have the same kernel direction precisely when
+they are proportional over $F$. Two forms agreeing on representatives
+of two distinct directions agree everywhere. If $\#F=q$, then $\#G=q+1$.
+\end{lemma}
+
+\begin{proof}
+The kernel of a nonzero form has dimension one. Thus its nonzero
+vectors form one coset of $F^\times$ in $K^\times$. A nonzero
+difference of forms can vanish on only one direction, proving the
+assertion on agreement. If $f,g$ share a kernel, choose $x$ with
+$f(x)=1$. Then $g(x)\ne0$ and $g$ agrees with $g(x)f$ on $x$ and
+on the kernel. The converse is immediate. Finally, when $F$ is
+finite, each coset has $q-1$ elements out of the $q^2-1$ elements
+of $K^\times$.
+\end{proof}
+
+At $t=q+1$ over a field of order $q$, a column of a shortest
+decomposition must use every direction. We will use this fact on the two parts of a shortest formula
+at doubling. There is also a constraint across columns, which we
+record for the scalar classification in the supplement.
+
+\begin{lemma}[Transversals]\label{lem:transversal}
+Suppose $[K:F]=2$, $\lambda\ne0$, $t\ge2$ and~\eqref{eq:decomp}
+has $s=t$ rows. Write $c=\kappa(\lambda)$. All factors are nonzero.
+The array $D_{ji}=\kappa(\ell_{ij})$
+has distinct entries in each column, and
+\begin{equation}\label{eq:transversal}
+              \prod_{i=1}^t D_{\sigma(i),i}=c
+              \qquad\text{for every permutation }\sigma\in S_t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any fixed axis $i$ and $a\ne0$, at most one row $j$ satisfies
+$\ell_{ij}(a)=0$. Indeed, move that axis to the first position by permuting
+the arguments and the corresponding factors. The product is unchanged,
+and Lemma~\ref{rem:support} leaves at least $R_{t-1}\ge t-1$ rows.
+If one factor were zero, a nonzero kernel vector for any other factor
+in its column would annihilate both rows. The same argument excludes
+two equal directions in a column.
+
+Now choose $x_i$ representing $D_{\sigma(i),i}$ for each $i$.
+In every row at least one factor evaluates to zero, so
+$\lambda(\prod_i x_i)=0$.
+The product is nonzero and its direction is $c$ by Lemma~\ref{lem:rays}.
+\end{proof}
+
+\section{Partial products from a shortest decomposition}\label{sec:endpoints}
+
+For the quadratic extension of a field of order $q$ we have seen
+what one column can tell us. To study several columns at once we
+will encode each axis by a vector over $K$, one entry per row.
+We need two features of the encoding. Equal entries must detect
+equal kernels, and products of entries must describe how the terms
+of a decomposition cancel.
+
+Consider a decomposition of~\eqref{eq:form} of length $s$.
+When $s>t$, a substitution may annihilate several rows at once.
+We will measure how many distinct rows we can eliminate by
+choosing one direction on each of several axes.
+
+Label entry $(j,i)$ by $D_{ji}=\kappa(\ell_{ij})$, using one fixed
+direction for every occurrence of the zero form. A choice of labels
+on some axes \emph{covers} a row if at least one chosen label matches
+the entry of that row on its axis.
+
+\begin{lemma}[Simultaneous substitutions]\label{lem:cover}
+Let $[K:F]=2$ and $\lambda\ne0$. If labels on $k<t$ axes
+cover all rows in $S$, then
+\begin{equation}\label{eq:cover}
+                        \#S+t\le s+k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the inequality failed, the number $s-\#S$ of remaining rows
+would be smaller than the number $t-k$ of unused axes.
+Assign a different unused axis to each remaining row, and choose
+the label of that row there. We can still leave one axis free.
+On each other axis substitute a nonzero representative of the
+chosen direction, using any nonzero value on unassigned axes.
+Every summand vanishes. The product of the fixed values is nonzero,
+so the free variable can make the full product any $y\in K$.
+Taking $\lambda(y)\ne0$ gives a contradiction.
+\end{proof}
+\begin{lemma}\label{lem:nonzero}
+In finite degree, every factor of a shortest decomposition of
+positive length on a positive number of axes is nonzero.
+\end{lemma}
+\begin{proof}
+A zero factor would make its entire row zero. Deleting this row
+would give a shorter decomposition.
+\end{proof}
+
+\paragraph{Two coefficients per variable.}
+Let $\#F=q$. We continue to measure rank over $F$. For the dimension
+argument we view the values of the forms in $K$ and take spans over
+$K$. The two coefficients below will let us separate the contributions
+of the variables.
+
+\begin{lemma}[Frobenius coordinates]\label{lem:frobenius}
+Let $[K:F]=2$ and $\#F=q$. Every $F$-linear map $K\to K$
+has a unique expression $x\mapsto a x+b x^q$ with $a,b\in K$.
+Every nonzero $\ell\in K^\vee$, viewed as taking values in $K$,
+can be written
+\[
+ \ell(x)=a x+a^q x^q=a(x+z x^q),\qquad a\in K^\times,\quad z=a^q/a.
+\]
+Two such forms have the same $z$ if and only if their kernels agree.
+Kernel directions $[u]$ are in bijection with their coordinates $z$ via
+\[
+      K^\times/F^\times \longrightarrow
+        U=\{z\in K^\times:z z^q=1\},\qquad [u]\longmapsto -u/u^q,
+\]
+where $U$ is the norm-one subgroup of order $q+1$.
+\end{lemma}
+
+\begin{proof}
+The $q$-power Frobenius on $K$ has order two. A relation
+$a x+b x^q=0$ for all $x$ gives $a=-b$ at $1$. If $b\ne0$, this
+would make Frobenius the identity. Thus the two maps are independent
+over $K$, and $\operatorname{Hom}_F(K,K)$ has dimension two over $K$.
+
+The trace $K\to F$ is nonzero. By Corollary~\ref{cor:multiplier}
+we have $\ell(x)=\operatorname{Tr}_{K/F}(ax)$ for some $a\ne0$.
+The finite-field trace formula gives the displayed expression.
+If $x\ne0$ lies in the kernel, then $z x^q=-x$. Thus the kernel
+determines $z$, and the same equation recovers the kernel from $z$.
+
+Write $\sigma(x)=x^q$. The norm is $x\sigma(x)$ and maps $K^\times$
+onto $F^\times$, so its kernel has order $(q^2-1)/(q-1)=q+1$.
+Since $\sigma^2$ is the identity and $\sigma$ fixes $F$, the ratio
+$-u/\sigma(u)$ has norm one and depends only on $[u]$.
+To recover a direction for $z\in U$, we seek $u$ with
+$z\sigma(u)=-u$. For any $y$, the difference
+$u=y-z\sigma(y)$ satisfies this equation since $z\sigma(z)=1$.
+Independence of the two maps lets us choose $y$ with $u\ne0$.
+Thus the map is onto, and Lemma~\ref{lem:rays} gives equal sizes.
+\end{proof}
+
+To see why we multiply these coordinates, expand a row of the
+decomposition after extracting the first coefficient of each form.
+Choosing the Frobenius term on precisely the axes of $J$ leaves
+the product of their labels as its coefficient. The target form
+uses only the empty and full choices, so all intermediate
+coefficients must cancel in the sum.
+
+Write $T=\{1,\ldots,t\}$. For vectors $z_i\in K^N$ put
+$z_J=\prod_{i\in J}z_i$, using coordinatewise multiplication and
+$z_\varnothing=\mathbf1$. Write $z_i(j)$ for entry $j$ of $z_i$,
+and write $w\cdot v=\sum_j w_jv_j$ without conjugation.
+
+\begin{lemma}[Endpoint coefficients]\label{lem:moments}
+Suppose $a\in K$, $w\in K^N$ and the vectors $z_i$ satisfy
+\[
+ a\prod_i x_i+a^q\prod_i x_i^q
+       =\sum_j w_j\prod_i\bigl(x_i+z_i(j)x_i^q\bigr)
+                         \qquad(x_i\in K).
+\]
+Then for each $J\subseteq T$,
+\[
+ w\cdot z_J = a\,\mathbf1_{J=\varnothing}+a^q\,\mathbf1_{J=T},
+\]
+where the indicators are scalars. Also, for any nonzero $c_i\in K$,
+\[
+  \left(\prod_i c_i\right)\prod_i(c_i^q/c_i)
+       =\left(\prod_i c_i\right)^q .
+\]
+\end{lemma}
+\begin{proof}
+We can replace each $x_i^q$ by an independent variable $y_i$.
+Indeed, fix the remaining variables. Both sides have the form
+$A x_i+B x_i^q$ with the same two coefficients by
+Lemma~\ref{lem:frobenius}. Hence the identity holds with $A x_i+B y_i$
+on that axis. Repeat on each axis. Now take $(x_i,y_i)=(0,1)$
+for $i\in J$ and $(1,0)$ otherwise. The last formula follows
+by cancellation factor by factor.
+\end{proof}
+
+The weighted sums vanish away from the endpoints.
+We record what else we need to use this observation over any field.
+
+\begin{definition}\label{def:partial}
+Over any field $K$, call $(z,w)$ \emph{endpoint data} if all
+$z_i(j)$ and $w_j$ are nonzero and the following hold.
+\begin{enumerate}
+\item $w\cdot\mathbf1$ and $w\cdot z_T$ are nonzero, and
+$w\cdot z_J=0$ for $\varnothing\ne J\subsetneq T$.
+\item For any set $S$ of rows, $\sum_{j\in S}w_j=0$ implies
+$\sum_{j\in S}w_j z_T(j)=0$.
+\item If $v\in K^N$ satisfies $v\cdot z_J=0$ for all $J\subseteq T$,
+then $v=0$.
+\end{enumerate}
+For any $z$ and $I\subseteq T$ define three spaces over $K$,
+\[
+ \begin{aligned}
+ V_I&=\langle z_J:J\subseteq I\rangle, & h(I)&=\dim_K V_I,\\
+ A_I&=\langle z_J:J\subsetneq I\rangle, &
+ B_I&=\langle z_J:\varnothing\ne J\subseteq I\rangle .
+ \end{aligned}
+\]
+Thus $A_I$ omits the full product and $B_I$ omits the empty one.
+Write $i\sim k$ if $z_i=c z_k$ for some $c\in K^\times$.
+\end{definition}
+
+Randriambololona~\cite[Proposition~5.5]{Rand} shortens an algorithm
+to the dimension of the product of its evaluation codes. Here we
+need spanning over $K$ for the normalized vectors of a shortest
+formula over $F$.
+Why should a shortest decomposition supply the third condition?
+A nonzero vector annihilating all the partial products would give
+a nontrivial $K$-linear relation among the summands.
+
+\begin{lemma}[Independence and spanning]\label{lem:rowspan}
+For any finite extension $K/F$ and $t\ge1$, the rows
+$P_j(x)=\prod_i\ell_{ij}(x_i)$ of a shortest decomposition
+of $Z_{t,\lambda}$ are independent over $F$. For $\lambda\ne0$
+they are independent over $K$ as $K$-valued functions as well.
+
+For arbitrary vectors $z_i,v\in K^N$, if $v\cdot z_J=0$ for every
+$J\subseteq T$, then
+\[
+             \sum_j v_j\prod_i(x_i+z_i(j)y_i)=0
+                         \qquad(x_i,y_i\in K).
+\]
+For endpoint data, $V_T=K^N$.
+\end{lemma}
+
+\begin{proof}
+An $F$-linear dependence lets us eliminate a row in favour of the
+others, absorbing each new coefficient into its row's first factor.
+This contradicts minimality. If $\sum_j g_jP_j(x)=0$ for all $x$
+with $g_j\in K$ and $g_k\ne0$, choose $r$ with $\lambda(rg_k)\ne0$
+by Lemma~\ref{lem:pairing}. Applying $\lambda(r\,\cdot\,)$ gives
+an $F$-linear dependence with nonzero coefficient at $k$.
+
+Expand the product in the second assertion. The coefficient
+of $\prod_{i\in J}y_i\prod_{i\notin J}x_i$ is $v\cdot z_J$.
+Finally, if $V_T$ were proper, a nonzero linear functional on $K^N$
+would vanish on it. Writing this functional as $v\cdot(-)$ gives
+a contradiction to the third condition of Definition~\ref{def:partial}.
+\end{proof}
+
+\begin{proposition}[Data from a shortest decomposition]\label{prop:endpoints}
+Let $K/F$ be quadratic, $\#F=q$, $\lambda\ne0$ and $t\ge1$.
+For a shortest decomposition of length $N$, fix the vectors
+$z_i$ by choosing any $0\ne u_{ij}\in\ker\ell_{ij}$ and setting
+\begin{equation}\label{eq:kernelcoords}
+ z_i(j)=-u_{ij}/u_{ij}^q .
+\end{equation}
+There are weights $w_j$ giving endpoint data for these vectors and
+satisfying, for each row,
+\[
+ P_j(x)=w_j\prod_i\bigl(x_i+z_i(j)x_i^q\bigr).
+\]
+The labels satisfy
+\[
+      z_i(j)=z_i(k)
+       \quad\Longleftrightarrow\quad
+      \kappa(\ell_{ij})=\kappa(\ell_{ik})
+                       \qquad(i\in T,\ 1\le j,k\le N).
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:nonzero} and~\ref{lem:frobenius} we can write
+\[
+ \lambda(x)=a x+a^q x^q,\quad
+ \ell_{ij}(x)=c_{ij}(x+z_i(j)x^q),\quad
+ z_i(j)=c_{ij}^q/c_{ij},\quad w_j=\prod_i c_{ij},
+\]
+with $a,c_{ij}$ nonzero. At any $0\ne u\in\ker\ell_{ij}$ we get
+$-u/u^q=c_{ij}^q/c_{ij}$, so \eqref{eq:kernelcoords} is independent
+of the choice at each entry. Multiplication along a row gives the
+formula for $P_j$, and Lemma~\ref{lem:frobenius} gives the test
+for equal kernels. The decomposition is now exactly the hypothesis of
+Lemma~\ref{lem:moments}. Since $t\ge1$, the empty and full subsets
+are distinct, so the first condition holds. Also $w_jz_T(j)=w_j^q$.
+Raising a vanishing sum of weights to the $q$th power therefore
+gives the second condition.
+
+If $v$ satisfies the hypothesis of the third condition, set
+$y_i=x_i^q$ in Lemma~\ref{lem:rowspan}. This gives
+$\sum_j (v_j/w_j)P_j(x)=0$ for all $x$. Independence over $K$
+forces $v=0$.
+\end{proof}
+
+\paragraph{Why split the axes?}
+For $\varnothing\ne I\subsetneq T$, the next lemma bounds
+$h(I)+h(I^c)$ by starting with two orthogonal spaces. Each arrow
+adds one dimension.
+\[
+ V_I\ \xleftarrow{\ \text{adjoin } z_I\ }\ A_I
+ \quad\perp_w\quad
+ B_{I^c}\ \xrightarrow{\ \text{adjoin }\mathbf1\ }\ V_{I^c}.
+\]
+
+\begin{lemma}[Complementary dimensions]\label{lem:cap}
+For endpoint data over any field $K$ the symmetric bilinear pairing
+\[
+              (u,v)_w=\sum_j w_j u_jv_j
+\]
+is nondegenerate. For every $I\subseteq T$, $A_I$ is orthogonal
+to $B_{I^c}$ in this pairing. If $I\ne T$, then
+\[
+ z_I\notin A_I,\qquad \mathbf1\notin B_I,\qquad
+ B_I=\{v\in V_I:w\cdot v=0\}.
+\]
+For $\varnothing\ne I\subsetneq T$ we have
+\[
+ \dim A_I=\dim B_I=h(I)-1,\qquad h(I)+h(I^c)\le N+2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Test the pairing on the coordinate vectors and use $w_j\ne0$.
+For $J\subsetneq I$ and $\varnothing\ne L\subseteq I^c$,
+$J\cup L$ is nonempty and proper in $T$, so
+$(z_J,z_L)_w=w\cdot z_{J\cup L}=0$. This proves orthogonality.
+When $I\ne T$, $z_{I^c}\in B_{I^c}$ pairs nontrivially with $z_I$,
+and $\mathbf1\in A_{I^c}$ pairs nontrivially with $\mathbf1$.
+These give the two noncontainments. Moreover $w\cdot v$ vanishes
+on $B_I$, and $V_I$ is generated by $B_I$ and $\mathbf1$. This
+proves the kernel description.
+
+For nonempty proper $I$, adjoining just the omitted generator to
+either space gives $V_I$, proving both dimension equalities.
+Orthogonality and nondegeneracy give $\dim A_I+\dim B_{I^c}\le N$.
+Adding back the two omitted dimensions proves the bound.
+\end{proof}
+
+
+When the dimension bound is sharp it also identifies a subspace.
+Write $W^{\perp_w}=\{u\in K^N:(u,v)_w=0\ \text{for every }v\in W\}$.
+
+\begin{lemma}[Equality for complementary dimensions]\label{lem:intersection}
+For endpoint data, let $\varnothing\ne I\subsetneq T$ and $J=I^c$.
+If $h(I)+h(J)=N+2$, then
+\[
+                         V_J^{\perp_w}=A_I\cap B_I .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:cap}, $A_I\subseteq B_J^{\perp_w}$. The dimensions
+agree since $\dim A_I+\dim B_J=N$ and the pairing is nondegenerate.
+As $V_J=B_J+\langle\mathbf1\rangle$, its orthogonal complement
+consists of the $u\in A_I$ with $w\cdot u=0$. Within $V_I$ this last
+condition is exactly membership in $B_I$.
+\end{proof}
+
+\section{When the dimension increases by one}\label{sec:rigidity}
+
+Work with endpoint data over any field $K$. Our goal is a split
+where both sides have dimension at least twice their size. We
+might try to add one axis at a time, requiring two new dimensions
+at each step. To see what could prevent this, first consider a step
+that gives only one new dimension.
+
+\begin{lemma}\label{lem:unitgrowth}
+For $i\notin I$ write $I'=I\cup\{i\}$ and assume $I'\ne T$.
+Then $h(I')\ge h(I)+1$. If $I\ne\varnothing$ and equality holds,
+then
+\[
+                         z_i A_I=B_I .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $V_I\subseteq A_{I'}$, giving the inequality by
+Lemma~\ref{lem:cap}. At equality $V_I=A_{I'}$. For each
+$J\subsetneq I$, the product $z_i z_J$ belongs to both $A_{I'}$
+and $B_{I'}$, since $J\cup\{i\}$ is nonempty and proper in $I'$.
+Thus $z_i z_J\in V_I$ and $w\cdot(z_i z_J)=0$. Lemma~\ref{lem:cap}
+puts this vector in $B_I$. Multiplication by $z_i$ is injective
+because all entries are nonzero, and $A_I,B_I$ have equal dimension.
+\end{proof}
+
+\begin{lemma}\label{lem:smallsets}
+If $t\ge2$ then $h(\{i\})\ge2$. If $t\ge3$ and $i\not\sim k$,
+then $h(\{i,k\})\ge4$.
+\end{lemma}
+
+\begin{proof}
+The empty product is nonzero since $w\cdot\mathbf1\ne0$.
+Apply Lemma~\ref{lem:unitgrowth} starting with the empty set.
+Starting instead with $\{k\}$, a gain of just one would give
+$z_i\mathbf1\in B_{\{k\}}=\langle z_k\rangle$, forcing $i\sim k$.
+\end{proof}
+
+If two axes each give only one new dimension, their quotient will
+preserve both $A_I$ and $B_I$. The next lemma explains why this
+forces proportionality. For stabilizers of codes and of products of codes see
+\cite[Definition~2.6]{Rand} and~\cite[Theorem~3.3]{MZ}. Here the
+same diagonal action must preserve two spaces, each omitting a
+different product. This is the step that needs the condition
+on sums over subsets of rows.
+
+\begin{lemma}[Diagonal actions]\label{lem:diagonal}
+Let $\varnothing\ne I\subsetneq T$. If coordinatewise multiplication
+by $D\in K^N$ preserves both $A_I$ and $B_I$, then
+$D=c\mathbf1$ for some $c\in K$.
+\end{lemma}
+
+\begin{proof}
+Since $\mathbf1\in A_I$, we have $D\in A_I$. Put
+\[
+                c=\frac{w\cdot D}{w\cdot\mathbf1},
+           \qquad u=D-c\mathbf1 .
+\]
+Multiplication by $u$ still preserves both spaces. Moreover
+$u\in V_I$ and $w\cdot u=0$, so $u\in B_I$ by Lemma~\ref{lem:cap}.
+Suppose $u_a\ne0$ for some row $a$.
+
+\smallskip\noindent
+\emph{Reducing to a constant on a support.}
+Start with $p=u$ and visit each row $j$ once. If $p_j=p_a$ do
+nothing. Otherwise replace $p$ by $p^2-p_jp$.
+This preserves nonvanishing at $a$, since $p_a(p_a-p_j)\ne0$,
+and makes the entry at $j$ zero. Each earlier entry that was zero
+or equal to the entry at $a$ still has that property. Multiplication
+by the new vector preserves both spaces by composition and linearity,
+and the vector itself stays in $B_I$ because $p\in B_I$ and
+$pB_I\subseteq B_I$. At the end, $p$ has the same nonzero value
+$p_a$ throughout its support $S$.
+
+\smallskip\noindent
+\emph{Testing all partial products.}
+For $J\subsetneq T$ let $U=J\cap I$ and $L=J\cap I^c$.
+We claim
+\[
+                   (pw)\cdot z_J=(p z_U,z_L)_w=0 .
+\]
+If $L\ne I^c$, then $z_L\in A_{I^c}$ and $p z_U\in B_I$.
+For $U=\varnothing$ the latter is $p\in B_I$, and otherwise
+it follows from $pB_I\subseteq B_I$. If $L=I^c$, then
+$U\subsetneq I$, so $p z_U\in A_I$ and $z_L\in B_{I^c}$.
+Lemma~\ref{lem:cap} gives zero in both cases.
+
+At $J=\varnothing$ this shows $p_a\sum_{j\in S}w_j=0$.
+The second condition of Definition~\ref{def:partial} now gives
+$\sum_{j\in S}w_jz_T(j)=0$ and hence $(pw)\cdot z_T=0$ as well.
+The third condition forces $pw=0$, contradicting $p_aw_a\ne0$.
+\end{proof}
+
+\begin{proposition}[Choosing between two axes]\label{prop:twogrowth}
+Let $I\ne\varnothing$ and $i,k\notin I$. Suppose both
+$I\cup\{i\}$ and $I\cup\{k\}$ are proper in $T$.
+If each of the two additions to $I$ increases $h$ by exactly one,
+then $i\sim k$. In particular, when $\#I+3\le t$ and $i\not\sim k$,
+at least one of the two additions increases $h$ by at least two.
+\end{proposition}
+
+\begin{proof}
+At unit growth Lemma~\ref{lem:unitgrowth} gives
+$z_i A_I=z_k A_I=B_I$. Thus $D=z_i/z_k$ preserves $A_I$.
+It preserves $B_I$ too, since $D(z_k x)=z_i x$ for $x\in A_I$.
+By Lemma~\ref{lem:diagonal}, $D$ is constant, with nonzero entries.
+This proves proportionality. The last assertion follows from
+the lower bound in Lemma~\ref{lem:unitgrowth}.
+\end{proof}
+
+
+\section{A second column for a repeated class}\label{sec:blocks}
+
+Proposition~\ref{prop:twogrowth} helps when we can choose between
+two classes. What if many of the remaining axes belong to a single
+class? We will set aside an axis of another class that works with
+\emph{any} subset of the repeated class. Here the size of the base
+field enters the argument.
+
+\begin{lemma}[Paired evaluations]\label{lem:paired}
+Let $z_i\in K^N$ over any field $K$. Take $b$ axes in a set $B$,
+all proportional to an axis $x$, and take $y\notin B$.
+Suppose there are $b+1$ pairs of rows $e(a,0),e(a,1)$ such that
+\[
+ z_x(e(a,0))=z_x(e(a,1))=u_a,\qquad
+ z_y(e(a,0))\ne z_y(e(a,1)),
+\]
+where the $u_a$ are distinct. Then $h(B\cup\{y\})\ge2(b+1)$.
+\end{lemma}
+
+\begin{proof}
+To isolate the row $e(a,d)$, $d\in\{0,1\}$, use the vector
+\[
+ \bigl(z_y-z_y(e(a,1-d))\mathbf1\bigr)
+                     \prod_{c\ne a}(z_x-u_c\mathbf1).
+\]
+Assign the $b$ factors in the product bijectively to the axes in $B$.
+Each factor is an affine function of the vector on its assigned axis,
+by proportionality. Expanding thus puts the vector in $V_{B\cup\{y\}}$.
+On the chosen rows, the product kills every other pair, and the
+first factor kills the other row of pair $a$. At $e(a,d)$ all
+factors are nonzero. Evaluation at these rows proves the independence
+of the $2(b+1)$ vectors.
+\end{proof}
+
+Return to a quadratic extension with $\#F=q$ and $\lambda\ne0$.
+Suppose $t\ge q+2$. Fix a decomposition with $N$ rows and vectors
+$z_i$ such that $z_i(j)=z_i(k)$ exactly when the labels of rows $j,k$
+on axis $i$ agree, using the convention of Lemma~\ref{lem:cover}.
+For the next two lemmas we do not require minimality or the other
+properties of endpoint data.
+
+\begin{lemma}[Blocks and axes]\label{lem:deficient}
+Proportionality is an equivalence relation on the axes. Fix one
+axis $x$ and group rows by their label on $x$, with a block $D_b$
+for each $b\in G$, possibly empty. There are a set $S$ of labels
+and a set $U$ of axes such that
+\[
+                  \#U<\#S\le q+1,\qquad [x]\subseteq U,
+\]
+where $[x]$ denotes the proportionality class of $x$.
+For every $r\notin U$ and $b\in S$, two rows in $D_b$ have
+different entries in $z_r$.
+\end{lemma}
+
+\begin{proof}
+The equivalence follows by taking the identity, inverses and
+products of nonzero scalars. Let $T_b$ be the set of axes $i$
+on which $z_i$ is constant on $D_b$. Suppose we could choose a
+different axis $i(b)\in T_b$ for each $b$. On that axis choose
+the common label of $D_b$, or any label for an empty block.
+These $q+1<t$ choices cover every row. Inequality~\eqref{eq:cover}
+would give $N+t\le N+q+1$, a contradiction.
+
+By Hall's marriage theorem some $S$ has
+$\#U<\#S$ for $U=\bigcup_{b\in S}T_b$. Since $S$ is nonempty and
+each $T_b$ contains $[x]$, we have $[x]\subseteq U$. Outside $U$
+the vectors are nonconstant on every block indexed by $S$.
+\end{proof}
+
+\begin{lemma}[A companion for each class]\label{lem:companion}
+For every $x$ there is an axis $r\not\sim x$ such that for every
+$y\sim r$ and $B\subseteq[x]$,
+\[
+           \#B+2\le t,\qquad h(B\cup\{y\})\ge2(\#B+1).
+\]
+\end{lemma}
+\begin{proof}
+Take $r\notin U$ in Lemma~\ref{lem:deficient}, possible since
+$\#U<\#S\le q+1<t$. For $b=\#B$ we have $b\le\#U$, so
+$b+2\le t$. Choose $b+1$ labels in $S$. In each block take two
+rows separated by $z_r$. They are also separated by $z_y$ because
+$y\sim r$. The values of $z_x$ agree within each block and differ
+between blocks. Now apply Lemma~\ref{lem:paired}.
+\end{proof}
+
+
+\section{Splitting the axes and proving doubling}\label{sec:doubling}
+
+By the time we identify a repeated class, we might have used up
+all the axes in its companion class. We therefore choose the split
+in two stages. First retain at least one representative of every
+class. Then choose the particular axis to keep.
+
+\begin{lemma}[Splitting the axes]\label{lem:splitaxes}
+Let $T$ have $t\ge4$ elements, let $\sim$ be an equivalence relation
+on $T$ and let $h$ be a nonnegative integer-valued function on
+subsets of $T$. Assume the following.
+\begin{enumerate}
+\item Singletons have value at least two, and pairs from different
+classes have value at least four.
+\item If $\varnothing\ne I\subseteq T$ with $\#I+3\le t$ and
+$i,k\notin I$ belong to different classes, adding at least one
+of $i,k$ to $I$ increases $h$ by at least two.
+\item For each $x\in T$ there exists $r\not\sim x$ such that for
+every $y\sim r$ and every $B\subseteq[x]$,
+\[
+        \#B+2\le t,\qquad h(B\cup\{y\})\ge2(\#B+1).
+\]
+We call $r$ a companion of $x$.
+\end{enumerate}
+Then some nonempty proper $I\subset T$ satisfies
+\[
+               h(I)\ge2\#I,\qquad h(I^c)\ge2\#I^c .
+\]
+In the setting of Lemma~\ref{lem:deficient}, use the same vectors
+$z_i$ to define $h(I)=\dim_K V_I$ and proportionality $\sim$.
+Then conditions 1 and 2 together with $h(I)+h(I^c)\le N+2$
+for every nonempty proper $I$ imply $2t\le N+2$.
+\end{lemma}
+
+\begin{proof}
+Think of a set $J$ as the axes still available. We require
+\[
+                           h(J^c)\ge 2\#J^c .
+\]
+Initially $J=T$ works. If $\#J\ge3$ and $i,k\in J$ belong to
+different classes, we can remove one of them while retaining the
+inequality. Indeed, if $J^c=\varnothing$, use the singleton bound.
+Otherwise apply the second hypothesis to $J^c$.
+
+\smallskip\noindent
+\emph{Retaining every class.}
+Choose a smallest $J$ satisfying the inequality and containing
+an element of every class. At most one class occurs more than once.
+If two classes did, we could choose an axis from each and remove
+one as above, still retaining both classes. Write $[x]$ for the
+repeated class, or take any $x$ if none is repeated.
+
+\smallskip\noindent
+\emph{Retaining one axis.}
+Choose a companion $r$ for $x$ and take $y\in J$ with $y\sim r$.
+Since $r\not\sim x$, the only member of $[r]$ still in $J$ is $y$.
+Take a smallest $I\subseteq J$ satisfying the same inequality
+$h(I^c)\ge2\#I^c$, with $y\in I$ and $\#I\ge2$.
+The set $J$ itself is eligible since it also contains a
+representative of $[x]$. Figure~\ref{fig:selection} shows how the
+two choices interact.
+
+If $\#I=2$, the two axes belong to different classes. Thus
+$h(I)\ge4$, and $I$ is proper as $t\ge4$. If $\#I\ge3$,
+all members of $I\setminus\{y\}$ must be equivalent. Otherwise
+we could remove one of two inequivalent members, keeping $y$
+and at least two axes in total. Since only $[x]$ could occur
+more than once in $J$, this puts $B=I\setminus\{y\}$ inside $[x]$.
+The companion property gives $h(I)\ge2(\#B+1)=2\#I$ and
+$\#I+1=\#B+2\le t$. This proves the split. In the stated application
+$t\ge q+2\ge4$ and Lemma~\ref{lem:companion} supplies the third
+condition. Adding the dimension bounds and using the upper bound gives
+$2t\le N+2$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,font=\small,
+  axis/.style={draw,circle,inner sep=0pt,minimum size=4.9mm},
+  circ/.style={axis,draw=ink,very thick}]
+\node at (2,1.4) {$J$ retains every class};
+\node at (10.4,1.4) {$I$ retains $y$};
+\foreach \i in {0,1,2,3,4} {
+   \node[axis] at (\i,0.5) {$x_{\i}$};
+}
+\draw[rounded corners=3pt] (-.48,0) rectangle (4.48,1);
+\node[circ] at (0,-.68) {$y$};
+\node[axis] at (1.5,-.68) {$u$};
+\node[axis] at (3,-.68) {$v$};
+\node at (4,-.68) {$\cdots$};
+\draw[->,thick] (5,0)--node[midway,above,align=center,font=\footnotesize]
+{minimize\\again} (7.4,0);
+\node[axis] at (9.4,.5) {$x_1$};
+\node[axis] at (10.4,.5) {$x_3$};
+\node[axis] at (11.4,.5) {$x_4$};
+\draw[rounded corners=3pt] (8.92,0) rectangle (11.88,1);
+\node[circ] at (10.4,-.68) {$y$};
+\end{tikzpicture}
+\caption{Schematic of the case $\#I\ge3$. Circles represent axes. The boxes
+group the remaining members of $[x]$. Each other class has one
+representative in $J$. The second choice keeps the representative
+$y$ of the companion class and a subset of $[x]$. Both choices
+require $h(L^c)\ge2\#L^c$, first for $L=J$ and then for $L=I$.}
+\label{fig:selection}
+\end{figure}
+
+\begin{theorem}[Lower bound beyond interpolation]\label{thm:afterthreshold}
+Let $K/F$ be quadratic with $\#F=q$ and $\lambda\ne0$.
+For every $t\ge q+2$, corresponding to $t-1\ge q+1$ inputs,
+\[
+                            M_{t-1}=R_t\ge2t-2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Take a shortest decomposition of length $N=R_t$ and choose endpoint
+data as in Proposition~\ref{prop:endpoints}. Use the same vectors
+$z_i$ for both the dimension and kernel arguments.
+We have $t\ge4$. Lemma~\ref{lem:smallsets} gives the initial
+bounds of Lemma~\ref{lem:splitaxes}, and
+Proposition~\ref{prop:twogrowth} gives the increment condition.
+The equality test for kernels is exactly what we need for
+Lemmas~\ref{lem:deficient} and~\ref{lem:companion}.
+Finally Lemma~\ref{lem:cap} supplies the upper bound for
+complementary sets. Thus $2t\le N+2$.
+\end{proof}
+
+\begin{theorem}[Doubling]\label{thm:doubling}
+Let $K/F$ be quadratic with $\#F=q$. For every nonzero
+$\lambda\in K^\vee$,
+\[
+        M_q=R_{q+1}=q+1,\qquad M_{q+1}=R_{q+2}=2(q+1).
+\]
+A formula~\eqref{eq:output} of length $s$ for multiplying $q+1$
+elements of $K$ exists exactly when $s\ge2(q+1)$.
+\end{theorem}
+
+\begin{proof}
+At $t=q+2$ the lower bound of Theorem~\ref{thm:afterthreshold}
+is $2(q+1)$. Theorem~\ref{thm:threshold} gives $R_{q+1}=q+1$,
+so expanding one more input by Corollary~\ref{cor:upper}
+attains the lower bound. Choose a nonzero coordinate functional
+on $K$ and use Proposition~\ref{prop:output} and zero rows to
+obtain the assertion about lengths.
+\end{proof}
+
+\section{What a shortest formula must satisfy at doubling}\label{sec:equality}
+
+For $n=q+1$ inputs, the upper and lower bounds in the splitting
+argument agree. Keeping the individual rows throughout that
+argument lets us read the equality conditions on the kernel labels
+of the given formula. We use the vectors $z_i$ from~\eqref{eq:kernelcoords}
+for every shortest decomposition over a finite field.
+
+\begin{theorem}[Structure at doubling]\label{thm:structure}
+Let $K/F$ be quadratic, $\#F=q$, $\lambda\ne0$, $t=q+2$ and
+$N=2(q+1)$. In every decomposition of $Z_{t,\lambda}$ of length $N$,
+one can choose weights as in Proposition~\ref{prop:endpoints}
+with the following property.
+There is a partition $T=I\sqcup J$ into nonempty sets with
+$h(I)\ge2\#I$ and $h(J)\ge2\#J$. For every such partition,
+\begin{equation}\label{eq:tight}
+\begin{aligned}
+ h(I)&=2\#I, & A_I\cap B_I&=V_J^{\perp_w},\\
+ h(J)&=2\#J, & A_J\cap B_J&=V_I^{\perp_w}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:doubling} gives minimality. Fix the weights from
+Proposition~\ref{prop:endpoints}. The argument of
+Theorem~\ref{thm:afterthreshold} supplies a partition.
+For any partition satisfying the two lower bounds we have
+\[
+           2t\le h(I)+h(J)\le N+2=2t .
+\]
+Thus both lower bounds are equalities. Lemma~\ref{lem:intersection}
+applies in both orders, with the same weights. This last argument
+works for any endpoint data with $N+2=2t$.
+\end{proof}
+
+\paragraph{Bounding a partially chosen set.}
+Suppose we have selected some axes $I$ and set $J=I^c$.
+A large $h(I)$ might already rule out the desired length, even if
+we do not know $h(J)$. To see this, track $h(I)+2\#J$ as we move
+one axis at a time from $J$ to $I$.
+Figure~\ref{fig:transfer} shows what we need from each move.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (0,1.1) {Selected};
+\node at (4,1.1) {Remaining};
+\node at (8,1.1) {Sum};
+\foreach \x in {0,4,8} {
+  \draw[rounded corners=2pt] (\x-1.6,.1) rectangle (\x+1.6,.8);
+  \draw[rounded corners=2pt] (\x-1.6,-1.6) rectangle (\x+1.6,-.9);
+}
+\node at (0,.45) {$h(I)$};
+\node at (4,.45) {$2\#J$};
+\node at (8,.45) {$h(I)+2\#J$};
+\node at (0,-1.25) {$h(I')$};
+\node at (4,-1.25) {$2\#J'$};
+\node at (8,-1.25) {$h(I')+2\#J'$};
+\draw[->,thick,ink] (0,.08)--node[right]{gain $\ge2$} (0,-.88);
+\draw[->,thick] (4,.08)--node[right]{loss $2$} (4,-.88);
+\draw[->,thick,ink] (8,.08)--node[right]{gain $\ge0$} (8,-.88);
+\end{tikzpicture}
+\caption{Choose $i\in J$ with $h(I\cup\{i\})\ge h(I)+2$.
+Moving it to $I$ gives $I'=I\cup\{i\}$ and $J'=J\setminus\{i\}$.
+The sum cannot decrease. For endpoint data and a nonempty proper
+split, $h(J)\ge2\#J$ bounds the sum by $N+2$.}
+\label{fig:transfer}
+\end{figure}
+
+\begin{lemma}[Keeping axes in reserve]\label{lem:remaining}
+Let $(z,w)$ be endpoint data over any field with $t\ge4$, and
+let $\sim$ denote proportionality of the vectors $z_i$, and assume
+that for every $x\in T$ there exists $r\not\sim x$ such that
+\[
+ \forall y\sim r,\quad\forall B\subseteq[x],\qquad
+ \#B+2\le t,\qquad h(B\cup\{y\})\ge2(\#B+1).
+\]
+Consider these two conditions on $J\subseteq T$.
+\begin{enumerate}
+\item[(a)] $J$ meets every proportionality class.
+\item[(b)] $\#J\ge2$ and some $y\in J$ has the following property.
+For each class $C$ with $\#(C\cap J)\ge2$, one has $y\notin C$
+and $h(B\cup\{y\})\ge2(\#B+1)$ for every $B\subseteq C$.
+Here $B$ may include axes already in $I=J^c$.
+\end{enumerate}
+Condition (b) holds in particular for any set of at least two
+pairwise nonproportional axes. If $J\ne T$ satisfies (a) or (b), then
+\begin{equation}\label{eq:remaining}
+                       h(J^c)+2\#J\le N+2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For pairwise nonproportional axes the condition on $y$ is vacuous.
+We argue by induction on $\#J$. Put $I=J^c$, which is nonempty.
+If $h(J)\ge2\#J$ and $J\ne\varnothing$ we are done by
+Lemma~\ref{lem:cap}.
+
+Otherwise it suffices to find, in a set $J$ of size at least three,
+two nonproportional axes such that deleting either preserves (a)
+or (b). Proposition~\ref{prop:twogrowth} lets us move one of them
+to $I$ with a gain of at least two. The new sum in
+Figure~\ref{fig:transfer} is at most $N+2$ by induction, so the
+old sum is as well.
+
+In case (a), if two classes are repeated in $J$, take one axis
+from each. Either deletion preserves (a). If at most one class
+is repeated, take it as $[x]$, or pick any $x$ when none is
+repeated. Choose $y\in J$ in the companion class of $x$.
+Then $J$ also contains a representative of $[x]$, and (b) holds.
+
+In case (b), if $\#J=2$ its members are nonproportional since $y$
+lies outside every repeated class. Lemma~\ref{lem:smallsets}
+finishes this case. For $\#J\ge3$, if $J\setminus\{y\}$ lies in
+a single class, use (b) with $B=J\setminus\{y\}$ to finish.
+Otherwise take two nonproportional axes in $J\setminus\{y\}$.
+Either deletion preserves (b) with the same $y$.
+\end{proof}
+
+\begin{proposition}[A bound before completing the split]\label{prop:prefix}
+Let $K/F$ be quadratic, $\#F=q$, $\lambda\ne0$ and $t\ge q+2$.
+Fix any shortest decomposition of length $N$. For nonempty $I$,
+suppose $J=I^c$ satisfies (a) or (b) of Lemma~\ref{lem:remaining},
+or that $J\ne\varnothing$ and $h(J)\ge2\#J$. Then
+\[
+                        h(I)+2\#J\le N+2 .
+\]
+At $t=q+2$ this gives $h(I)\le2\#I$, in particular for every
+nonempty $I$ leaving a representative of each class outside $I$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:endpoints} and Lemma~\ref{lem:companion}
+give the hypotheses of Lemma~\ref{lem:remaining}. Use that lemma
+in the first two cases and Lemma~\ref{lem:cap} in the last.
+At doubling $N+2=2t$.
+\end{proof}
+
+\begin{corollary}[Exact increments]\label{cor:increments}
+In Proposition~\ref{prop:prefix} let $t=q+2$. Take sets
+$I_1,\ldots,I_m$, $m\ge1$, with $\#I_1=1$ and $\#I_m=m$,
+and impose the condition on the complement only for $I_m$.
+If $h(I_{k+1})\ge h(I_k)+2$ for $1\le k<m$, then $h(I_k)=2k$
+for all $1\le k\le m$. Every increment is exactly two.
+The sets need not be nested.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:smallsets} gives $h(I_1)\ge2$.
+The increments give $2k\le h(I_k)\le h(I_m)-2(m-k)$.
+Now use $h(I_m)\le2m$.
+\end{proof}
+
+\paragraph{A restriction on three variables.}
+The conditions on the complement can be met at every size from
+two to $t$. This gives a consequence that requires no advance
+information on the proportionality classes.
+
+\begin{proposition}\label{prop:partial}
+For any family of vectors $z_i$ and $2\le r\le t$ there is a set
+of $r$ axes satisfying (a) or (b) of Lemma~\ref{lem:remaining}.
+Consequently, for any shortest decomposition in the setting of
+Proposition~\ref{prop:prefix} and each $1\le k\le t-2$, some
+$k$-element set $I$ has such a complement and satisfies
+\[
+                      h(I)+2t\le N+2+2k .
+\]
+For any vectors and any $I$, if $h(I)<2^{\#I}$, the family
+$(z_L)_{L\subseteq I}$ is linearly dependent over $K$.
+\end{proposition}
+\begin{proof}
+Choose one representative per class. If there are at most $r$
+representatives, extend the set to size $r$. Otherwise take any
+$r$ of them. Use the resulting set for $J$ with $r=t-k$ and apply
+Proposition~\ref{prop:prefix}. Independence would require
+$2^{\#I}$ dimensions in $V_I$.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+For every decomposition in Theorem~\ref{thm:structure} with $q\ge3$
+there is a set $I$ of three axes with $h(I)\le6$. The eight products
+indexed by subsets of $I$ are linearly dependent over $K$.
+\end{corollary}
+\begin{proof}
+We have $t\ge5$ and $N+2=2t$. Apply Proposition~\ref{prop:partial}
+with $k=3$.
+\end{proof}
+
+\paragraph{Counting the formulas with a two-direction axis.}
+Expanding an input in a basis gives two groups of terms. We now
+characterize and count the formulas in which some axis, possibly
+the one paired with the output, uses only two kernel directions.
+For each axis $i$ write
+\[
+             B_i=\{\kappa(\ell_{ij}):1\le j\le N\}.
+\]
+We use the scalar equivalence of Corollary~\ref{cor:dualclasses}.
+Each $B_i$ is unchanged by this equivalence.
+
+\begin{theorem}[Two kernel directions at doubling]\label{thm:paircount}
+Let $[K:F]=2$, $\#F=q$, $\lambda\ne0$, $t=q+2$ and $N=2(q+1)$.
+In a length-$N$ decomposition of $Z_{t,\lambda}$, if $\#B_i=2$
+then each of these directions occurs $q+1$ times and every
+other axis uses all $q+1$ directions. For any fixed $i$ and
+unordered pair $B_i$, the classes arise from two independent
+choices of a threshold decomposition class, one for each of the
+two contractions described below. In total the number of classes
+with $\#B_i=2$ for some $i$ is
+\begin{equation}\label{eq:paircount}
+             (q+2)\binom{q+1}{2}(q+1)^{2q-2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix $i$, order the two directions once and take nonzero
+representatives $a_0,a_1$. Let $\alpha_0,\alpha_1$ be the dual
+basis. Put $\mu_k(x)=\lambda(a_k x)$, so both $\mu_k$ are nonzero.
+At $x_i=a_k$ the surviving rows are precisely those on which
+$\ell_{ij}$ is a nonzero multiple of $\alpha_k$, with kernel
+$[a_{1-k}]$. Indeed the factors are nonzero by minimality and
+each vanishes on exactly one of $a_0,a_1$. The groups are disjoint.
+Each has size at least
+$R_{q+1}(\mu_k)=q+1$ by Theorem~\ref{thm:threshold}. Since there
+are $2(q+1)$ rows altogether, both groups have size $q+1$.
+
+Normalize each surviving factor on axis $i$ to $\alpha_k$ by
+absorbing $\ell_{ij}(a_k)$ into a fixed remaining axis. Removing
+axis $i$ now gives a shortest decomposition $D_k$ of
+$Z_{q+1,\mu_k}$. Conversely, writing $y$ for the remaining variables
+in a fixed order, we have
+\[
+            Z_{t,\lambda}(x)
+             =\alpha_0(x_i)D_0(y)+\alpha_1(x_i)D_1(y).
+\]
+Thus each pair of choices gives a formula. Equivalences within
+the two groups extend to the combined formula. Conversely any
+equivalence of the combined formulas with axis $i$ and pair fixed
+must preserve the two groups because their kernel directions
+differ. On the normalized axis its rescaling factors must all be
+one. It therefore gives precisely an equivalence within each
+group. This proves the asserted bijection for fixed $i$ and pair.
+
+By Lemma~\ref{lem:transversal} each remaining axis already uses
+$q+1$ directions within the first group. Since $q+1>2$, the
+chosen axis is unique. There are $q+2$ choices of axis and
+$\binom{q+1}{2}$ pairs. By Corollary~\ref{cor:dualclasses} and
+Theorem~\ref{thm:count} with $n=q$, each group contributes
+$(q+1)^{q-1}$ classes. Multiplying gives~\eqref{eq:paircount}.
+\end{proof}
+
+For $q=2$ the count is $4\cdot3\cdot3^2=108$. It includes the
+paired output among the four possible axes. The next example
+shows why this count describes only part of the optimal formulas.
+
+\begin{example}[A shortest formula with three directions on every axis]\label{ex:binary}
+Let $F=\mathbb F_2$ and $[K:F]=2$. For $z\in K\setminus F$,
+$z^3=1$ and $z^2=z+1$. Write $x=A(x)+B(x)z$ and $C=A+B$.
+The following six rows give a formula for three inputs.
+\[
+\begin{array}{c|ccc}
+  v_j & \ell_{1j}&\ell_{2j}&\ell_{3j}\\ \hline
+  1&A&A&A\\
+  1&A&B&C\\
+  z&B&A&C\\
+  z&C&C&B\\
+  1+z&B&C&B\\
+  1+z&C&B&A
+\end{array}
+\]
+Indeed for inputs $a+bz,c+dz,e+fz$ the sum is
+\[
+ ace+ad(e+f)+bc(e+f)z+(a+b)(c+d)fz
+   +\bigl(b(c+d)f+(a+b)de\bigr)(1+z).
+\]
+Expanding and using $2=0$, $z^2=z+1$ and $z^3=1$ gives their
+product. Theorem~\ref{thm:doubling} proves optimality.
+Each column has three distinct nonzero entries, and
+$F^\times=\{1\}$. In particular, no permutation of the terms
+puts the labels of any one column into a pair. Expanding an input
+in a basis as in Corollary~\ref{cor:upper} uses only the two
+coordinate forms on that input. Pairing the three output
+vectors gives three distinct nonzero forms by Lemma~\ref{lem:pairing}.
+Over $\mathbb F_2$ these have distinct kernel directions by
+Lemma~\ref{lem:rays}, as do $A,B,C$.
+\end{example}
+
+\section{Growth with the number of inputs}\label{sec:bounds}
+
+Here $K/F$ is again any quadratic extension, with $\lambda\ne0$.
+We return to the one-variable count of Lemma~\ref{lem:count}.
+It can start at \emph{any} arity. We will use both
+the last rank in the interpolation range and the first one beyond it.
+
+\begin{proposition}[Iterated lower bound]\label{prop:iterate}
+Let $\#F=q$. For $t\ge1$ and $k\ge0$,
+\[
+ R_{t+1}\ge R_t+\left\lceil\frac{R_t}{q}\right\rceil,\qquad
+ q^k R_{t+k}\ge(q+1)^k R_t .
+\]
+In particular,
+\begin{equation}\label{eq:exponential}
+                  q^k R_{q+k+1}\ge(q+1)^{k+1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For integers $q>0$ and $r,s\ge0$, the inequality $(q+1)r\le qs$
+is equivalent to $r+\lceil r/q\rceil\le s$. Both fail for $s<r$,
+and for $s=r+h$ they reduce to $r\le qh$.
+Apply this to Lemma~\ref{lem:count} for the first bound.
+Iterating that lemma $k$ times gives the second. Start at $t=q+1$
+and use $R_{q+1}=q+1$ for~\eqref{eq:exponential}.
+\end{proof}
+
+Equation~\eqref{eq:exponential} is an exponential lower bound for
+fixed $q$. Compare the exact linear growth on an infinite base field
+in Corollary~\ref{cor:infinite}. For related lower bounds, compare
+\cite[Theorem~27]{B12} and~\cite[Theorem~1(1)]{B13}.
+
+\begin{corollary}[Starting at the doubled rank]\label{cor:afterdoubling}
+For $\#F=q$ and $j\ge0$,
+\[
+ R_{q+2+j}\ge2(q+1)+3j,\qquad
+ q^jR_{q+2+j}\ge (q+1)^j\,2(q+1).
+\]
+In particular $R_t>2t-2$ for $t>q+2$.
+\end{corollary}
+
+\begin{proof}
+Start at $R_{q+2}=2(q+1)$ by Theorem~\ref{thm:doubling}.
+Whenever $R_t\ge2(q+1)>2q$, the ceiling in
+Proposition~\ref{prop:iterate} is at least three. Induction gives
+the linear estimate, which exceeds $2(q+2+j)-2$ for $j>0$.
+The second estimate is the iterated bound of that proposition.
+\end{proof}
+
+For example, over the field of order four we obtain
+$R_5=5$, $R_6=10$ and $R_7\ge13$.
+
+
+For upper bounds we group the multiplication inputs into blocks.
+We return to the notation $M_n=R_{n+1}$, since the input counts
+add when we multiply the outputs of two formulas.
+For the corresponding product bound for testers, compare
+\cite[Lemma~6 and the proof of Theorem~21]{B12} and the
+correspondence in~\cite[Theorem~1(1)]{B13}.
+
+\begin{proposition}[Products in blocks]\label{prop:blocks}
+For any extension $K/F$, formulas~\eqref{eq:output} of lengths $a,b$
+on $m,n$ inputs give a formula of length $ab$ on $m+n$ inputs.
+In finite degree, for $\lambda\ne0$ and $m,n,k,r\ge0$, this yields
+\[
+                 M_{m+n}\le M_m M_n,\qquad
+                 M_{km+r}\le M_m^k M_r .
+\]
+For $[K:F]=2$, $\#F=q$ and $0\le r\le q$ we have
+\begin{equation}\label{eq:blockupper}
+                    M_{kq+r}\le(q+1)^k(r+1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Multiply the two expressions on disjoint input lists and distribute.
+Each pair of summands contributes the concatenated list of linear
+forms and the product of the two output vectors. For the first
+inequality choose shortest formulas, using Proposition~\ref{prop:output}.
+Induction on $k$ gives the second. Finally take $m=q$ and use
+Theorem~\ref{thm:threshold} for $M_q$ and $M_r$.
+\end{proof}
+
+\begin{corollary}\label{cor:binary}
+Over the two-element base field, a quadratic extension has $R_5=9$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:doubling}, $R_4=6$. Consequently
+Lemma~\ref{lem:count} gives $2R_5\ge3R_4=18$.
+Conversely, multiplying in two pairs gives $R_5=M_4\le M_2^2=9$.
+\end{proof}
+
+For binary tensors, compare~\cite[Table~5, orbit~30]{BS} and the
+corrected discussion of rank-nine tensors in~\cite[Corrigendum, \S1]{SLH}.
+These references study tensors up to group actions.
+Our counts in Theorems~\ref{thm:count} and~\ref{thm:paircount}
+keep the tensor and all axis labels fixed. At $q=2$ the ranks
+for $t=4,5$ already exceed $t$.
+
+
+\paragraph{What changes at the boundary.}
+Theorem~\ref{thm:classes} classifies every formula at the linear
+bound in arbitrary degree $d\ge2$ with $n\ge2$. At the next input
+count in degree two, Theorem~\ref{thm:doubling} determines the
+minimum and Theorem~\ref{thm:structure} constrains the individual
+formulas attaining it. Theorem~\ref{thm:paircount} classifies those
+with a two-direction axis. Example~\ref{ex:binary} leaves a
+further family to study even over the smallest field. A complete
+classification at doubling and a general exact rank formula beyond
+it remain open here.
+
+\Needspace{7\baselineskip}
+\section{Formalization in Lean}\label{sec:lean}
+
+The formalization uses Lean~4.35.0 and Mathlib at revision
+\texttt{56a005855ea1}. The project repository is
+\url{https://github.com/ixixi/quadratic-multiplication-rank}.
+It includes the supplement at \texttt{paper/supplement.pdf}.
+Table~\ref{tab:lean} gives entry points into the proofs in the
+namespace \texttt{QuadraticMultiplication}. For a complete index,
+including the supplementary results, see \texttt{FORMALIZATION.md}.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{@{}ll@{\qquad}l@{}}
+\textbf{Result}&\textbf{Topic}&\textbf{Principal declaration}\\ \hline
+\ref{prop:output} & Pairing the output & \texttt{multDecomposes\_iff}\\
+\ref{thm:growth} & Linear lower bound & \texttt{rank\_lower}\\
+\ref{thm:griesmer} & Recurrence & \texttt{rank\_griesmer}\\
+\ref{thm:extract} & Recovering the shifts & \texttt{Formula.extract}\\
+\ref{thm:plane} & Field generation & \texttt{Formula.Matches.generates}\\
+\ref{thm:reconstruct} & Reconstruction & \texttt{Formula.reconstruct}\\
+\ref{thm:classes} & Classification & \texttt{Formula.classification}\\
+\ref{thm:simple} & Equality criterion & \texttt{rank\_simple\_iff}\\
+\ref{thm:count} & Number of classes & \texttt{Formula.count}\\
+\ref{lem:frobenius} & Kernel coordinates & \texttt{kernel\_label\_equiv}\\
+\ref{thm:doubling} & Rank at the jump & \texttt{rank\_doubling}\\
+\ref{thm:structure} & Equality at the jump & \texttt{doubling\_structure}\\
+\ref{cor:three} & Three axes & \texttt{doubling\_dependent\_triple}\\
+\ref{thm:paircount} & Two directions & \texttt{TwoDirections.count}\\
+\ref{cor:afterdoubling} & Later arities & \texttt{rank\_exponential\_after\_doubling}
+\end{tabular}
+\caption{Selected results and their Lean declarations.}\label{tab:lean}
+\end{table}
+
+The parameter \texttt{n} has different roles. In \texttt{rank l (n+1)}
+the first axis pairs with the output, leaving \texttt{n} inputs.
+In \texttt{Formula.classification}, \texttt{n} counts free shifts,
+so the number of inputs is \texttt{n+1}. In \texttt{TwoDirections.count},
+the input count in \texttt{twoDirectionClasses} is specialized to $q+1$.
+The file \texttt{checks/Verify.lean} checks the types and axioms.
+All declarations in
+Table~\ref{tab:lean} use only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+
+For two steps, Lean also verifies a second proof. To count each
+group in Theorem~\ref{thm:paircount},
+the proof here uses Theorem~\ref{thm:count} and
+Corollary~\ref{cor:dualclasses}. The formal proof uses the same
+scalar count obtained directly from kernel arrays in Part~A of
+the supplement. Likewise $R_4=6$ over the binary field in
+Corollary~\ref{cor:binary} follows either from Theorem~\ref{thm:doubling}
+or from repeated labels in Part~B. The file
+\texttt{checks/EqualityExamples.lean} checks both steps by the
+route used in this paper.
+
+For related Lean proofs of basis expansion and the Griesmer
+bound, see Cslib Frontier~\cite{CS}. Here we prove the step
+from any length $s$ to $ds$ and work with lower bounds on the
+number of nonzero evaluations. The project does not import Cslib Frontier.
+
+\Needspace{4\baselineskip}
+\paragraph{Acknowledgments and AI assistance.}
+We thank the contributors to Lean and Mathlib. OpenAI Codex (GPT-6.3 Astra)
+assisted with the proofs, the Lean formalization and the preparation
+of this manuscript from the research notes. Suggestions from
+Gemini, GPT and Claude informed the revision, including the
+analysis of repeated kernels and the extension of the
+classification and count to arbitrary degree.
+
+\begingroup
+\small
+\Needspace{8\baselineskip}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{Survey} S.~Ballet, J.~Chaumine, J.~Pieltant, M.~Rambaud,
+H.~Randriambololona and R.~Rolland, On the tensor rank of multiplication
+in finite extensions of finite fields and related issues in algebraic geometry,
+\href{https://doi.org/10.1070/RM9928}{\emph{Russian Math. Surveys}
+\textbf{76} (2021), 29--89}. Author order and numbering from
+\href{https://arxiv.org/abs/1906.07456v2}{arXiv:1906.07456v2} (2020).
+
+\bibitem{Ballet} S.~Ballet,
+Curves with many points and multiplication complexity in any extension
+of $\mathbb F_q$,
+\href{https://doi.org/10.1006/ffta.1999.0255}{\emph{Finite Fields Appl.}
+\textbf{5} (1999), 364--377}.
+
+\bibitem{BR} S.~Ballet and R.~Rolland,
+Chaining multiplications in finite fields with Chudnovsky-type
+algorithms and tensor rank of the $k$-multiplication,
+in \href{https://doi.org/10.1007/978-3-031-19685-0_1}{\emph{CAI 2022}, LNCS \textbf{13706} (2022), 3--14}.
+Numbering from \href{https://arxiv.org/abs/2410.12383v1}{arXiv:2410.12383v1} (2024).
+
+\bibitem{BMS} M.~Bl\"aser, H.~Mayer and D.~Shringi,
+On the multilinear complexity of associative algebras,
+in \emph{STACS 2023}, LIPIcs \textbf{254} (2023), 12:1--12:18.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2023.12}{doi:10.4230/LIPIcs.STACS.2023.12}.
+
+\bibitem{BS} M.~R.~Bremner and S.~G.~Stavrou,
+Ranks of 0-1 arrays of size $2\times2\times2$ and $2\times2\times2\times2$,
+\href{https://arxiv.org/abs/1112.0298v1}{arXiv:1112.0298v1} (2011).
+
+\bibitem{B12} N.~H.~Bshouty,
+Testers and their applications,
+in \href{https://doi.org/10.1145/2554797.2554828}{\emph{ITCS 2014}, 327--352}.
+Numbering from
+\href{https://eccc.weizmann.ac.il/report/2012/011/}{ECCC TR12-011} (2012).
+
+\bibitem{B13} N.~H.~Bshouty,
+Multilinear complexity is equivalent to optimal tester size,
+\href{https://eccc.weizmann.ac.il/report/2013/011/}{ECCC TR13-011} (2013).
+
+\bibitem{CC} D.~V.~Chudnovsky and G.~V.~Chudnovsky,
+Algebraic complexities and algebraic curves over finite fields,
+\href{https://doi.org/10.1073/pnas.84.7.1739}{\emph{Proc. Natl. Acad. Sci. USA}
+\textbf{84} (1987), 1739--1743}.
+
+\bibitem{CS} \href{https://github.com/cslib-community/cslib-frontier}{Cslib Frontier}, revision \texttt{57deffba5aa1}.
+\href{https://github.com/cslib-community/cslib-frontier/blob/57deffba5aa1438aa6968467c097315681bf5033/CslibFrontier/Foundations/LinearAlgebra/Tensor/PartitionRank/AllFields.lean}{\texttt{AllFields.lean}},
+\texttt{exists\_multDecomp\_of\_basis}, and
+\href{https://github.com/cslib-community/cslib-frontier/blob/57deffba5aa1438aa6968467c097315681bf5033/CslibFrontier/Foundations/Data/Code/Griesmer.lean}{\texttt{Griesmer.lean}},
+\texttt{Cslib.Code.sum\_ceilDiv\_pow\_le\_card}.
+
+\bibitem{DG} H.~F.~de Groote,
+Characterization of division algebras of minimal rank and the structure of their
+algorithm varieties,
+\href{https://doi.org/10.1137/0212007}{\emph{SIAM J. Comput.}
+\textbf{12} (1983), 101--117}.
+
+\bibitem{EKM} R.~Elman, N.~Karpenko and A.~Merkurjev,
+\emph{The Algebraic and Geometric Theory of Quadratic Forms},
+\href{https://doi.org/10.1090/coll/056}{Amer. Math. Soc. Colloq. Publ. \textbf{56}},
+Providence, RI, 2008. Numbering from the
+\href{https://www.math.ucla.edu/~rse/oldbook/Kniga.pdf}{authors' online text},
+\S20, pp.~80--81.
+
+\bibitem{G} J.~H.~Griesmer, A bound for error-correcting codes,
+\href{https://doi.org/10.1147/rd.45.0532}{\emph{IBM J. Res. Dev.}
+\textbf{4} (1960), 532--542}.
+
+\bibitem{LS} M.~Lavrauw and J.~Sheekey,
+The tensor rank of semifields of order 16 and 81,
+\href{https://doi.org/10.1016/j.laa.2022.02.015}{\emph{Linear Algebra Appl.} \textbf{643} (2022), 99--124}.
+Numbering from \href{https://arxiv.org/abs/2102.01997v1}{arXiv:2102.01997v1} (2021).
+
+\bibitem{MZ} D.~Mirandola and G.~Z\'emor,
+Critical pairs for the Product Singleton Bound,
+\href{https://doi.org/10.1109/TIT.2015.2450207}{\emph{IEEE Trans. Inform. Theory}
+\textbf{61} (2015), 4928--4937}. Numbering from
+\href{https://arxiv.org/abs/1501.06419v2}{arXiv:1501.06419v2} (2015).
+
+\bibitem{Spectrum} Y.~Odagiri,
+\emph{Rank Gaps for Tensors over Finite Fields with All Flattening
+Ranks at Most Two}, companion preprint, 26 December 2026.
+
+\bibitem{Rand} H.~Randriambololona,
+On products and powers of linear codes under componentwise multiplication,
+\href{https://doi.org/10.1090/conm/637/12749}{\emph{Contemp. Math.}
+\textbf{637} (2015), 3--78}. Numbering from
+\href{https://arxiv.org/abs/1312.0022v3}{arXiv:1312.0022v3}.
+
+\bibitem{SS} G.~Solomon and J.~J.~Stiffler,
+Algebraically punctured cyclic codes,
+\href{https://doi.org/10.1016/S0019-9958(65)90080-X}{\emph{Inform. Control}
+\textbf{8} (1965), 170--179}.
+
+\bibitem{Spiizer} Y.~Spiizer,
+Partial homogenization and the structure of optimal algebraic algorithms, preprint,
+\href{https://arxiv.org/abs/2611.23622v1}{arXiv:2611.23622v1} (2026).
+
+\bibitem{SLH} S.~G.~Stavrou, R.~M.~Low and N.~J.~Hernandez,
+Rank classification of $2\times2\times2\times2\times2$ tensors over $\mathbb F_2$,
+\href{https://doi.org/10.1080/03081087.2016.1155530}{\emph{Linear Multilinear Algebra}
+\textbf{64} (2016), 2297--2312}.
+\href{https://doi.org/10.1080/03081087.2017.1301873}{Corrigendum,
+\textbf{66} (2018), 514--515}.
+
+\bibitem{W} S.~Winograd, On multiplication in algebraic extension fields,
+\href{https://doi.org/10.1016/0304-3975(79)90017-3}{\emph{Theoret. Comput. Sci.}
+\textbf{8} (1979), 359--377}.
+\end{thebibliography}
+\endgroup
+\end{document}
