@@ -1,0 +1,273 @@
+version: v0.4
+project:
+  name: Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields
+  description: >-
+    Let K/F be a field extension of finite degree d. For n ≥ 0, write Mₙ
+    for the ordinary tensor rank over F of multiplying n elements of K,
+    with the empty product equal to one. We prove Mₙ ≥ s = 1 + n(d − 1).
+    For n ≥ 2 equality holds exactly when K/F is simple and F has at least
+    s − 1 elements. For n,d ≥ 2 we classify the formulas of length s with
+    inputs labelled, up to permuting summands and rescaling their factors
+    over F with product one in each summand. The parameters are a plane
+    whose basis ratios generate K over F, s distinct unordered points on
+    its projective line and n − 1 shifts in K×/F×. The points are the
+    directions of the reciprocal outputs. For finite F we give the class
+    count and a Griesmer recurrence. For d = 2 and F of order q, Mₙ = n + 1
+    for 0 ≤ n ≤ q, M_{q+1} = 2(q + 1), and Mₙ > 2n for n > q + 1. At the
+    jump, pairing the output with one more variable gives q + 2 labelled
+    axes. We prove weighted orthogonality relations for partial products
+    of kernel labels in every shortest decomposition. We classify and
+    count those classes with exactly two kernel directions on some axis,
+    including the paired output. For q = 2 there are 108 such classes and
+    a shortest formula outside that family.
+  authors: [Yuri Odagiri]
+  responsible_maintainers: [Yuri Odagiri]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.RA]
+  msc2020: [12F05, 15A69, 11T30, 68W30]
+
+sources:
+  - title: Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields
+    authors: [YURI ODAGIRI]
+    id: https://doi.org/10.5281/zenodo.25648231
+    type: paper
+    location: Sections 2, 4 through 9 and 12 through 14 of the main paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The main preprint, supplement and Lean proofs were developed together
+      from research notes. The Hexagon record is at https://hexagonmath.org/2612.08207.
+  - title: On multiplication in algebraic extension fields
+    authors: [S. Winograd]
+    type: paper
+    id: https://doi.org/10.1016/0304-3975(79)90017-3
+    location: Section 3, Theorem 1 and Section 5, equations 63 and 64
+    relationship: background
+    note: Optimal bilinear algorithms modulo irreducible polynomials and reciprocal coordinates.
+  - title: Characterization of division algebras of minimal rank and the structure of their algorithm varieties
+    authors: [H. F. de Groote]
+    type: paper
+    id: https://doi.org/10.1137/0212007
+    relationship: background
+    note: Bilinear algorithms under isotropy. The present classification keeps inputs labelled.
+  - title: On the multilinear complexity of associative algebras
+    authors: [M. Bläser, H. Mayer, D. Shringi]
+    type: paper
+    id: https://doi.org/10.4230/LIPIcs.STACS.2023.12
+    location: Lemma 7
+    relationship: independently-proves
+    note: The linear lower bound in the field case, proved by contraction.
+  - title: Testers and their applications
+    authors: [N. H. Bshouty]
+    type: paper
+    id: https://eccc.weizmann.ac.il/report/2012/011/
+    location: Lemma 7(1) and Theorem 27
+    relationship: background
+    note: Interpolation range for homogeneous testers and exponential lower bound.
+  - title: A bound for error-correcting codes
+    authors: [J. H. Griesmer]
+    type: paper
+    id: https://doi.org/10.1147/rd.45.0532
+    relationship: adapts
+    note: The rank recurrence uses a direct proof of the support bound for linear forms.
+  - title: Algebraically punctured cyclic codes
+    authors: [G. Solomon, J. J. Stiffler]
+    type: paper
+    id: https://doi.org/10.1016/S0019-9958(65)90080-X
+    relationship: adapts
+    note: The nonbinary Griesmer bound used in Section 4.
+  - title: The tensor rank of semifields of order 16 and 81
+    authors: [M. Lavrauw, J. Sheekey]
+    type: paper
+    id: https://arxiv.org/abs/2102.01997v1
+    location: Lemma 6 and Theorem 2
+    relationship: background
+    note: Coding theory and support bounds in the semifield case.
+
+related_formalizations:
+  - id: https://github.com/ixixi/quadratic-multiplication-rank/tree/40cd95bdb99f001a763a2f4e49bc2f6b07bfa3c7
+    relationship: builds-on
+    note: >-
+      This revision includes the correction to the companion preprint
+      citation. The comparison modules use the same Lean proofs unchanged.
+      No priority or first formalization claim is made.
+  - id: https://github.com/cslib-community/cslib-frontier/tree/57deffba5aa1438aa6968467c097315681bf5033
+    relationship: other
+    note: >-
+      Section 15 of the paper compares the basis expansion
+      and Griesmer arguments with Cslib Frontier. This project provides
+      its own proofs and imports no Cslib Frontier modules.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6.3 Astra]
+      tool_setup: Lean 4.35.0 with Lake and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.
+    - method: other
+      framework: Google Gemini
+      models: [Gemini]
+      tool_setup: Comments on the preprint. The model version is unspecified.
+    - method: other
+      framework: OpenAI GPT
+      models: [GPT]
+      tool_setup: Revision suggestions. The precise model version is unspecified.
+    - method: other
+      framework: Anthropic Claude
+      models: [Claude]
+      tool_setup: Revision suggestions. The precise model version is unspecified.
+  notes: >-
+    Yuri Odagiri directed the research and is responsible for the project.
+    AI generated most of the text.
+    OpenAI Codex assisted with arguments and the Lean formalization from
+    research notes and prepared the manuscripts and comparison modules.
+    Feedback from Gemini, GPT and Claude informed revisions, including the
+    analysis of repeated kernels and the extension of classification and
+    counting to arbitrary degree.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex (GPT-6.3 Astra), Google Gemini]
+  notes: >-
+    Independent agent reviews examined the manuscript, mathematical
+    arguments and their correspondence to Lean. Gemini supplied comments
+    on the manuscript. Yuri Odagiri checked and understood parts of the paper.
+    Only AI agents reviewed the Lean content. The author has not checked it personally.
+    No independent human peer review is claimed.
+
+alignment:
+  namespace: MultiplicationReview
+  statements:
+    - source: Proposition 2.2 and Definition 2.4
+      lean: MultiplicationReview.duality
+      module: MultiplicationReview.Solution
+      status: proved
+      note: Attainment of the minimum and equivalence of every length after pairing the output with a nonzero linear functional.
+    - source: Theorems 4.1 and 7.1
+      lean: MultiplicationReview.threshold
+      module: MultiplicationReview.Solution
+      status: proved
+      note: Linear lower bound and exact criterion for equality, including zero or one input.
+    - source: Theorem 4.4
+      lean: MultiplicationReview.recurrence
+      module: MultiplicationReview.Solution
+      status: proved
+      note: The Griesmer recurrence from n to n + 1 inputs for every n ≥ 0.
+    - source: Theorems 5.6, 5.7 and 6.4
+      lean: MultiplicationReview.classification
+      module: MultiplicationReview.Solution
+      status: proved
+      note: For n + 1 labelled inputs the map onto planes, point sets and n shifts has the required fibers and actual reciprocal and kernel coordinates.
+    - source: Theorem 7.3
+      lean: MultiplicationReview.class_count
+      module: MultiplicationReview.Solution
+      status: proved
+      note: Finite quotient and exact Möbius count at the linear bound in all degrees at least two.
+    - source: Theorems 8.5, 12.2, 12.3 and Corollary 14.2
+      lean: MultiplicationReview.doubling
+      module: MultiplicationReview.Solution
+      status: proved
+      note: The entire interpolation range, the exact jump, strict growth thereafter and both iterated lower bounds.
+    - source: Lemma 9.3
+      lean: MultiplicationReview.norm_coordinates
+      module: MultiplicationReview.Solution
+      status: proved
+      note: The signed Frobenius coordinate gives a bijection of directions with the q + 1 norm-one units.
+    - source: Theorem 13.1 and Proposition 9.7
+      lean: MultiplicationReview.complementarity
+      module: MultiplicationReview.Solution
+      status: proved
+      note: All endpoint conditions, the decomposition of each row and a tight split for every shortest formula at the jump. Common weights work for all eligible splits.
+    - source: Proposition 13.3 and Corollaries 13.4 and 13.6
+      lean: MultiplicationReview.partial_products
+      module: MultiplicationReview.Solution
+      status: proved
+      note: At the jump, the three alternatives bounding partial dimensions, exact increments and the dependent triple for q ≥ 3.
+    - source: Theorem 13.7
+      lean: MultiplicationReview.other_axes
+      module: MultiplicationReview.Solution
+      status: proved
+      note: A two-direction axis yields two disjoint substitution groups of size q + 1. All other axes have q + 1 kernel directions.
+    - source: Theorem 13.7
+      lean: MultiplicationReview.two_directions
+      module: MultiplicationReview.Solution
+      status: proved
+      note: Bijection and exact count for the two-direction family, including the paired output. At q = 2 the count is 108.
+    - source: Example 13.8
+      lean: MultiplicationReview.binary_example
+      module: MultiplicationReview.Solution
+      status: proved
+      note: A shortest six-term binary formula with three distinct nonzero entries on every axis including the output.
+
+status:
+  scope: >-
+    The selected declarations cover the principal rank, classification,
+    counting and structural results of the main text. Separate arguments
+    for intermediate lemmas and the supplementary alternative proofs are
+    available in the library. Only Challenge contains deliberate theorem
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &standard [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MultiplicationReview.duality
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.threshold
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.recurrence
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.classification
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.class_count
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.doubling
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.norm_coordinates
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.complementarity
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.partial_products
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.other_axes
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.two_directions
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard
+    - declaration: MultiplicationReview.binary_example
+      file: MultiplicationReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: *standard

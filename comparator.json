@@ -1,0 +1,23 @@
+{
+  "challenge_module": "MultiplicationReview.Challenge",
+  "solution_module": "MultiplicationReview.Solution",
+  "theorem_names": [
+    "MultiplicationReview.duality",
+    "MultiplicationReview.threshold",
+    "MultiplicationReview.recurrence",
+    "MultiplicationReview.classification",
+    "MultiplicationReview.class_count",
+    "MultiplicationReview.doubling",
+    "MultiplicationReview.norm_coordinates",
+    "MultiplicationReview.complementarity",
+    "MultiplicationReview.partial_products",
+    "MultiplicationReview.other_axes",
+    "MultiplicationReview.two_directions",
+    "MultiplicationReview.binary_example"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

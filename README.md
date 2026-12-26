@@ -4,6 +4,10 @@ This repository contains the Lean 4 formalization accompanying the [English prep
 
 The main paper and the supplement share one Zenodo record for version 1.0.0, [DOI 10.5281/zenodo.25648231](https://doi.org/10.5281/zenodo.25648231). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license applies only to the main paper, the supplement and their TeX sources.
 
+The Lean code and the registration files are licensed under [Apache 2.0](LICENSE).
+
+[Hexagon record 2612.08207](https://hexagonmath.org/2612.08207) · [Formalization metadata](formalization.yaml)
+
 The [index of results and Lean declarations](FORMALIZATION.md) links every numbered statement in both texts to its source and the corresponding proofs. See also the [module guide](#proof-map).
 
 ## Which formulas attain the linear bound?
@@ -180,3 +184,33 @@ From `paper/`, run either command independently. Each source contains its own fi
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error supplement.tex
 ```
+
+## Comparing the statements with the proofs
+
+The [Challenge](MultiplicationReview/Challenge.lean) states 12 results using only Mathlib. It includes all mathematical definitions needed to read the statements, with one deliberate placeholder per theorem. The [Solution](MultiplicationReview/Solution.lean) proves them using the [proof library of the preprint](https://github.com/ixixi/quadratic-multiplication-rank/tree/40cd95bdb99f001a763a2f4e49bc2f6b07bfa3c7). The two modules compile independently. The [configuration](comparator.json) lists the declarations in the namespace **MultiplicationReview** and permits only `propext`, `Classical.choice` and `Quot.sound`.
+
+On Linux with bubblewrap available, run
+
+~~~sh
+lake build MultiplicationReview.Solution
+lake comparator
+~~~
+
+| Paper | Compared theorem | Scope |
+|---|---|---|
+| Proposition 2.2 and Definition 2.4 | `duality` | Attainment of the minimum and equivalence of every length after pairing the output with a nonzero linear functional. |
+| Theorems 4.1 and 7.1 | `threshold` | Linear lower bound and exact criterion for equality, including zero or one input. |
+| Theorem 4.4 | `recurrence` | The Griesmer recurrence from n to n + 1 inputs for every n ≥ 0. |
+| Theorems 5.6, 5.7 and 6.4 | `classification` | For n + 1 labelled inputs the map onto planes, point sets and n shifts has the required fibers and actual reciprocal and kernel coordinates. |
+| Theorem 7.3 | `class_count` | Finite quotient and exact Möbius count at the linear bound in all degrees at least two. |
+| Theorems 8.5, 12.2, 12.3 and Corollary 14.2 | `doubling` | The entire interpolation range, the exact jump, strict growth thereafter and both iterated lower bounds. |
+| Lemma 9.3 | `norm_coordinates` | The signed Frobenius coordinate gives a bijection of directions with the q + 1 norm-one units. |
+| Theorem 13.1 and Proposition 9.7 | `complementarity` | All endpoint conditions, the decomposition of each row and a tight split for every shortest formula at the jump. Common weights work for all eligible splits. |
+| Proposition 13.3 and Corollaries 13.4 and 13.6 | `partial_products` | At the jump, the three alternatives bounding partial dimensions, exact increments and the dependent triple for q ≥ 3. |
+| Theorem 13.7 | `other_axes` | A two-direction axis yields two disjoint substitution groups of size q + 1. All other axes have q + 1 kernel directions. |
+| Theorem 13.7 | [`two_directions`](MultiplicationReview/Challenge.lean#L256-L266) | Existence of a bijection and exact count for the two-direction family, including the paired output. At q = 2 the count is 108. For a fixed axis and unordered pair of kernel directions, the proof uses [`send`](QuadraticMultiplication/TwoDirections.lean#L400-L406) to reconstruct a class by gluing representatives of the two contraction classes. |
+| Example 13.8 | `binary_example` | A shortest six-term binary formula with three distinct nonzero entries on every axis including the output. |
+
+## AI assistance
+
+Yuri Odagiri directed the research and checked and understood parts of the paper. AI generated most of the text. OpenAI Codex (GPT-6.3 Astra) assisted with the mathematical arguments, implemented and checked the Lean proofs and prepared the manuscripts and comparison modules. Suggestions from Gemini, GPT and Claude informed the revisions. Only AI agents reviewed the Lean content. The author has not checked the Lean formalization personally.
