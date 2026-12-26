@@ -2,6 +2,8 @@
 
 This repository contains the Lean 4 formalization accompanying the [English preprint](paper/main.pdf) by [YURI ODAGIRI](https://orcid.org/0009-0001-2250-1784), dated 26 December 2026. The 29-page [main text](paper/main.tex) develops the classification, the Griesmer recurrence and the doubling argument. The [12-page supplement](paper/supplement.pdf) gives three alternative proofs. Its [LaTeX source](paper/supplement.tex) can be compiled on its own.
 
+The main paper and the supplement share one Zenodo record for version 1.0.0, [DOI 10.5281/zenodo.25648231](https://doi.org/10.5281/zenodo.25648231). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license applies only to the main paper, the supplement and their TeX sources.
+
 The [index of results and Lean declarations](FORMALIZATION.md) links every numbered statement in both texts to its source and the corresponding proofs. See also the [module guide](#proof-map).
 
 ## Which formulas attain the linear bound?
@@ -55,6 +57,8 @@ Let $K/F$ be a quadratic extension of a field with $q$ elements. When the input 
 | $n>q+1$ | Strictly greater than $2n$ |
 
 The rank doubles from $R_{q+1}=q+1$ to $R_{q+2}=2(q+1)$. The upper bound comes from expanding one input in a basis. For the lower bound, a shortest decomposition produces a family of vectors, one for each variable. For $t\ge q+2$ we split the variables into two sets so that, on each side, the coordinatewise products over subsets span a space of dimension at least twice the number of variables. A bound on the sum of these dimensions forces $R_t\ge2t-2$ for $t\ge q+2$.
+
+For the connection between rank doubling and gaps in the ordinary ranks of tensors, see the companion preprint [*Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two*](https://doi.org/10.5281/zenodo.25648219) ([Hexagon 2612.08196v1](https://hexagonmath.org/2612.08196v1), Theorems 1.1 and 1.2).
 
 ## What equality forces
 
