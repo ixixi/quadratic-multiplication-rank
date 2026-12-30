@@ -1,28 +1,28 @@
 # Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields
 
-This repository contains the Lean 4 formalization accompanying the [English preprint](paper/main.pdf) by [YURI ODAGIRI](https://orcid.org/0009-0001-2250-1784), dated 26 December 2026. The 29-page [main text](paper/main.tex) develops the classification, the Griesmer recurrence and the doubling argument. The [12-page supplement](paper/supplement.pdf) gives three alternative proofs. Its [LaTeX source](paper/supplement.tex) can be compiled on its own.
+Multiplying two elements of $\mathbb F_4$ takes three terms over $\mathbb F_2$. Multiplying three takes six. Why does just one more input double the length, even when each summand can use different linear forms on every input?
 
-The main paper and the supplement share one Zenodo record for version 1.0.0, [DOI 10.5281/zenodo.25648231](https://doi.org/10.5281/zenodo.25648231). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license applies only to the main paper, the supplement and their TeX sources.
+[Main paper (PDF, 29 pages)](paper/main.pdf) · [Supplement (PDF, 12 pages)](paper/supplement.pdf) · [Main TeX](paper/main.tex) · [Supplement TeX](paper/supplement.tex) · [Lean proofs by result](FORMALIZATION.md)
 
-The Lean code and the registration files are licensed under [Apache 2.0](LICENSE).
+For a field extension $K/F$ of finite degree $d$, let $M_n$ be the smallest number of terms in a single formula
 
-[Hexagon record 2612.08207](https://hexagonmath.org/2612.08207) · [Formalization metadata](formalization.yaml)
+$$
+x_1\cdots x_n=\sum_{j=1}^{M_n}v_j\prod_{i=1}^n\ell_{ij}(x_i)
+$$
 
-The [index of results and Lean declarations](FORMALIZATION.md) links every numbered statement in both texts to its source and the corresponding proofs. See also the [module guide](#proof-map).
+valid for every input tuple, with $v_j\in K$ and $F$-linear forms $\ell_{ij}:K\to F$. This is ordinary tensor rank over $F$.
+
+For $K=\mathbb F_{q^2}$ and $F=\mathbb F_q$, interpolation at $q+1$ points on the projective line handles $q$ inputs. The paper proves that expanding the next input in a basis is already optimal.
+
+$$
+M_q=q+1,\qquad M_{q+1}=2(q+1).
+$$
 
 ## Which formulas attain the linear bound?
 
-Let $K/F$ have finite degree $d$. Each term of a multiplication formula applies an $F$-linear form to each of the $n$ inputs and multiplies the resulting scalars by a fixed output vector $v_j$ in $K$. The forms may depend on both input and term. We measure ordinary tensor rank, the minimum number of terms in a single sum giving the product for every input tuple.
+In every finite degree the lower bound is $s=1+n(d-1)$. For $n\ge2$, equality holds precisely when $K/F$ is simple and $F$ has at least $n(d-1)$ elements. For $n=0,1$ the bound is always attained.
 
-Write $M_n$ for this minimum. Pairing the output with one extra variable gives the scalar form $\lambda(x_1\cdots x_t)$, where $\lambda$ is any nonzero $F$-linear functional on $K$. Its ordinary tensor rank $R_t$ satisfies
-
-$$
-M_n=R_{n+1}, \qquad t=n+1.
-$$
-
-The lower bound is $s=1+n(d-1)$. For $n\ge2$, equality holds precisely when $K/F$ is simple and $F$ has at least $n(d-1)$ elements. For $n=0,1$ the bound is always attained.
-
-For $d,n\ge2$ we classify all formulas of length $s$. Keep the inputs labelled. Allow permutations of terms and rescalings within each term by nonzero elements of $F$ with product one, including the output factor. Each class is determined by
+For $d,n\ge2$, **every formula of length $s$ comes from interpolation**. Its output vectors reveal the evaluation points. Keep the inputs labelled and allow permutations of terms and rescalings within each term by nonzero elements of $F$ with product one, including the output factor. The following data classify the formulas up to these operations.
 
 - a two-dimensional $F$-subspace $W$ of $K$ such that $K=F(f/e)$ for a basis $e,f$ of $W$,
 - an unordered set of $s$ points of $\mathbb P(W)$, the directions of the reciprocals $v_j^{-1}$,
@@ -42,6 +42,8 @@ For three inputs in $\mathbb F_{7^3}/\mathbb F_7$, the rank is seven and there a
 
 ## A recurrence in any finite degree
 
+Pairing the output with an extra variable gives the scalar form $\lambda(x_1\cdots x_t)$, where $t=n+1$ and $\lambda$ is any nonzero $F$-linear functional on $K$. Its rank $R_t$ satisfies $M_n=R_{n+1}$.
+
 Over a field of order $q$, substituting any nonzero element for one variable must leave at least $R_n$ terms in a decomposition of the scalar form on $n+1$ variables. These evaluations form a linear code, with the number of surviving terms measured by the weight of a codeword. Applying the Griesmer bound gives Theorem 4.4 for $n\ge1$.
 
 $$
@@ -60,7 +62,7 @@ Let $K/F$ be a quadratic extension of a field with $q$ elements. When the input 
 | $n=q+1$ | $2(q+1)$ |
 | $n>q+1$ | Strictly greater than $2n$ |
 
-The rank doubles from $R_{q+1}=q+1$ to $R_{q+2}=2(q+1)$. The upper bound comes from expanding one input in a basis. For the lower bound, a shortest decomposition produces a family of vectors, one for each variable. For $t\ge q+2$ we split the variables into two sets so that, on each side, the coordinatewise products over subsets span a space of dimension at least twice the number of variables. A bound on the sum of these dimensions forces $R_t\ge2t-2$ for $t\ge q+2$.
+The recurrence alone gives only $R_{q+2}\ge q+3$ at the jump. The proof of the stronger lower bound uses a shortest decomposition to construct one vector for each variable. For $t\ge q+2$ we split the variables into two sets so that, on each side, the coordinatewise products over subsets span a space of dimension at least twice the number of variables. A bound on the sum of these dimensions forces $R_t\ge2t-2$ for $t\ge q+2$.
 
 For the connection between rank doubling and gaps in the ordinary ranks of tensors, see the companion preprint [*Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two*](https://doi.org/10.5281/zenodo.25648219) ([Hexagon 2612.08196v2](https://hexagonmath.org/2612.08196v2), Theorems 1.1 and 1.2).
 
@@ -115,6 +117,16 @@ R_{n+1}=1+n(d-1)\quad\Longleftrightarrow\quad n(d-1)\le q.
 $$
 
 Interpolation gives the construction. For necessity in degree at least three we use four axes when $n\ge3$. For two inputs and $d\ge2$, the reciprocals of the output vectors in a formula of length $2d-1$ have distinct directions in a common two-dimensional space. This last statement works over any base field.
+
+## Version and licenses
+
+The Lean 4 formalization accompanies the preprint by [YURI ODAGIRI](https://orcid.org/0009-0001-2250-1784), dated 26 December 2026. The [module guide](#proof-map) organizes the proofs by topic. The supplement gives three alternative proofs and its LaTeX source compiles independently.
+
+The main paper and the supplement share one Zenodo record for version 1.0.0, [DOI 10.5281/zenodo.25648231](https://doi.org/10.5281/zenodo.25648231). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license applies only to the main paper, the supplement and their TeX sources.
+
+The Lean code and the registration files are licensed under [Apache 2.0](LICENSE).
+
+[Hexagon record 2612.08207](https://hexagonmath.org/2612.08207) · [Formalization metadata](formalization.yaml)
 
 ## Reproduce the proofs
 
