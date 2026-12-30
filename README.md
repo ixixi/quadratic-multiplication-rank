@@ -30,7 +30,7 @@ For $d,n\ge2$, **every formula of length $s$ comes from interpolation**. Its out
 
 Every such choice works. On input $i$, the common kernel direction for any $d-1$ rows is the product of their points times a shift $g_i$ in $G$. All the shifts and points together have product one. Interpolation on the line reconstructs the formula.
 
-For $\#F=q$ let $D_d(q)=\sum_{r\mid d}\mu(d/r)q^r$. The number of classes is
+For $|F|=q$ let $D_d(q)=\sum_{r\mid d}\mu(d/r)q^r$. The number of classes is
 
 $$
 \frac{(q^d-1)D_d(q)}{(q^2-1)(q^2-q)}
@@ -38,7 +38,7 @@ $$
 \left(\frac{q^d-1}{q-1}\right)^{n-1}.
 $$
 
-For three inputs in $\mathbb F_{7^3}/\mathbb F_7$, the rank is seven and there are **1,481,544 classes**. For $s>q+1$ the count vanishes because no length-$s$ formula exists.
+For three inputs in $\mathbb F_{7^3}/\mathbb F_7$, the rank is seven and there are **1,481,544 classes**. For $s>q+1$ the count vanishes because no formula of length $s$ exists.
 
 ## A recurrence in any finite degree
 
@@ -87,7 +87,7 @@ At $q=2$ this gives **108 classes with a two-direction axis**. The paper exhibit
 For every $j\ge0$ we obtain
 
 $$
-R_{q+2+j}\ge2(q+1)+3j,\qquad q^j R_{q+2+j}\ge(q+1)^j\,2(q+1).
+R_{q+2+j}\ge2(q+1)+3j,\qquad q^j R_{q+2+j}\ge(q+1)^j\cdot 2(q+1).
 $$
 
 Multiplying in blocks gives $R_{kq+r+1}\le(q+1)^k(r+1)$ for $k\ge0$ and $0\le r\le q$.
@@ -96,7 +96,7 @@ Multiplying in blocks gives $R_{kq+r+1}\le(q+1)^k(r+1)$ for $k\ge0$ and $0\le r\
 
 - **Threshold.** We have $R_t\ge t$ for $t\ge1$. Over a field of order $q$, equality holds exactly for $t\le q+1$. Over an infinite field, equality holds at every arity.
 - **Classification.** Over any base field, every decomposition of length $t\ge2$ attaining the bound gives a set of $t$ kernel directions in $G=K^\times/F^\times$. Each variable uses a translate of that set. Fixing the first variable as reference leaves $t-2$ free shifts in $G$. An explicit interpolation formula recovers a decomposition from these data.
-- **Count.** Keeping $\lambda$ fixed and the variables labelled, allow only permutations of summands and rescalings of all $t$ factors by elements of $F^\times$ with product one within each summand. For $t\ge2$ over a field of order $q$, the number of classes of length-$t$ decompositions of the scalar form is $\binom{q+1}{t}(q+1)^{t-2}$. For $t=1$ there is one class.
+- **Count.** Keeping $\lambda$ fixed and the variables labelled, allow only permutations of summands and rescalings of all $t$ factors by elements of $F^\times$ with product one within each summand. For $t\ge2$ over a field of order $q$, the number of classes of decompositions of length $t$ for the scalar form is $\binom{q+1}{t}(q+1)^{t-2}$. For $t=1$ there is one class.
 
 ## Supplement B. An elementary proof for small fields
 
