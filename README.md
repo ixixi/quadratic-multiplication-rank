@@ -4,6 +4,8 @@ Multiplying two elements of $\mathbb F_4$ takes three terms over $\mathbb F_2$. 
 
 [Main paper (PDF, 29 pages)](paper/main.pdf) · [Supplement (PDF, 12 pages)](paper/supplement.pdf) · [Main TeX](paper/main.tex) · [Supplement TeX](paper/supplement.tex) · [Lean proofs by result](FORMALIZATION.md)
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in the paper and its supplement has a Lean proof under its stated hypotheses. None requires an unproved external theorem. The [transitive axiom dependencies](checks/Verify.lean) are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 For a field extension $K/F$ of finite degree $d$, let $M_n$ be the smallest number of terms in a single formula
 
 $$
@@ -17,8 +19,6 @@ For $K=\mathbb F_{q^2}$ and $F=\mathbb F_q$, interpolation at $q+1$ points on th
 $$
 M_q=q+1,\qquad M_{q+1}=2(q+1).
 $$
-
-The Lean 4 proofs of the main results in the paper and supplement assume no unproved external theorem. Their [transitive axiom dependencies](checks/Verify.lean) are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Which formulas attain the linear bound?
 
