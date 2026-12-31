@@ -18,6 +18,8 @@ $$
 M_q=q+1,\qquad M_{q+1}=2(q+1).
 $$
 
+The Lean 4 proofs of the main results in the paper and supplement assume no unproved external theorem. Their [transitive axiom dependencies](checks/Verify.lean) are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Which formulas attain the linear bound?
 
 In every finite degree the lower bound is $s=1+n(d-1)$. For $n\ge2$, equality holds precisely when $K/F$ is simple and $F$ has at least $n(d-1)$ elements. For $n=0,1$ the bound is always attained.
@@ -145,7 +147,7 @@ lake env lean checks/EqualityExamples.lean
 lake env lean checks/Verify.lean
 ```
 
-The examples check zero and nonzero functionals, the empty product, degree one, and exact ranks for the quadratic extensions of the fields of orders two, three and four. They also check the counts $3,16,16$ at $(q,t)=(2,3),(3,3),(3,4)$. The equality examples check the labels for independently chosen representatives, then obtain a split for a shortest formula at $q=2$ and a triple of dimension at most six at $q=3$. Further examples check both the scalar and vector-valued quotients for the cubic extension of the field of order seven, an empty quotient past its threshold, the binary six-term formula and the simple-extension criterion over infinite fields. The checks for interpolation include unequal degree bounds at infinity and the sign of the finite evaluation point. Further checks recover the scalings with the rows fixed, test the signed norm-one coordinates in characteristics two and three and derive the steps used in Theorem 13.7 and Corollary 14.4 directly from the main paper's results. The verification file prints the types and transitive axioms of the public declarations. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`.
+The examples check zero and nonzero functionals, the empty product, degree one, and exact ranks for the quadratic extensions of the fields of orders two, three and four. They also check the counts $3,16,16$ at $(q,t)=(2,3),(3,3),(3,4)$. The equality examples check the labels for independently chosen representatives, then obtain a split for a shortest formula at $q=2$ and a triple of dimension at most six at $q=3$. Further examples check both the scalar and vector-valued quotients for the cubic extension of the field of order seven, an empty quotient past its threshold, the binary six-term formula and the simple-extension criterion over infinite fields. The checks for interpolation include unequal degree bounds at infinity and the sign of the finite evaluation point. Further checks recover the scalings with the rows fixed, test the signed norm-one coordinates in characteristics two and three and derive the steps used in Theorem 13.7 and Corollary 14.4 directly from the main paper's results. The verification file prints the types and transitive axiom dependencies of the public declarations.
 
 ## Proof map
 
@@ -199,7 +201,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error supplement.tex
 
 ## Comparing the statements with the proofs
 
-The [Challenge](MultiplicationReview/Challenge.lean) states 12 results using only Mathlib. It includes all mathematical definitions needed to read the statements, with one deliberate placeholder per theorem. The [Solution](MultiplicationReview/Solution.lean) proves them using the [proof library of the preprint](https://github.com/ixixi/quadratic-multiplication-rank/tree/40cd95bdb99f001a763a2f4e49bc2f6b07bfa3c7). The two modules compile independently. The [configuration](comparator.json) lists the declarations in the namespace **MultiplicationReview** and permits only `propext`, `Classical.choice` and `Quot.sound`.
+The [Challenge](MultiplicationReview/Challenge.lean) states 12 results using only Mathlib. It includes all mathematical definitions needed to read the statements, with one deliberate placeholder per theorem. The [Solution](MultiplicationReview/Solution.lean) proves them using the [proof library of the preprint](https://github.com/ixixi/quadratic-multiplication-rank/tree/40cd95bdb99f001a763a2f4e49bc2f6b07bfa3c7). The two modules compile independently. The [configuration](comparator.json) lists the declarations in the namespace **MultiplicationReview** and permits only the three standard axioms listed above.
 
 On Linux with bubblewrap available, run
 
