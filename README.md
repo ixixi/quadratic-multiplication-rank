@@ -128,7 +128,7 @@ The main paper and the supplement share one Zenodo record for version 1.0.0, [DO
 
 The Lean code and the registration files are licensed under [Apache 2.0](LICENSE).
 
-[Hexagon record 2612.08207](https://hexagonmath.org/2612.08207) · [Formalization metadata](formalization.yaml)
+[Hexagon 2612.08207v2](https://hexagonmath.org/abs/2612.08207v2) · [Formalization metadata](formalization.yaml)
 
 ## Reproduce the proofs
 
@@ -222,8 +222,10 @@ lake comparator
 | Theorem 13.1 and Proposition 9.7 | `complementarity` | All endpoint conditions, the decomposition of each row and a tight split for every shortest formula at the jump. Common weights work for all eligible splits. |
 | Proposition 13.3 and Corollaries 13.4 and 13.6 | `partial_products` | At the jump, the three alternatives bounding partial dimensions, exact increments and the dependent triple for q ≥ 3. |
 | Theorem 13.7 | `other_axes` | A two-direction axis yields two disjoint substitution groups of size q + 1. All other axes have q + 1 kernel directions. |
-| Theorem 13.7 | [`two_directions`](MultiplicationReview/Challenge.lean#L256-L266) | Existence of a bijection and exact count for the two-direction family, including the paired output. At q = 2 the count is 108. For a fixed axis and unordered pair of kernel directions, the proof uses [`send`](QuadraticMultiplication/TwoDirections.lean#L400-L406) to reconstruct a class by gluing representatives of the two contraction classes. |
+| [Theorem 13.7](paper/main.tex#L2146-L2194) | [`two_directions`](MultiplicationReview/Challenge.lean#L259-L278) | The bijection records the unique two-direction axis (possibly the paired output), its unordered pair of kernel directions and the two contraction classes. The exact count gives 108 classes at $q=2$. |
 | Example 13.8 | `binary_example` | A shortest six-term binary formula with three distinct nonzero entries on every axis including the output. |
+
+For each unordered pair of kernel directions, fix nonzero representatives $a_0$ and $a_1$. The [inverse of the bijection](MultiplicationReview/Solution.lean#L362-L427) is [`send`](QuadraticMultiplication/TwoDirections.lean#L400-L406), which glues two threshold decompositions using the dual basis. A formula represents the resulting class **if and only if** the chosen axis has the prescribed kernel directions and substituting the two vectors on that axis recovers the prescribed decompositions up to row permutations and rescaling. In each surviving row, the rescaling factors multiply to the value of the removed factor.
 
 ## AI assistance
 

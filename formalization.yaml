@@ -20,8 +20,8 @@ project:
     count those classes with exactly two kernel directions on some axis,
     including the paired output. For q = 2 there are 108 such classes and
     a shortest formula outside that family.
-  authors: [Yuri Odagiri]
-  responsible_maintainers: [Yuri Odagiri]
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
   license: Apache-2.0
 
 classification:
@@ -38,7 +38,7 @@ sources:
     license: CC-BY-4.0
     note: >-
       The main preprint, supplement and Lean proofs were developed together
-      from research notes. The Hexagon record is at https://hexagonmath.org/2612.08207.
+      from research notes. See https://hexagonmath.org/abs/2612.08207v2.
   - title: On multiplication in algebraic extension fields
     authors: [S. Winograd]
     type: paper
@@ -90,8 +90,9 @@ related_formalizations:
   - id: https://github.com/ixixi/quadratic-multiplication-rank/tree/40cd95bdb99f001a763a2f4e49bc2f6b07bfa3c7
     relationship: builds-on
     note: >-
-      This revision includes the correction to the companion preprint
-      citation. The comparison modules use the same Lean proofs unchanged.
+      The underlying proof library is unchanged. The comparison statement
+      for Theorem 13.7 now characterizes the bijection by its action on
+      each representative of a decomposition class.
       No priority or first formalization claim is made.
   - id: https://github.com/cslib-community/cslib-frontier/tree/57deffba5aa1438aa6968467c097315681bf5033
     relationship: other
@@ -193,7 +194,13 @@ alignment:
       lean: MultiplicationReview.two_directions
       module: MultiplicationReview.Solution
       status: proved
-      note: Bijection and exact count for the two-direction family, including the paired output. At q = 2 the count is 108.
+      note: >-
+        The bijection records the unique two-direction axis (possibly the
+        paired output), its unordered pair of kernel directions and the
+        two contraction classes. A formula represents the inverse image
+        exactly when the axis has those directions and the two substitutions
+        recover the prescribed decompositions up to row permutations and
+        rescaling. The exact count gives 108 classes at q = 2.
     - source: Example 13.8
       lean: MultiplicationReview.binary_example
       module: MultiplicationReview.Solution

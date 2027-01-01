@@ -252,7 +252,10 @@ abbrev Pair (F K : Type*) [Field F] [Field K] [Algebra F K] :=
 
 /-- Theorem 13.7. A choice of axis, an unordered pair, and two independent
 threshold classes. The equivalence relations allow term permutations and
-rescaling with product one. Only the indicated locus is counted. -/
+rescaling with product one. The inverse sends the two classes to exactly those
+formulas D whose axis i uses B and whose two row groups contract to the
+chosen representatives G up to units. Their product in each row equals the
+factor removed by contraction. Swap axis i with axis zero before deleting it. -/
 theorem two_directions [FiniteDimensional F K] [Finite F] (hl : l ≠ 0) (hd : finrank F K = 2) :
     let q := Nat.card F
     ∃ R : ∀ (m : K →ₗ[F] F) t s, Setoid (Scalar m t s),
@@ -262,8 +265,17 @@ theorem two_directions [FiniteDimensional F K] [Finite F] (hl : l ≠ 0) (hd : f
       Nat.card C = (q+2) * (q+1).choose 2 * (q+1)^(2*q-2) ∧
       (q = 2 → Nat.card C = 108) ∧
       ∃ u : Pair F K → Fin 2 → Kˣ, (∀ B, Set.range (fun k => dir F (u B k)) = ↑B.val) ∧
-        Nonempty (C ≃ Fin (q+2) × (Σ B : Pair F K, (k : Fin 2) →
-          Quotient (R ((LinearMap.mul F K).compr₂ l (u B k)) (q+1) (q+1)))) := by
+        ∃ e : C ≃ Fin (q+2) × (Σ B : Pair F K, (k : Fin 2) →
+            Quotient (R ((LinearMap.mul F K).compr₂ l (u B k)) (q+1) (q+1))),
+          ∀ (i : Fin (q+2)) (B : Pair F K)
+            (G : (k : Fin 2) → Scalar ((LinearMap.mul F K).compr₂ l (u B k)) (q+1) (q+1))
+            (D : Scalar l (q+2) (2*(q+1))),
+            Quotient.mk (R l _ _) D = (e.symm (i, ⟨B, fun k => Quotient.mk (R _ _ _) (G k)⟩)).val ↔
+            rays D i = ↑B.val ∧ ∃ p : Fin 2 × Fin (q+1) ≃ Fin (2*(q+1)),
+              (∀ k j m, D.val (p (k,j)) i (u B m) ≠ 0 ↔ k = m) ∧
+              ∀ k j, ∃ c : Fin (q+1) → Fˣ,
+                (↑(∏ a, c a) : F) = D.val (p (k,j)) i (u B k) ∧
+                ∀ a, (G k).val j a = (c a : F) • D.val (p (k,j)) (Equiv.swap i 0 a.succ) := by
   sorry
 
 /-- At least three different nonzero entries in a column. -/

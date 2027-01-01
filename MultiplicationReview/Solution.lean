@@ -1,6 +1,7 @@
 module
 
 public import QuadraticMultiplication
+import all QuadraticMultiplication.TwoDirections
 
 /-! # Optimal multiplication formulas and quadratic rank doubling
 
@@ -316,7 +317,10 @@ abbrev Pair (F K : Type*) [Field F] [Field K] [Algebra F K] :=
 
 /-- Theorem 13.7. A choice of axis, an unordered pair, and two independent
 threshold classes. The equivalence relations allow term permutations and
-rescaling with product one. Only the indicated locus is counted. -/
+rescaling with product one. The inverse sends the two classes to exactly those
+formulas D whose axis i uses B and whose two row groups contract to the
+chosen representatives G up to units. Their product in each row equals the
+factor removed by contraction. Swap axis i with axis zero before deleting it. -/
 theorem two_directions [FiniteDimensional F K] [Finite F] (hl : l ≠ 0) (hd : finrank F K = 2) :
     let q := Nat.card F
     ∃ R : ∀ (m : K →ₗ[F] F) t s, Setoid (Scalar m t s),
@@ -326,10 +330,19 @@ theorem two_directions [FiniteDimensional F K] [Finite F] (hl : l ≠ 0) (hd : f
       Nat.card C = (q+2) * (q+1).choose 2 * (q+1)^(2*q-2) ∧
       (q = 2 → Nat.card C = 108) ∧
       ∃ u : Pair F K → Fin 2 → Kˣ, (∀ B, Set.range (fun k => dir F (u B k)) = ↑B.val) ∧
-        Nonempty (C ≃ Fin (q+2) × (Σ B : Pair F K, (k : Fin 2) →
-          Quotient (R ((LinearMap.mul F K).compr₂ l (u B k)) (q+1) (q+1)))) := by
+        ∃ e : C ≃ Fin (q+2) × (Σ B : Pair F K, (k : Fin 2) →
+            Quotient (R ((LinearMap.mul F K).compr₂ l (u B k)) (q+1) (q+1))),
+          ∀ (i : Fin (q+2)) (B : Pair F K)
+            (G : (k : Fin 2) → Scalar ((LinearMap.mul F K).compr₂ l (u B k)) (q+1) (q+1))
+            (D : Scalar l (q+2) (2*(q+1))),
+            Quotient.mk (R l _ _) D = (e.symm (i, ⟨B, fun k => Quotient.mk (R _ _ _) (G k)⟩)).val ↔
+            rays D i = ↑B.val ∧ ∃ p : Fin 2 × Fin (q+1) ≃ Fin (2*(q+1)),
+              (∀ k j m, D.val (p (k,j)) i (u B m) ≠ 0 ↔ k = m) ∧
+              ∀ k j, ∃ c : Fin (q+1) → Fˣ,
+                (↑(∏ a, c a) : F) = D.val (p (k,j)) i (u B k) ∧
+                ∀ a, (G k).val j a = (c a : F) • D.val (p (k,j)) (Equiv.swap i 0 a.succ) := by
   refine ⟨scalarClasses, fun _ _ _ _ _ => Iff.rfl, TwoDirections.count hd hl, ?_,
-    TwoDirections.point, ?_, TwoDirections.classification hd hl⟩
+    TwoDirections.point, ?_, ?_⟩
   · intro hq
     have he := TwoDirections.count hd hl
     exact he.trans (by rw [hq]; decide)
@@ -345,6 +358,73 @@ theorem two_directions [FiniteDimensional F K] [Finite F] (hl : l ≠ 0) (hd : f
     · intro ha
       obtain ⟨k,hk⟩ := (TwoDirections.order B).surjective ⟨a,ha⟩
       exact ⟨k, (hp k).trans (congrArg Subtype.val hk)⟩
+  · classical
+    let n := Nat.card F+1
+    have hn : 2 < n := by have := Finite.one_lt_card (α := F); omega
+    let E := Equiv.ofBijective _ ⟨TwoDirections.send_injective hd hl hn,
+      TwoDirections.send_surjective hd hl⟩
+    refine ⟨E.symm, ?_⟩
+    intro i B G D
+    let H : TwoDirections.GroupFormula B l n := G
+    let A : TwoDirections.Choices B l n := fun k => Quotient.mk _ (H k)
+    have hrep : (E (i, ⟨B,A⟩)).val =
+        Quotient.mk (scalarClasses l _ _) (TwoDirections.glue B hd i H) := by
+      apply Quotient.sound
+      exact TwoDirections.glue_congr B hd i (fun k => Quotient.out (A k)) H
+        (fun k => Quotient.exact (Quotient.out_eq (A k)))
+    change Quotient.mk (scalarClasses l _ _) D = (E (i, ⟨B,A⟩)).val ↔ _
+    rw [hrep]
+    constructor
+    · intro hh
+      have he : (scalarClasses l _ _).r D (TwoDirections.glue B hd i H) := Quotient.exact hh
+      refine ⟨(TwoDirections.invariant hd he i).trans
+        (TwoDirections.glued_labels B hd i H (by omega)), ?_⟩
+      obtain ⟨σ,hσ⟩ := he
+      refine ⟨finProdFinEquiv.trans σ, ?_, ?_⟩
+      · intro k j m
+        obtain ⟨v,_,hv⟩ := hσ (finProdFinEquiv (k,j))
+        have h := hv i
+        rw [TwoDirections.glue_apply] at h
+        have ht := DFunLike.congr_fun h (TwoDirections.point B m : K)
+        rw [TwoDirections.delta,LinearMap.smul_apply,smul_eq_mul] at ht
+        change D.val (σ (finProdFinEquiv (k,j))) i (TwoDirections.point B m) ≠ 0 ↔ k = m
+        simpa [Units.ne_zero] using (show
+          (v i : F) * D.val (σ (finProdFinEquiv (k,j))) i (TwoDirections.point B m) ≠ 0 ↔ k = m
+          by rw [← ht]; simp)
+      · intro k j
+        obtain ⟨v,hv,hrow⟩ := hσ (finProdFinEquiv (k,j))
+        refine ⟨fun a => v (Equiv.swap i 0 a.succ), ?_, ?_⟩
+        · have h := hrow i
+          rw [TwoDirections.glue_apply] at h
+          have ht := DFunLike.congr_fun h (TwoDirections.point B k : K)
+          rw [TwoDirections.delta,ite_eq_left rfl,LinearMap.smul_apply,smul_eq_mul] at ht
+          rw [← Equiv.prod_comp (Equiv.swap i 0) v,Fin.prod_univ_succ,
+            Equiv.swap_apply_right] at hv
+          apply mul_left_cancel₀ (v i).ne_zero
+          change (v i : F) * ↑(∏ a : Fin n, v (Equiv.swap i 0 a.succ)) =
+            (v i : F) * D.val (σ (finProdFinEquiv (k,j))) i (TwoDirections.point B k)
+          rw [← Units.val_mul,hv,Units.val_one]
+          exact ht
+        · intro a
+          have h := hrow (TwoDirections.Rot i a.succ)
+          rw [TwoDirections.glue_tail] at h
+          exact h
+    · rintro ⟨_,p,hp,hc⟩
+      apply Quotient.sound
+      apply TwoDirections.relation B hd i H D p
+      intro k j
+      obtain ⟨c,hprod,hcoord⟩ := hc k j
+      refine ⟨c, ?_, hcoord⟩
+      have ht (m) : TwoDirections.weight B hd k (TwoDirections.point B m) =
+          (((∏ a, c a)⁻¹ : Fˣ).val • D.val (p (k,j)) i) (TwoDirections.point B m) := by
+        rw [TwoDirections.delta,LinearMap.smul_apply,smul_eq_mul]
+        by_cases hm : k = m
+        · subst m
+          rw [ite_eq_left rfl,← hprod,← Units.val_mul,inv_mul_cancel,Units.val_one]
+        · have hz : D.val (p (k,j)) i (TwoDirections.point B m) = 0 :=
+            not_ne_iff.mp (fun h => hm ((hp k j m).mp h))
+          rw [ite_eq_right hm,hz,mul_zero]
+      exact linear_eq_of_two_rays hd (TwoDirections.distinct B) (ht 0) (ht 1)
 
 /-- At least three different nonzero entries in a column. -/
 def three {V : Type*} [Zero V] (f : Fin 6 → V) : Prop :=
